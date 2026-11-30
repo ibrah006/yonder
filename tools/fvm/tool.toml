@@ -1,0 +1,7 @@
+id = "fvm"
+name = "fvm"
+about = "Flutter Version Management: installs the Flutter version each project pins."
+scope = "machine"
+needs = ["git"]
+check = { windows = "check.ps1" }
+install = { windows = "install.ps1" }
