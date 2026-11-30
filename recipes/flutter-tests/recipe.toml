@@ -1,0 +1,110 @@
+id = "yonder/flutter-tests"
+name = "Flutter tests"
+version = "1.0.0"
+summary = "Run your Flutter tests on another machine – unit and widget tests, or integration tests on its desktop – and bring back the results."
+category = "Flutter & Dart"
+tags = ["flutter", "tests", "integration", "coverage"]
+yonder = ">=0.1"
+
+[platforms]
+windows = { devices = ["windows"] }
+
+[fits]
+files = ["pubspec.yaml", "test/"]
+contains = { "pubspec.yaml" = "flutter:" }
+
+[[options]]
+id = "kind"
+label = "Which tests"
+type = "choice"
+choices = [
+  { value = "unit", label = "Unit and widget tests (test/)" },
+  { value = "integration", label = "Integration tests on the machine's desktop (integration_test/)", needs_file = "integration_test/" },
+]
+default = "unit"
+
+[[options]]
+id = "device"
+label = "Run them on"
+type = "choice"
+choices = "platform.devices"
+show_if = "kind == 'integration'"
+
+[[options]]
+id = "flutter"
+label = "Flutter version"
+type = "choice"
+choices = [
+  { value = "project", label = "The project's (.fvmrc or pubspec), through fvm" },
+  { value = "exact", label = "A version I choose, through fvm" },
+  { value = "machine", label = "Whatever Flutter the machine has" },
+]
+default = { first_of = [{ if_file = ".fvmrc", then = "project" }, "machine"] }
+
+[[options]]
+id = "flutter_version"
+label = "Flutter version to use"
+type = "text"
+pattern = '\d+\.\d+\.\d+'
+required = true
+show_if = "flutter == 'exact'"
+
+[[options]]
+id = "coverage"
+label = "Measure coverage (coverage/lcov.info comes back)"
+type = "bool"
+show_if = "kind == 'unit'"
+
+[[options]]
+id = "paths"
+label = "Only these test files or folders (one per line)"
+type = "list"
+advanced = true
+
+[[options]]
+id = "name"
+label = "Only tests whose name matches"
+type = "text"
+advanced = true
+
+[[options]]
+id = "update_goldens"
+label = "Update golden files (they come back)"
+type = "bool"
+advanced = true
+show_if = "kind == 'unit'"
+
+[[needs]]
+tool = "git"
+
+[[needs]]
+tool = "flutter"
+version = "{project.flutter_version}"
+if = "flutter == 'project'"
+
+[[needs]]
+tool = "flutter"
+version = "{flutter_version}"
+if = "flutter == 'exact'"
+
+[[needs]]
+tool = "visual-studio-cpp"
+if = "kind == 'integration'"
+
+[[needs]]
+tool = "windows-build-settings"
+
+[[steps]]
+name = "Flutter"
+script = { windows = "flutter.ps1" }
+
+[[steps]]
+name = "Packages"
+script = { windows = "packages.ps1" }
+
+[[steps]]
+name = "Tests"
+script = { windows = "test.ps1" }
+
+[results]
+bring_back = ["test-results.json", "coverage/lcov.info", "test/**/goldens/**", "test/**/failures/**"]
