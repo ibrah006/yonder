@@ -54,8 +54,22 @@ pub struct RunArgs {
     /// permission, which the machine's owner grants: `yonder-agent allow <device> admin`.
     #[arg(long)]
     pub admin: bool,
+    /// Run a recipe instead of a command (`yonder recipe list`): its options default from
+    /// the project, the project is sent first, and its results come back. Without a
+    /// name: the one this project saved, or the one that fits it.
+    #[arg(long, value_name = "NAME", num_args = 0..=1, default_missing_value = "")]
+    pub recipe: Option<String>,
+    /// A recipe option, as name=value (repeat a name for a list). Repeatable.
+    #[arg(long = "opt", value_name = "NAME=VALUE", requires = "recipe")]
+    pub opts: Vec<String>,
+    /// Install what the machine is missing for the recipe first.
+    #[arg(long, requires = "recipe")]
+    pub setup: bool,
+    /// Save the recipe and these choices in the project's .yonder/use.toml.
+    #[arg(long, requires = "recipe")]
+    pub save: bool,
     /// The command, after `--`.
-    #[arg(last = true, required = true, num_args = 1..)]
+    #[arg(last = true, required_unless_present = "recipe", num_args = 1..)]
     pub command: Vec<String>,
 }
 
