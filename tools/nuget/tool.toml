@@ -1,0 +1,6 @@
+id = "nuget"
+name = "NuGet"
+about = "The .NET package tool; Windows plugins of Flutter apps fetch packages with it."
+scope = "machine"
+check = { windows = "check.ps1" }
+install = { windows = "install.ps1" }
