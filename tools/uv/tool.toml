@@ -1,0 +1,7 @@
+id = "uv"
+name = "uv (Python)"
+about = "Astral's uv for the build account: Python versions, virtual environments and packages, fast. No admin needed."
+scope = "user"
+check = { windows = "check.ps1" }
+install = { windows = "install.ps1" }
+paths = { windows = ['%USERPROFILE%\.local\bin'] }
