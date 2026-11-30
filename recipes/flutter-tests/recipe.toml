@@ -88,6 +88,10 @@ version = "{flutter_version}"
 if = "flutter == 'exact'"
 
 [[needs]]
+tool = "flutter-machine"
+if = "flutter == 'machine'"
+
+[[needs]]
 tool = "visual-studio-cpp"
 if = "kind == 'integration'"
 
