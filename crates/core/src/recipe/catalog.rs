@@ -462,6 +462,17 @@ script = "greet.ps1"
     fn built_in_recipes_and_tools_all_load() {
         let catalog = Catalog::built_in();
         assert!(catalog.problems.is_empty(), "{:?}", catalog.problems);
+        // Every built-in folder with a recipe.toml or tool.toml loaded.
+        let recipes = BUILT_IN_RECIPES
+            .dirs()
+            .filter(|d| d.get_file(d.path().join("recipe.toml")).is_some())
+            .count();
+        assert_eq!(catalog.recipes().count(), recipes);
+        let tools = BUILT_IN_TOOLS
+            .dirs()
+            .filter(|d| d.get_file(d.path().join("tool.toml")).is_some())
+            .count();
+        assert_eq!(catalog.tools().count(), tools);
         for tool in [
             "git",
             "fvm",
