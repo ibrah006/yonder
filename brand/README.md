@@ -23,6 +23,11 @@ SVG renderer (on a Mac, AppKit's `NSImage` reads SVG):
   `yonder-icon-macos.svg` at 64–1024 px and `yonder-icon-macos-small.svg` at
   16 and 32, each with macOS's icon shadow (black, 30%, 20 px blur, 10 px
   down, at 1024 scale).
+- `app/macos/Runner/AppIcon.icon`: the macOS 26+ icon (Icon Composer). Its
+  `Assets/mark.svg` is the mark from `yonder-icon.svg` on a 1024 canvas, and
+  `icon.json` gives the tile's gradient; the system draws the shape, glass and
+  dark/tinted looks. The PNGs above are what older macOS shows. Open the
+  `.icon` in Icon Composer (inside Xcode) to adjust it.
 - `crates/agent/yonder.ico`: PNGs of `yonder-icon-small.svg` at 16, 24 and 32
   and `yonder-icon.svg` at 48, 64, 128 and 256, in one icon file. The agent's
   `build.rs` embeds it in `yonder-agent.exe`.
