@@ -2503,6 +2503,7 @@ impl SseDecode for crate::api::recipes::RecipeSummary {
         let mut var_fits = <bool>::sse_decode(deserializer);
         let mut var_source = <String>::sse_decode(deserializer);
         let mut var_saved = <bool>::sse_decode(deserializer);
+        let mut var_usesProject = <bool>::sse_decode(deserializer);
         return crate::api::recipes::RecipeSummary {
             id: var_id,
             name: var_name,
@@ -2512,6 +2513,7 @@ impl SseDecode for crate::api::recipes::RecipeSummary {
             fits: var_fits,
             source: var_source,
             saved: var_saved,
+            uses_project: var_usesProject,
         };
     }
 }
@@ -3055,6 +3057,7 @@ impl flutter_rust_bridge::IntoDart for crate::api::recipes::RecipeSummary {
             self.fits.into_into_dart().into_dart(),
             self.source.into_into_dart().into_dart(),
             self.saved.into_into_dart().into_dart(),
+            self.uses_project.into_into_dart().into_dart(),
         ]
         .into_dart()
     }
@@ -3640,6 +3643,7 @@ impl SseEncode for crate::api::recipes::RecipeSummary {
         <bool>::sse_encode(self.fits, serializer);
         <String>::sse_encode(self.source, serializer);
         <bool>::sse_encode(self.saved, serializer);
+        <bool>::sse_encode(self.uses_project, serializer);
     }
 }
 
