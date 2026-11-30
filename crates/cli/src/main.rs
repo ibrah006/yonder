@@ -113,7 +113,8 @@ enum Cmd {
         #[arg(long)]
         recipe: Option<String>,
     },
-    /// Check what the project you're in needs on a machine, without installing anything.
+    /// Check a machine has the tools the project's recipe needs, installing nothing.
+    /// Same as `yonder recipe check`.
     Doctor {
         machine: String,
         #[arg(long)]
