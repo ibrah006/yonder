@@ -1,0 +1,81 @@
+id = "yonder/blender-render"
+name = "Blender render"
+version = "1.0.0"
+summary = "Render a Blender scene – a frame or an animation – on another machine's GPU, and bring the images or video back."
+category = "Games & 3D"
+tags = ["blender", "render", "cycles", "gpu", "3d"]
+yonder = ">=0.1"
+
+[platforms]
+windows = {}
+
+[fits]
+files = ["*.blend"]
+
+[[options]]
+id = "file"
+label = "The .blend file (in the project)"
+type = "text"
+required = true
+
+[[options]]
+id = "frames"
+label = "Frames"
+type = "choice"
+choices = [
+  { value = "scene", label = "The scene's range" },
+  { value = "one", label = "One frame" },
+  { value = "range", label = "A range" },
+]
+default = "scene"
+
+[[options]]
+id = "frame"
+label = "Frame (or start)"
+type = "text"
+pattern = '\d+'
+default = "1"
+show_if = "frames != 'scene'"
+
+[[options]]
+id = "frame_end"
+label = "End frame"
+type = "text"
+pattern = '\d+'
+default = "250"
+show_if = "frames == 'range'"
+
+[[options]]
+id = "engine"
+label = "Engine"
+type = "choice"
+choices = ["scene", "CYCLES", "BLENDER_EEVEE_NEXT"]
+default = "scene"
+
+[[options]]
+id = "gpu"
+label = "Render on the GPU (Cycles: CUDA or OptiX)"
+type = "bool"
+default = true
+
+[[options]]
+id = "format"
+label = "Image format (empty: the scene's)"
+type = "choice"
+choices = ["scene", "PNG", "JPEG", "OPEN_EXR", "FFMPEG"]
+default = "scene"
+advanced = true
+
+[[needs]]
+tool = "blender"
+
+[[needs]]
+tool = "nvidia-gpu"
+if = "gpu"
+
+[[steps]]
+name = "Render"
+script = { windows = "render.ps1" }
+
+[results]
+bring_back = ["renders/**"]
