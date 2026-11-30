@@ -1,0 +1,7 @@
+id = "unity-editor"
+name = "Unity Editor"
+about = "The Unity Editor version a project's ProjectSettings/ProjectVersion.txt names, through Unity Hub. Builds need a Unity license (a Personal one is activated once on the machine)."
+scope = "machine"
+versions = true
+check = { windows = "check.ps1" }
+install = { windows = "install.ps1" }
