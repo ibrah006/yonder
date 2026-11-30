@@ -20,6 +20,7 @@ pub mod identity;
 pub mod jobs;
 pub mod net;
 pub mod permissions;
+pub mod powershell;
 pub mod protocol;
 pub mod recipe;
 pub mod recipes;
