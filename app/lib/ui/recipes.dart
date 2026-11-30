@@ -370,7 +370,7 @@ class _RecipePanelState extends State<_RecipePanel> {
 
   /// Why Run can't be pressed yet, or null.
   String? _whyNot(List<String> problems, bool ready) {
-    if (widget.project == null) return 'Choose the project folder first.';
+    if (widget.project == null && widget.summary.usesProject) return 'Choose the project folder first.';
     if (problems.isNotEmpty) return 'Fix the options above first.';
     if (checking || settingUp) return 'Checking ${widget.machine.name}…';
     if (tools == null) return 'Check ${widget.machine.name} first.';
