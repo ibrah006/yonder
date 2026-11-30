@@ -531,6 +531,9 @@ fn print_statuses(tools: &[NeededTool<'_>], statuses: &[ToolStatus]) {
                 Scope::User => "missing (installs for the build account)",
             };
             eprintln!("  ✗ {name:32} {how}");
+            if !status.found.is_empty() {
+                eprintln!("    {:32} {}", "", status.found);
+            }
         }
     }
 }
