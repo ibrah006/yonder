@@ -1,0 +1,7 @@
+id = "ollama"
+name = "Ollama"
+about = "Ollama, to run open AI models on the machine (uses its GPU when there is one). Installed for the build account."
+scope = "user"
+check = { windows = "check.ps1" }
+install = { windows = "install.ps1" }
+paths = { windows = ['%LOCALAPPDATA%\Programs\Ollama'] }
