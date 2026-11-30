@@ -1,0 +1,109 @@
+id = "yonder/electron-app"
+name = "Electron app for Windows"
+version = "1.0.0"
+summary = "Build and package an Electron app for Windows with electron-builder (NSIS installer, MSI, portable or zip), signed if you give it a certificate, and bring it back."
+category = "Desktop apps"
+tags = ["electron", "electron-builder", "installer", "windows"]
+yonder = ">=0.1"
+
+[platforms]
+windows = { targets = ["nsis", "msi", "portable", "zip"] }
+
+[fits]
+files = ["package.json"]
+contains = { "package.json" = "electron" }
+
+[[options]]
+id = "pm"
+label = "Package manager"
+type = "choice"
+choices = ["npm", "pnpm", "yarn", "bun"]
+default = { first_of = [{ detect = "node-package-manager" }, "npm"] }
+
+[[options]]
+id = "node"
+label = "Node.js version"
+type = "choice"
+choices = [
+  { value = "project", label = "The project's (.nvmrc or .node-version)" },
+  { value = "lts", label = "The latest LTS" },
+  { value = "exact", label = "A version I choose" },
+]
+default = { first_of = [{ if_file = ".nvmrc", then = "project" }, { if_file = ".node-version", then = "project" }, "lts"] }
+
+[[options]]
+id = "node_version"
+label = "Node.js version to use"
+type = "text"
+pattern = '\d+(\.\d+){0,2}'
+required = true
+show_if = "node == 'exact'"
+
+[[options]]
+id = "frozen"
+label = "Install exactly what the lock file says"
+type = "bool"
+default = true
+advanced = true
+
+[[options]]
+id = "build_script"
+label = "Script that builds the app first (empty: none)"
+type = "text"
+default = { first_of = [{ if_contains = { file = "package.json", text = "\"build\":" }, then = "build" }, ""] }
+
+[[options]]
+id = "targets"
+label = "Package as (one per line)"
+type = "list"
+default = ["nsis"]
+pattern = '(nsis|msi|portable|zip|appx)'
+
+[[options]]
+id = "sign"
+label = "Sign with the certificate saved as the WINDOWS_CERT secret (.pfx, password in WINDOWS_CERT_PASSWORD)"
+type = "bool"
+
+[[needs]]
+tool = "git"
+
+[[needs]]
+tool = "node"
+version = "{project.node_version}"
+if = "node == 'project'"
+
+[[needs]]
+tool = "node"
+version = "lts"
+if = "node == 'lts'"
+
+[[needs]]
+tool = "node"
+version = "{node_version}"
+if = "node == 'exact'"
+
+[[needs]]
+tool = "bun"
+if = "pm == 'bun'"
+
+[[needs]]
+tool = "windows-build-settings"
+
+[secrets]
+WINDOWS_CERT = { if = "sign", file = ".yonder-cert.pfx", about = "Your code-signing certificate (.pfx): yonder secret set win WINDOWS_CERT --file cert.pfx" }
+WINDOWS_CERT_PASSWORD = { if = "sign", about = "The .pfx's password." }
+
+[[steps]]
+name = "Node.js"
+script = { windows = "node.ps1" }
+
+[[steps]]
+name = "Packages"
+script = { windows = "install.ps1" }
+
+[[steps]]
+name = "Package"
+script = { windows = "package.ps1" }
+
+[results]
+bring_back = ["dist/*.exe", "dist/*.msi", "dist/*.zip", "dist/*.appx", "dist/latest.yml"]
