@@ -9,7 +9,7 @@ use std::collections::{BTreeMap, BTreeSet};
 use std::path::Path;
 
 use super::catalog::{Catalog, Recipe, Tool};
-use super::condition::Condition;
+use super::condition::{Condition, Value};
 use super::format::{PerPlatform, Platform};
 use super::options::Resolved;
 use super::tool::Scope;
