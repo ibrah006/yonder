@@ -738,4 +738,67 @@ bring_back = ["dist/{version}/**"]
             ]
         );
     }
+
+    #[test]
+    fn the_built_in_flutter_release_plans_a_shorebird_installer_build() {
+        let catalog = Catalog::built_in();
+        let recipe = catalog.recipe("flutter-release").expect("built in");
+        let p = project();
+        std::fs::write(
+            p.path().join("pubspec.yaml"),
+            "name: app\nversion: 1.8.55+2\nflutter:\n",
+        )
+        .unwrap();
+        std::fs::create_dir_all(p.path().join("windows/packaging")).unwrap();
+        std::fs::write(p.path().join("windows/packaging/app.iss"), "").unwrap();
+        assert!(recipe.fits(p.path()));
+
+        let resolved = resolve(
+            &recipe.file,
+            Platform::Windows,
+            Some(p.path()),
+            &BTreeMap::new(),
+        );
+        assert!(resolved.is_ok(), "{:?}", resolved.problems);
+        let env: BTreeMap<_, _> = resolved.env().into_iter().collect();
+        assert_eq!(env["YONDER_OPT_TARGET"], "windows");
+        assert_eq!(env["YONDER_OPT_FLUTTER"], "project");
+        assert_eq!(env["YONDER_OPT_SHOREBIRD"], "true");
+        assert_eq!(env["YONDER_OPT_PACKAGE"], "inno");
+
+        let facts = project_facts(p.path());
+        let tools = needed_tools(&catalog, recipe, &resolved, Platform::Windows, &facts).unwrap();
+        let ids: Vec<_> = tools.iter().map(|t| t.tool.file.id.as_str()).collect();
+        assert_eq!(
+            ids,
+            [
+                "git",
+                "fvm",
+                "flutter",
+                "shorebird",
+                "visual-studio-cpp",
+                "nuget",
+                "windows-build-settings",
+                "inno-setup"
+            ]
+        );
+        assert_eq!(tools[2].version.as_deref(), Some("3.47.5"));
+
+        let run = run_job(recipe, &resolved, &tools, Platform::Windows, None).unwrap();
+        assert_eq!(run.secrets.len(), 1);
+        assert_eq!(decode_scripts(&run).len(), 4);
+        assert_eq!(
+            bring_back(recipe, &resolved, &facts),
+            ["dist/1.8.55/**", "symbols/1.8.55/**"]
+        );
+
+        // Web: no Shorebird, obfuscation or installer questions, and no C++ tools.
+        let web = BTreeMap::from([("target".into(), "web".into())]);
+        let resolved = resolve(&recipe.file, Platform::Windows, Some(p.path()), &web);
+        assert!(resolved.is_ok(), "{:?}", resolved.problems);
+        let tools = needed_tools(&catalog, recipe, &resolved, Platform::Windows, &facts).unwrap();
+        assert!(!tools.iter().any(|t| {
+            ["shorebird", "visual-studio-cpp", "inno-setup"].contains(&t.tool.file.id.as_str())
+        }));
+    }
 }
