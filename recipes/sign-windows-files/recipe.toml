@@ -1,0 +1,43 @@
+id = "yonder/sign-windows-files"
+name = "Sign Windows files"
+version = "1.0.0"
+summary = "Authenticode-sign executables, installers and DLLs on a Windows machine with your code-signing certificate (a .pfx kept as a saved secret), timestamped, and bring the signed files back."
+category = "Windows packaging & distribution"
+tags = ["signtool", "authenticode", "code signing", "windows"]
+yonder = ">=0.1"
+
+[platforms]
+windows = {}
+
+[[options]]
+id = "files"
+label = "Files to sign (patterns in the project, one per line)"
+type = "list"
+required = true
+default = ["dist/**/*.exe"]
+
+[[options]]
+id = "timestamp"
+label = "Timestamp server"
+type = "text"
+default = "http://timestamp.digicert.com"
+
+[[options]]
+id = "description"
+label = "Description shown in Windows' prompts (optional)"
+type = "text"
+advanced = true
+
+[[needs]]
+tool = "signtool"
+
+[secrets]
+WINDOWS_CERT = { file = ".yonder-cert.pfx", about = "Your code-signing certificate (.pfx): yonder secret set win WINDOWS_CERT --file cert.pfx" }
+WINDOWS_CERT_PASSWORD = { about = "The .pfx's password." }
+
+[[steps]]
+name = "Sign"
+script = { windows = "sign.ps1" }
+
+[results]
+bring_back = ["{files}"]
