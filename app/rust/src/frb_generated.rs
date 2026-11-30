@@ -40,7 +40,7 @@ flutter_rust_bridge::frb_generated_boilerplate!(
     default_rust_auto_opaque = RustAutoOpaqueMoi,
 );
 pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_VERSION: &str = "2.13.0";
-pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_CONTENT_HASH: i32 = 166829115;
+pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_CONTENT_HASH: i32 = -1840821925;
 
 // Section: executor
 
@@ -1118,6 +1118,261 @@ fn wire__crate__api__yonder__YonderApp_prepare_machine_impl(
         },
     )
 }
+fn wire__crate__api__yonder__YonderApp_recipe_check_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_async::<flutter_rust_bridge::for_generated::SseCodec, _, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "YonderApp_recipe_check",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_that = <RustOpaqueMoi<
+                flutter_rust_bridge::for_generated::RustAutoOpaqueInner<YonderApp>,
+            >>::sse_decode(&mut deserializer);
+            let api_machine_id = <String>::sse_decode(&mut deserializer);
+            let api_recipe = <String>::sse_decode(&mut deserializer);
+            let api_project = <Option<String>>::sse_decode(&mut deserializer);
+            let api_given =
+                <std::collections::HashMap<String, String>>::sse_decode(&mut deserializer);
+            deserializer.end();
+            move |context| async move {
+                transform_result_sse::<_, flutter_rust_bridge::for_generated::anyhow::Error>(
+                    (move || async move {
+                        let mut api_that_guard = None;
+                        let decode_indices_ =
+                            flutter_rust_bridge::for_generated::lockable_compute_decode_order(
+                                vec![flutter_rust_bridge::for_generated::LockableOrderInfo::new(
+                                    &api_that, 0, false,
+                                )],
+                            );
+                        for i in decode_indices_ {
+                            match i {
+                                0 => {
+                                    api_that_guard =
+                                        Some(api_that.lockable_decode_async_ref().await)
+                                }
+                                _ => unreachable!(),
+                            }
+                        }
+                        let api_that_guard = api_that_guard.unwrap();
+                        let output_ok = crate::api::yonder::YonderApp::recipe_check(
+                            &*api_that_guard,
+                            api_machine_id,
+                            api_recipe,
+                            api_project,
+                            api_given,
+                        )
+                        .await?;
+                        std::result::Result::Ok(output_ok)
+                    })()
+                    .await,
+                )
+            }
+        },
+    )
+}
+fn wire__crate__api__yonder__YonderApp_recipe_home_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "YonderApp_recipe_home",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_that = <RustOpaqueMoi<
+                flutter_rust_bridge::for_generated::RustAutoOpaqueInner<YonderApp>,
+            >>::sse_decode(&mut deserializer);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, ()>((move || {
+                    let mut api_that_guard = None;
+                    let decode_indices_ =
+                        flutter_rust_bridge::for_generated::lockable_compute_decode_order(vec![
+                            flutter_rust_bridge::for_generated::LockableOrderInfo::new(
+                                &api_that, 0, false,
+                            ),
+                        ]);
+                    for i in decode_indices_ {
+                        match i {
+                            0 => api_that_guard = Some(api_that.lockable_decode_sync_ref()),
+                            _ => unreachable!(),
+                        }
+                    }
+                    let api_that_guard = api_that_guard.unwrap();
+                    let output_ok =
+                        Ok::<_, ()>(crate::api::yonder::YonderApp::recipe_home(&*api_that_guard))?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
+fn wire__crate__api__yonder__YonderApp_recipe_run_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_async::<flutter_rust_bridge::for_generated::SseCodec, _, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "YonderApp_recipe_run",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_that = <RustOpaqueMoi<
+                flutter_rust_bridge::for_generated::RustAutoOpaqueInner<YonderApp>,
+            >>::sse_decode(&mut deserializer);
+            let api_machine_id = <String>::sse_decode(&mut deserializer);
+            let api_recipe = <String>::sse_decode(&mut deserializer);
+            let api_project = <Option<String>>::sse_decode(&mut deserializer);
+            let api_given =
+                <std::collections::HashMap<String, String>>::sse_decode(&mut deserializer);
+            let api_save = <bool>::sse_decode(&mut deserializer);
+            deserializer.end();
+            move |context| async move {
+                transform_result_sse::<_, flutter_rust_bridge::for_generated::anyhow::Error>(
+                    (move || async move {
+                        let mut api_that_guard = None;
+                        let decode_indices_ =
+                            flutter_rust_bridge::for_generated::lockable_compute_decode_order(
+                                vec![flutter_rust_bridge::for_generated::LockableOrderInfo::new(
+                                    &api_that, 0, false,
+                                )],
+                            );
+                        for i in decode_indices_ {
+                            match i {
+                                0 => {
+                                    api_that_guard =
+                                        Some(api_that.lockable_decode_async_ref().await)
+                                }
+                                _ => unreachable!(),
+                            }
+                        }
+                        let api_that_guard = api_that_guard.unwrap();
+                        let output_ok = crate::api::yonder::YonderApp::recipe_run(
+                            &*api_that_guard,
+                            api_machine_id,
+                            api_recipe,
+                            api_project,
+                            api_given,
+                            api_save,
+                        )
+                        .await?;
+                        std::result::Result::Ok(output_ok)
+                    })()
+                    .await,
+                )
+            }
+        },
+    )
+}
+fn wire__crate__api__yonder__YonderApp_recipe_setup_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_async::<flutter_rust_bridge::for_generated::SseCodec, _, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "YonderApp_recipe_setup",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_that = <RustOpaqueMoi<
+                flutter_rust_bridge::for_generated::RustAutoOpaqueInner<YonderApp>,
+            >>::sse_decode(&mut deserializer);
+            let api_machine_id = <String>::sse_decode(&mut deserializer);
+            let api_recipe = <String>::sse_decode(&mut deserializer);
+            let api_project = <Option<String>>::sse_decode(&mut deserializer);
+            let api_given =
+                <std::collections::HashMap<String, String>>::sse_decode(&mut deserializer);
+            let api_missing = <Vec<String>>::sse_decode(&mut deserializer);
+            deserializer.end();
+            move |context| async move {
+                transform_result_sse::<_, flutter_rust_bridge::for_generated::anyhow::Error>(
+                    (move || async move {
+                        let mut api_that_guard = None;
+                        let decode_indices_ =
+                            flutter_rust_bridge::for_generated::lockable_compute_decode_order(
+                                vec![flutter_rust_bridge::for_generated::LockableOrderInfo::new(
+                                    &api_that, 0, false,
+                                )],
+                            );
+                        for i in decode_indices_ {
+                            match i {
+                                0 => {
+                                    api_that_guard =
+                                        Some(api_that.lockable_decode_async_ref().await)
+                                }
+                                _ => unreachable!(),
+                            }
+                        }
+                        let api_that_guard = api_that_guard.unwrap();
+                        let output_ok = crate::api::yonder::YonderApp::recipe_setup(
+                            &*api_that_guard,
+                            api_machine_id,
+                            api_recipe,
+                            api_project,
+                            api_given,
+                            api_missing,
+                        )
+                        .await?;
+                        std::result::Result::Ok(output_ok)
+                    })()
+                    .await,
+                )
+            }
+        },
+    )
+}
 fn wire__crate__api__yonder__YonderApp_revoke_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
@@ -1644,6 +1899,109 @@ fn wire__crate__api__yonder__init_app_impl(
         },
     )
 }
+fn wire__crate__api__recipes__recipe_form_impl(
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "recipe_form",
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_recipe = <String>::sse_decode(&mut deserializer);
+            let api_os = <String>::sse_decode(&mut deserializer);
+            let api_project = <Option<String>>::sse_decode(&mut deserializer);
+            let api_given =
+                <std::collections::HashMap<String, String>>::sse_decode(&mut deserializer);
+            deserializer.end();
+            transform_result_sse::<_, flutter_rust_bridge::for_generated::anyhow::Error>(
+                (move || {
+                    let output_ok = crate::api::recipes::recipe_form(
+                        api_recipe,
+                        api_os,
+                        api_project,
+                        api_given,
+                    )?;
+                    std::result::Result::Ok(output_ok)
+                })(),
+            )
+        },
+    )
+}
+fn wire__crate__api__recipes__recipe_list_impl(
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "recipe_list",
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_project = <Option<String>>::sse_decode(&mut deserializer);
+            deserializer.end();
+            transform_result_sse::<_, ()>((move || {
+                let output_ok = Ok::<_, ()>(crate::api::recipes::recipe_list(api_project))?;
+                std::result::Result::Ok(output_ok)
+            })())
+        },
+    )
+}
+fn wire__crate__api__recipes__recipe_saved_impl(
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "recipe_saved",
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_recipe = <String>::sse_decode(&mut deserializer);
+            let api_project = <Option<String>>::sse_decode(&mut deserializer);
+            deserializer.end();
+            transform_result_sse::<_, ()>((move || {
+                let output_ok =
+                    Ok::<_, ()>(crate::api::recipes::recipe_saved(api_recipe, api_project))?;
+                std::result::Result::Ok(output_ok)
+            })())
+        },
+    )
+}
 fn wire__crate__api__yonder__recipes_impl(
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
     rust_vec_len_: i32,
@@ -1710,6 +2068,14 @@ impl SseDecode for YonderApp {
             flutter_rust_bridge::for_generated::RustAutoOpaqueInner<YonderApp>,
         >>::sse_decode(deserializer);
         return flutter_rust_bridge::for_generated::rust_auto_opaque_decode_owned(inner);
+    }
+}
+
+impl SseDecode for std::collections::HashMap<String, String> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut inner = <Vec<(String, String)>>::sse_decode(deserializer);
+        return inner.into_iter().collect();
     }
 }
 
@@ -1897,6 +2263,18 @@ impl SseDecode for Vec<crate::api::yonder::Machine> {
     }
 }
 
+impl SseDecode for Vec<crate::api::recipes::OptionField> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut len_ = <i32>::sse_decode(deserializer);
+        let mut ans_ = Vec::with_capacity(len_ as usize);
+        for idx_ in 0..len_ {
+            ans_.push(<crate::api::recipes::OptionField>::sse_decode(deserializer));
+        }
+        return ans_;
+    }
+}
+
 impl SseDecode for Vec<u8> {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
@@ -1933,6 +2311,32 @@ impl SseDecode for Vec<crate::api::yonder::RecipeInfo> {
     }
 }
 
+impl SseDecode for Vec<crate::api::recipes::RecipeSummary> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut len_ = <i32>::sse_decode(deserializer);
+        let mut ans_ = Vec::with_capacity(len_ as usize);
+        for idx_ in 0..len_ {
+            ans_.push(<crate::api::recipes::RecipeSummary>::sse_decode(
+                deserializer,
+            ));
+        }
+        return ans_;
+    }
+}
+
+impl SseDecode for Vec<(String, String)> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut len_ = <i32>::sse_decode(deserializer);
+        let mut ans_ = Vec::with_capacity(len_ as usize);
+        for idx_ in 0..len_ {
+            ans_.push(<(String, String)>::sse_decode(deserializer));
+        }
+        return ans_;
+    }
+}
+
 impl SseDecode for Vec<crate::api::yonder::Secret> {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
@@ -1952,6 +2356,18 @@ impl SseDecode for Vec<crate::api::yonder::ShellInfo> {
         let mut ans_ = Vec::with_capacity(len_ as usize);
         for idx_ in 0..len_ {
             ans_.push(<crate::api::yonder::ShellInfo>::sse_decode(deserializer));
+        }
+        return ans_;
+    }
+}
+
+impl SseDecode for Vec<crate::api::recipes::ToolCheck> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut len_ = <i32>::sse_decode(deserializer);
+        let mut ans_ = Vec::with_capacity(len_ as usize);
+        for idx_ in 0..len_ {
+            ans_.push(<crate::api::recipes::ToolCheck>::sse_decode(deserializer));
         }
         return ans_;
     }
@@ -2107,6 +2523,36 @@ impl SseDecode for Option<u8> {
     }
 }
 
+impl SseDecode for crate::api::recipes::OptionField {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_id = <String>::sse_decode(deserializer);
+        let mut var_label = <String>::sse_decode(deserializer);
+        let mut var_help = <Option<String>>::sse_decode(deserializer);
+        let mut var_kind = <String>::sse_decode(deserializer);
+        let mut var_choiceValues = <Vec<String>>::sse_decode(deserializer);
+        let mut var_choiceLabels = <Vec<String>>::sse_decode(deserializer);
+        let mut var_value = <String>::sse_decode(deserializer);
+        let mut var_advanced = <bool>::sse_decode(deserializer);
+        let mut var_required_ = <bool>::sse_decode(deserializer);
+        let mut var_hidden = <bool>::sse_decode(deserializer);
+        let mut var_problem = <Option<String>>::sse_decode(deserializer);
+        return crate::api::recipes::OptionField {
+            id: var_id,
+            label: var_label,
+            help: var_help,
+            kind: var_kind,
+            choice_values: var_choiceValues,
+            choice_labels: var_choiceLabels,
+            value: var_value,
+            advanced: var_advanced,
+            required: var_required_,
+            hidden: var_hidden,
+            problem: var_problem,
+        };
+    }
+}
+
 impl SseDecode for crate::api::yonder::ProjectCopy {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
@@ -2125,6 +2571,30 @@ impl SseDecode for crate::api::yonder::ProjectCopy {
     }
 }
 
+impl SseDecode for crate::api::recipes::RecipeForm {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_id = <String>::sse_decode(deserializer);
+        let mut var_name = <String>::sse_decode(deserializer);
+        let mut var_summary = <String>::sse_decode(deserializer);
+        let mut var_options = <Vec<crate::api::recipes::OptionField>>::sse_decode(deserializer);
+        let mut var_problems = <Vec<String>>::sse_decode(deserializer);
+        let mut var_secrets = <Vec<String>>::sse_decode(deserializer);
+        let mut var_bringBack = <Vec<String>>::sse_decode(deserializer);
+        let mut var_steps = <Vec<String>>::sse_decode(deserializer);
+        return crate::api::recipes::RecipeForm {
+            id: var_id,
+            name: var_name,
+            summary: var_summary,
+            options: var_options,
+            problems: var_problems,
+            secrets: var_secrets,
+            bring_back: var_bringBack,
+            steps: var_steps,
+        };
+    }
+}
+
 impl SseDecode for crate::api::yonder::RecipeInfo {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
@@ -2136,6 +2606,39 @@ impl SseDecode for crate::api::yonder::RecipeInfo {
             os: var_os,
             about: var_about,
         };
+    }
+}
+
+impl SseDecode for crate::api::recipes::RecipeSummary {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_id = <String>::sse_decode(deserializer);
+        let mut var_name = <String>::sse_decode(deserializer);
+        let mut var_summary = <String>::sse_decode(deserializer);
+        let mut var_category = <String>::sse_decode(deserializer);
+        let mut var_platforms = <Vec<String>>::sse_decode(deserializer);
+        let mut var_fits = <bool>::sse_decode(deserializer);
+        let mut var_source = <String>::sse_decode(deserializer);
+        let mut var_saved = <bool>::sse_decode(deserializer);
+        return crate::api::recipes::RecipeSummary {
+            id: var_id,
+            name: var_name,
+            summary: var_summary,
+            category: var_category,
+            platforms: var_platforms,
+            fits: var_fits,
+            source: var_source,
+            saved: var_saved,
+        };
+    }
+}
+
+impl SseDecode for (String, String) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_field0 = <String>::sse_decode(deserializer);
+        let mut var_field1 = <String>::sse_decode(deserializer);
+        return (var_field0, var_field1);
     }
 }
 
@@ -2247,6 +2750,28 @@ impl SseDecode for crate::api::yonder::SyncedProject {
     }
 }
 
+impl SseDecode for crate::api::recipes::ToolCheck {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_id = <String>::sse_decode(deserializer);
+        let mut var_name = <String>::sse_decode(deserializer);
+        let mut var_about = <String>::sse_decode(deserializer);
+        let mut var_version = <Option<String>>::sse_decode(deserializer);
+        let mut var_present = <bool>::sse_decode(deserializer);
+        let mut var_found = <String>::sse_decode(deserializer);
+        let mut var_machineWide = <bool>::sse_decode(deserializer);
+        return crate::api::recipes::ToolCheck {
+            id: var_id,
+            name: var_name,
+            about: var_about,
+            version: var_version,
+            present: var_present,
+            found: var_found,
+            machine_wide: var_machineWide,
+        };
+    }
+}
+
 impl SseDecode for u16 {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
@@ -2322,21 +2847,33 @@ fn pde_ffi_dispatcher_primary_impl(
             rust_vec_len,
             data_len,
         ),
-        20 => wire__crate__api__yonder__YonderApp_revoke_impl(port, ptr, rust_vec_len, data_len),
-        21 => wire__crate__api__yonder__YonderApp_run_job_impl(port, ptr, rust_vec_len, data_len),
+        20 => {
+            wire__crate__api__yonder__YonderApp_recipe_check_impl(port, ptr, rust_vec_len, data_len)
+        }
+        21 => {
+            wire__crate__api__yonder__YonderApp_recipe_home_impl(port, ptr, rust_vec_len, data_len)
+        }
         22 => {
-            wire__crate__api__yonder__YonderApp_screenshot_impl(port, ptr, rust_vec_len, data_len)
+            wire__crate__api__yonder__YonderApp_recipe_run_impl(port, ptr, rust_vec_len, data_len)
         }
         23 => {
+            wire__crate__api__yonder__YonderApp_recipe_setup_impl(port, ptr, rust_vec_len, data_len)
+        }
+        24 => wire__crate__api__yonder__YonderApp_revoke_impl(port, ptr, rust_vec_len, data_len),
+        25 => wire__crate__api__yonder__YonderApp_run_job_impl(port, ptr, rust_vec_len, data_len),
+        26 => {
+            wire__crate__api__yonder__YonderApp_screenshot_impl(port, ptr, rust_vec_len, data_len)
+        }
+        27 => {
             wire__crate__api__yonder__YonderApp_set_cleanup_impl(port, ptr, rust_vec_len, data_len)
         }
-        24 => wire__crate__api__yonder__YonderApp_shells_impl(port, ptr, rust_vec_len, data_len),
-        25 => wire__crate__api__yonder__YonderApp_status_impl(port, ptr, rust_vec_len, data_len),
-        26 => {
+        28 => wire__crate__api__yonder__YonderApp_shells_impl(port, ptr, rust_vec_len, data_len),
+        29 => wire__crate__api__yonder__YonderApp_status_impl(port, ptr, rust_vec_len, data_len),
+        30 => {
             wire__crate__api__yonder__YonderApp_sync_project_impl(port, ptr, rust_vec_len, data_len)
         }
-        27 => wire__crate__api__yonder__YonderApp_unpair_impl(port, ptr, rust_vec_len, data_len),
-        28 => wire__crate__api__yonder__init_app_impl(port, ptr, rust_vec_len, data_len),
+        31 => wire__crate__api__yonder__YonderApp_unpair_impl(port, ptr, rust_vec_len, data_len),
+        32 => wire__crate__api__yonder__init_app_impl(port, ptr, rust_vec_len, data_len),
         _ => unreachable!(),
     }
 }
@@ -2353,7 +2890,10 @@ fn pde_ffi_dispatcher_sync_impl(
         8 => wire__crate__api__yonder__YonderApp_device_name_impl(ptr, rust_vec_len, data_len),
         10 => wire__crate__api__yonder__YonderApp_fingerprint_impl(ptr, rust_vec_len, data_len),
         15 => wire__crate__api__yonder__YonderApp_machines_impl(ptr, rust_vec_len, data_len),
-        29 => wire__crate__api__yonder__recipes_impl(ptr, rust_vec_len, data_len),
+        33 => wire__crate__api__recipes__recipe_form_impl(ptr, rust_vec_len, data_len),
+        34 => wire__crate__api__recipes__recipe_list_impl(ptr, rust_vec_len, data_len),
+        35 => wire__crate__api__recipes__recipe_saved_impl(ptr, rust_vec_len, data_len),
+        36 => wire__crate__api__yonder__recipes_impl(ptr, rust_vec_len, data_len),
         _ => unreachable!(),
     }
 }
@@ -2547,6 +3087,36 @@ impl flutter_rust_bridge::IntoIntoDart<crate::api::yonder::MachineStatus>
     }
 }
 // Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::recipes::OptionField {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.id.into_into_dart().into_dart(),
+            self.label.into_into_dart().into_dart(),
+            self.help.into_into_dart().into_dart(),
+            self.kind.into_into_dart().into_dart(),
+            self.choice_values.into_into_dart().into_dart(),
+            self.choice_labels.into_into_dart().into_dart(),
+            self.value.into_into_dart().into_dart(),
+            self.advanced.into_into_dart().into_dart(),
+            self.required.into_into_dart().into_dart(),
+            self.hidden.into_into_dart().into_dart(),
+            self.problem.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::api::recipes::OptionField
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::recipes::OptionField>
+    for crate::api::recipes::OptionField
+{
+    fn into_into_dart(self) -> crate::api::recipes::OptionField {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
 impl flutter_rust_bridge::IntoDart for crate::api::yonder::ProjectCopy {
     fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
         [
@@ -2571,6 +3141,33 @@ impl flutter_rust_bridge::IntoIntoDart<crate::api::yonder::ProjectCopy>
     }
 }
 // Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::recipes::RecipeForm {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.id.into_into_dart().into_dart(),
+            self.name.into_into_dart().into_dart(),
+            self.summary.into_into_dart().into_dart(),
+            self.options.into_into_dart().into_dart(),
+            self.problems.into_into_dart().into_dart(),
+            self.secrets.into_into_dart().into_dart(),
+            self.bring_back.into_into_dart().into_dart(),
+            self.steps.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::api::recipes::RecipeForm
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::recipes::RecipeForm>
+    for crate::api::recipes::RecipeForm
+{
+    fn into_into_dart(self) -> crate::api::recipes::RecipeForm {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
 impl flutter_rust_bridge::IntoDart for crate::api::yonder::RecipeInfo {
     fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
         [
@@ -2589,6 +3186,33 @@ impl flutter_rust_bridge::IntoIntoDart<crate::api::yonder::RecipeInfo>
     for crate::api::yonder::RecipeInfo
 {
     fn into_into_dart(self) -> crate::api::yonder::RecipeInfo {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::recipes::RecipeSummary {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.id.into_into_dart().into_dart(),
+            self.name.into_into_dart().into_dart(),
+            self.summary.into_into_dart().into_dart(),
+            self.category.into_into_dart().into_dart(),
+            self.platforms.into_into_dart().into_dart(),
+            self.fits.into_into_dart().into_dart(),
+            self.source.into_into_dart().into_dart(),
+            self.saved.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::api::recipes::RecipeSummary
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::recipes::RecipeSummary>
+    for crate::api::recipes::RecipeSummary
+{
+    fn into_into_dart(self) -> crate::api::recipes::RecipeSummary {
         self
     }
 }
@@ -2713,6 +3337,32 @@ impl flutter_rust_bridge::IntoIntoDart<crate::api::yonder::SyncedProject>
         self
     }
 }
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::recipes::ToolCheck {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.id.into_into_dart().into_dart(),
+            self.name.into_into_dart().into_dart(),
+            self.about.into_into_dart().into_dart(),
+            self.version.into_into_dart().into_dart(),
+            self.present.into_into_dart().into_dart(),
+            self.found.into_into_dart().into_dart(),
+            self.machine_wide.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::api::recipes::ToolCheck
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::recipes::ToolCheck>
+    for crate::api::recipes::ToolCheck
+{
+    fn into_into_dart(self) -> crate::api::recipes::ToolCheck {
+        self
+    }
+}
 
 impl SseEncode for flutter_rust_bridge::for_generated::anyhow::Error {
     // Codec=Sse (Serialization based), see doc to use other codecs
@@ -2735,6 +3385,13 @@ impl SseEncode for YonderApp {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
         <RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<YonderApp>>>::sse_encode(flutter_rust_bridge::for_generated::rust_auto_opaque_encode::<_, MoiArc<_>>(self), serializer);
+    }
+}
+
+impl SseEncode for std::collections::HashMap<String, String> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <Vec<(String, String)>>::sse_encode(self.into_iter().collect(), serializer);
     }
 }
 
@@ -2881,6 +3538,16 @@ impl SseEncode for Vec<crate::api::yonder::Machine> {
     }
 }
 
+impl SseEncode for Vec<crate::api::recipes::OptionField> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(self.len() as _, serializer);
+        for item in self {
+            <crate::api::recipes::OptionField>::sse_encode(item, serializer);
+        }
+    }
+}
+
 impl SseEncode for Vec<u8> {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
@@ -2911,6 +3578,26 @@ impl SseEncode for Vec<crate::api::yonder::RecipeInfo> {
     }
 }
 
+impl SseEncode for Vec<crate::api::recipes::RecipeSummary> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(self.len() as _, serializer);
+        for item in self {
+            <crate::api::recipes::RecipeSummary>::sse_encode(item, serializer);
+        }
+    }
+}
+
+impl SseEncode for Vec<(String, String)> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(self.len() as _, serializer);
+        for item in self {
+            <(String, String)>::sse_encode(item, serializer);
+        }
+    }
+}
+
 impl SseEncode for Vec<crate::api::yonder::Secret> {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
@@ -2927,6 +3614,16 @@ impl SseEncode for Vec<crate::api::yonder::ShellInfo> {
         <i32>::sse_encode(self.len() as _, serializer);
         for item in self {
             <crate::api::yonder::ShellInfo>::sse_encode(item, serializer);
+        }
+    }
+}
+
+impl SseEncode for Vec<crate::api::recipes::ToolCheck> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(self.len() as _, serializer);
+        for item in self {
+            <crate::api::recipes::ToolCheck>::sse_encode(item, serializer);
         }
     }
 }
@@ -3046,6 +3743,23 @@ impl SseEncode for Option<u8> {
     }
 }
 
+impl SseEncode for crate::api::recipes::OptionField {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <String>::sse_encode(self.id, serializer);
+        <String>::sse_encode(self.label, serializer);
+        <Option<String>>::sse_encode(self.help, serializer);
+        <String>::sse_encode(self.kind, serializer);
+        <Vec<String>>::sse_encode(self.choice_values, serializer);
+        <Vec<String>>::sse_encode(self.choice_labels, serializer);
+        <String>::sse_encode(self.value, serializer);
+        <bool>::sse_encode(self.advanced, serializer);
+        <bool>::sse_encode(self.required, serializer);
+        <bool>::sse_encode(self.hidden, serializer);
+        <Option<String>>::sse_encode(self.problem, serializer);
+    }
+}
+
 impl SseEncode for crate::api::yonder::ProjectCopy {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
@@ -3057,12 +3771,48 @@ impl SseEncode for crate::api::yonder::ProjectCopy {
     }
 }
 
+impl SseEncode for crate::api::recipes::RecipeForm {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <String>::sse_encode(self.id, serializer);
+        <String>::sse_encode(self.name, serializer);
+        <String>::sse_encode(self.summary, serializer);
+        <Vec<crate::api::recipes::OptionField>>::sse_encode(self.options, serializer);
+        <Vec<String>>::sse_encode(self.problems, serializer);
+        <Vec<String>>::sse_encode(self.secrets, serializer);
+        <Vec<String>>::sse_encode(self.bring_back, serializer);
+        <Vec<String>>::sse_encode(self.steps, serializer);
+    }
+}
+
 impl SseEncode for crate::api::yonder::RecipeInfo {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
         <String>::sse_encode(self.name, serializer);
         <String>::sse_encode(self.os, serializer);
         <String>::sse_encode(self.about, serializer);
+    }
+}
+
+impl SseEncode for crate::api::recipes::RecipeSummary {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <String>::sse_encode(self.id, serializer);
+        <String>::sse_encode(self.name, serializer);
+        <String>::sse_encode(self.summary, serializer);
+        <String>::sse_encode(self.category, serializer);
+        <Vec<String>>::sse_encode(self.platforms, serializer);
+        <bool>::sse_encode(self.fits, serializer);
+        <String>::sse_encode(self.source, serializer);
+        <bool>::sse_encode(self.saved, serializer);
+    }
+}
+
+impl SseEncode for (String, String) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <String>::sse_encode(self.0, serializer);
+        <String>::sse_encode(self.1, serializer);
     }
 }
 
@@ -3134,6 +3884,19 @@ impl SseEncode for crate::api::yonder::SyncedProject {
         <u32>::sse_encode(self.sent_files, serializer);
         <u64>::sse_encode(self.sent_bytes, serializer);
         <Vec<String>>::sse_encode(self.missing, serializer);
+    }
+}
+
+impl SseEncode for crate::api::recipes::ToolCheck {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <String>::sse_encode(self.id, serializer);
+        <String>::sse_encode(self.name, serializer);
+        <String>::sse_encode(self.about, serializer);
+        <Option<String>>::sse_encode(self.version, serializer);
+        <bool>::sse_encode(self.present, serializer);
+        <String>::sse_encode(self.found, serializer);
+        <bool>::sse_encode(self.machine_wide, serializer);
     }
 }
 
