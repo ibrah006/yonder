@@ -1,0 +1,98 @@
+id = "yonder/node-build-test"
+name = "Node build & test"
+version = "1.0.0"
+summary = "Install a JavaScript project's packages and run its scripts (build, test, lint…) on another machine with the Node version it pins, then bring the build back."
+category = "Web & JavaScript"
+tags = ["node", "npm", "pnpm", "yarn", "bun", "javascript", "typescript"]
+yonder = ">=0.1"
+
+[platforms]
+windows = {}
+
+[fits]
+files = ["package.json"]
+
+[[options]]
+id = "pm"
+label = "Package manager"
+type = "choice"
+choices = ["npm", "pnpm", "yarn", "bun"]
+default = { first_of = [{ detect = "node-package-manager" }, "npm"] }
+
+[[options]]
+id = "node"
+label = "Node.js version"
+type = "choice"
+choices = [
+  { value = "project", label = "The project's (.nvmrc or .node-version)" },
+  { value = "lts", label = "The latest LTS" },
+  { value = "exact", label = "A version I choose" },
+]
+default = { first_of = [{ if_file = ".nvmrc", then = "project" }, { if_file = ".node-version", then = "project" }, "lts"] }
+
+[[options]]
+id = "node_version"
+label = "Node.js version to use"
+type = "text"
+pattern = '\d+(\.\d+){0,2}'
+required = true
+show_if = "node == 'exact'"
+
+[[options]]
+id = "scripts"
+label = "Scripts to run, in order (package.json scripts; missing ones are skipped)"
+type = "list"
+default = ["build", "test"]
+
+[[options]]
+id = "outputs"
+label = "Bring back (patterns in the project)"
+type = "list"
+default = ["dist/**"]
+
+[[options]]
+id = "frozen"
+label = "Install exactly what the lock file says"
+type = "bool"
+default = true
+advanced = true
+
+[[needs]]
+tool = "git"
+
+[[needs]]
+tool = "node"
+version = "{project.node_version}"
+if = "node == 'project'"
+
+[[needs]]
+tool = "node"
+version = "lts"
+if = "node == 'lts'"
+
+[[needs]]
+tool = "node"
+version = "{node_version}"
+if = "node == 'exact'"
+
+[[needs]]
+tool = "bun"
+if = "pm == 'bun'"
+
+[[needs]]
+tool = "windows-build-settings"
+
+[[steps]]
+name = "Node.js"
+script = { windows = "node.ps1" }
+
+[[steps]]
+name = "Packages"
+script = { windows = "install.ps1" }
+
+[[steps]]
+name = "Scripts"
+script = { windows = "scripts.ps1" }
+
+[results]
+bring_back = ["{outputs}"]
