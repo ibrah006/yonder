@@ -106,9 +106,12 @@ class Pill extends StatelessWidget {
 
 /// A big friendly message for an empty or not-yet-loaded place.
 class EmptyState extends StatelessWidget {
-  const EmptyState({super.key, required this.icon, required this.title, this.message, this.action});
+  const EmptyState({super.key, required this.icon, required this.title, this.message, this.action, this.art});
 
   final IconData icon;
+
+  /// Drawn instead of [icon]'s tile, e.g. the logo.
+  final Widget? art;
   final String title;
   final String? message;
   final Widget? action;
@@ -125,15 +128,16 @@ class EmptyState extends StatelessWidget {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Container(
-                width: 56,
-                height: 56,
-                decoration: BoxDecoration(
-                  color: scheme.primaryContainer.withValues(alpha: 0.5),
-                  borderRadius: BorderRadius.circular(16),
-                ),
-                child: Icon(icon, color: scheme.primary, size: 28),
-              ),
+              art ??
+                  Container(
+                    width: 56,
+                    height: 56,
+                    decoration: BoxDecoration(
+                      color: scheme.primaryContainer.withValues(alpha: 0.5),
+                      borderRadius: BorderRadius.circular(16),
+                    ),
+                    child: Icon(icon, color: scheme.primary, size: 28),
+                  ),
               const SizedBox(height: 16),
               Text(title, style: text.titleMedium, textAlign: TextAlign.center),
               if (message != null) ...[
