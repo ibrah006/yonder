@@ -206,10 +206,10 @@ pub fn needed_tools<'a>(
 const CHECK_MARK: &str = "YONDER-TOOL";
 
 /// One job that runs every needed tool's check and reports each (read-only, no admin).
-pub fn check_job(tools: &[NeededTool<'_>], platform: Platform) -> JobSpec {
+pub fn check_job(catalog: &Catalog, tools: &[NeededTool<'_>], platform: Platform) -> JobSpec {
     let mut driver = Driver::new(platform);
     for needed in tools {
-        let script = script_of(needed.tool, &needed.tool.file.check, platform);
+        let script = script_of(catalog, needed.tool, &needed.tool.file.check, platform);
         driver.check(&needed.tool.file.id, needed.version.as_deref(), script);
     }
     driver.into_job("Check tools", false)
@@ -248,6 +248,7 @@ pub fn read_check(log: &str) -> Vec<ToolStatus> {
 /// The installs for `missing` tools: machine-wide ones as one administrator job (needs
 /// the Admin permission), then the build account's as another. Either may be absent.
 pub fn setup_jobs(
+    catalog: &Catalog,
     missing: &[NeededTool<'_>],
     platform: Platform,
 ) -> (Option<JobSpec>, Option<JobSpec>) {
@@ -255,7 +256,7 @@ pub fn setup_jobs(
         let mut driver = Driver::new(platform);
         let mut any = false;
         for needed in missing.iter().filter(|n| n.tool.file.scope == scope) {
-            let script = script_of(needed.tool, &needed.tool.file.install, platform);
+            let script = script_of(catalog, needed.tool, &needed.tool.file.install, platform);
             driver.step(
                 &format!("Install {}", needed.tool.file.name),
                 needed.version.as_deref(),
@@ -359,12 +360,18 @@ pub fn bring_back(
         .collect()
 }
 
-fn script_of(tool: &Tool, files: &PerPlatform, platform: Platform) -> String {
-    files
+/// A tool's script for `platform`, after the shared helpers.
+fn script_of(catalog: &Catalog, tool: &Tool, files: &PerPlatform, platform: Platform) -> String {
+    let script = files
         .for_platform(platform)
         .and_then(|f| tool.script(f))
-        .unwrap_or_default()
-        .to_string()
+        .unwrap_or_default();
+    let helpers = catalog.shared_helpers(platform);
+    if helpers.is_empty() {
+        script.to_string()
+    } else {
+        format!("{helpers}\n{script}")
+    }
 }
 
 /// Builds a job: a short driver on the command line, scripts in environment variables.
@@ -651,10 +658,13 @@ bring_back = ["dist/{version}/**"]
         let facts = project_facts(p.path());
         let tools = needed_tools(&catalog, recipe, &resolved, Platform::Windows, &facts).unwrap();
 
-        let check = check_job(&tools, Platform::Windows);
+        let check = check_job(&catalog, &tools, Platform::Windows);
         assert!(!check.admin);
+        let checks = decode_scripts(&check);
+        // Each tool script starts with the shared helpers.
+        let tails: Vec<&str> = checks.iter().map(|c| c.lines().last().unwrap()).collect();
         assert_eq!(
-            decode_scripts(&check),
+            tails,
             [
                 "echo git check.ps1",
                 "echo shorebird check.ps1",
@@ -662,11 +672,13 @@ bring_back = ["dist/{version}/**"]
             ]
         );
 
-        let (machine, user) = setup_jobs(&tools, Platform::Windows);
+        let (machine, user) = setup_jobs(&catalog, &tools, Platform::Windows);
         assert!(machine.unwrap().admin);
         let user = user.unwrap();
+        let installs = decode_scripts(&user);
+        let tails: Vec<&str> = installs.iter().map(|c| c.lines().last().unwrap()).collect();
         assert_eq!(
-            decode_scripts(&user),
+            tails,
             ["echo shorebird install.ps1", "echo fvm install.ps1"]
         );
         assert!(!user.admin);
