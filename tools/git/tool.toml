@@ -1,0 +1,6 @@
+id = "git"
+name = "Git"
+about = "Version control; most build tools need it. Installed for every account, with long paths on."
+scope = "machine"
+check = { windows = "check.ps1" }
+install = { windows = "install.ps1" }
