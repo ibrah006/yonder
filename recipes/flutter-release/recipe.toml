@@ -124,6 +124,10 @@ version = "{flutter_version}"
 if = "flutter == 'exact'"
 
 [[needs]]
+tool = "flutter-machine"
+if = "flutter == 'machine'"
+
+[[needs]]
 tool = "shorebird"
 if = "shorebird"
 
