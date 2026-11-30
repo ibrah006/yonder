@@ -24,6 +24,10 @@ if (-not (Test-Path (Join-Path $dir 'node.exe'))) {
 if (-not (Test-Path (Join-Path $dir 'node.exe'))) { Fail "Node.js $version didn't unpack into $dir" }
 # pnpm and yarn, as projects pin them (packageManager in package.json).
 $env:Path = "$dir;$env:Path"
-& (Join-Path $dir 'corepack.cmd') enable --install-directory $dir 2>$null
+# Node 25+ no longer ships corepack: add it with npm.
+$corepack = Join-Path $dir 'corepack.cmd'
+if (-not (Test-Path $corepack)) { & (Join-Path $dir 'npm.cmd') install --global --prefix $dir corepack 2>$null | Out-Null }
+if (Test-Path $corepack) { & $corepack enable --install-directory $dir 2>$null | Out-Null }
+else { Step "corepack isn't available; pnpm and yarn projects won't find them" }
 Set-Content -LiteralPath (Join-Path $root ("spec-" + ($spec -replace '[^A-Za-z0-9.]', '_') + '.txt')) -Value $dir
 Step "Node.js $version for $spec, at $dir"
