@@ -1,0 +1,63 @@
+id = "yonder/pyinstaller-exe"
+name = "Python app as a Windows .exe"
+version = "1.0.0"
+summary = "Package a Python app into a Windows executable with PyInstaller on a Windows machine, and bring it back."
+category = "Python & data"
+tags = ["python", "pyinstaller", "exe", "windows"]
+yonder = ">=0.1"
+
+[platforms]
+windows = {}
+
+[fits]
+files = ["pyproject.toml"]
+
+[[options]]
+id = "entry"
+label = "The script to start from"
+type = "text"
+required = true
+default = { first_of = [{ if_file = "main.py", then = "main.py" }, { if_file = "app.py", then = "app.py" }, ""] }
+
+[[options]]
+id = "name"
+label = "Executable name (empty: the script's)"
+type = "text"
+pattern = '[A-Za-z0-9_.-]+'
+
+[[options]]
+id = "onefile"
+label = "One file (slower to start; a folder otherwise)"
+type = "bool"
+default = true
+
+[[options]]
+id = "windowed"
+label = "No console window (a GUI app)"
+type = "bool"
+
+[[options]]
+id = "icon"
+label = "Icon (.ico in the project)"
+type = "text"
+advanced = true
+
+[[options]]
+id = "python"
+label = "Python version (empty: .python-version, else 3.12)"
+type = "text"
+pattern = '3\.\d+(\.\d+)?'
+advanced = true
+
+[[needs]]
+tool = "git"
+
+[[needs]]
+tool = "uv"
+
+[[steps]]
+name = "Build"
+script = { windows = "build.ps1" }
+
+[results]
+bring_back = ["dist/**"]
