@@ -129,3 +129,41 @@ class _LogoPainter extends CustomPainter {
   @override
   bool shouldRepaint(_LogoPainter old) => old.progress != progress || old.bold != bold;
 }
+
+/// The full logo: the mark beside "yonder" in lowercase Sora SemiBold
+/// (brand/README.md). The word sizes itself to the mark.
+class YonderWordmark extends StatelessWidget {
+  const YonderWordmark({super.key, this.size = 22, this.color});
+
+  /// The mark's size; the word is about three quarters of it.
+  final double size;
+  final Color? color;
+
+  @override
+  Widget build(BuildContext context) {
+    final fontSize = size * 0.74;
+    return Semantics(
+      label: 'Yonder',
+      excludeSemantics: true,
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          YonderLogo(size: size),
+          SizedBox(width: size * 0.42),
+          Text(
+            'yonder',
+            style: TextStyle(
+              fontFamily: 'Sora',
+              fontWeight: FontWeight.w600,
+              fontVariations: const [FontVariation('wght', 600)],
+              fontSize: fontSize,
+              letterSpacing: -0.035 * fontSize,
+              height: 1,
+              color: color ?? Theme.of(context).colorScheme.onSurface,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
