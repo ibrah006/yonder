@@ -10,10 +10,7 @@ import 'recipes.dart';
 part 'yonder.freezed.dart';
 
 // These functions are ignored because they are not marked as `pub`: `controller`, `find`, `git_fill`, `job_id`, `job_pub`, `job`, `machine`, `machine`, `on_runtime_pub`, `on_runtime`, `removed`
-// These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`
-
-/// The recipes this app carries.
-List<RecipeInfo> recipes() => RustLib.instance.api.crateApiYonderRecipes();
+// These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`
 
 // Rust type: RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<Shell>>
 abstract class Shell implements RustOpaqueInterface {
@@ -79,13 +76,6 @@ abstract class YonderApp implements RustOpaqueInterface {
   /// Pairs with a machine using the ticket `yonder-agent pair` showed; the machine's
   /// owner approves it there after comparing [`YonderApp::fingerprint`].
   Future<Machine> pair({required String ticket});
-
-  /// Runs a recipe's machine part with administrator rights: tools for every account
-  /// and settings for builds. Needs the admin permission on the machine.
-  Future<Job> prepareMachine({
-    required String machineId,
-    required String recipe,
-  });
 
   /// What `machine` has of the tools the recipe needs with these choices.
   Future<List<ToolCheck>> recipeCheck({
@@ -474,29 +464,6 @@ class ProjectCopy {
           files == other.files &&
           bytes == other.bytes &&
           lastSyncedMs == other.lastSyncedMs;
-}
-
-/// A setup recipe the app can run.
-class RecipeInfo {
-  final String name;
-
-  /// `win`, `mac` or `linux`.
-  final String os;
-  final String about;
-
-  const RecipeInfo({required this.name, required this.os, required this.about});
-
-  @override
-  int get hashCode => name.hashCode ^ os.hashCode ^ about.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is RecipeInfo &&
-          runtimeType == other.runtimeType &&
-          name == other.name &&
-          os == other.os &&
-          about == other.about;
 }
 
 class Removed {
