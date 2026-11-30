@@ -6,9 +6,10 @@
 import '../frb_generated.dart';
 import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 import 'package:freezed_annotation/freezed_annotation.dart' hide protected;
+import 'recipes.dart';
 part 'yonder.freezed.dart';
 
-// These functions are ignored because they are not marked as `pub`: `find`, `git_fill`, `job_id`, `job`, `machine`, `on_runtime`, `removed`
+// These functions are ignored because they are not marked as `pub`: `controller`, `find`, `git_fill`, `job_id`, `job_pub`, `job`, `machine`, `machine`, `on_runtime_pub`, `on_runtime`, `removed`
 // These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`
 
 /// The recipes this app carries.
@@ -84,6 +85,38 @@ abstract class YonderApp implements RustOpaqueInterface {
   Future<Job> prepareMachine({
     required String machineId,
     required String recipe,
+  });
+
+  /// What `machine` has of the tools the recipe needs with these choices.
+  Future<List<ToolCheck>> recipeCheck({
+    required String machineId,
+    required String recipe,
+    String? project,
+    required Map<String, String> given,
+  });
+
+  /// Recipes a job left results for are pulled by recipe_run; this pulls again by hand.
+  Future<String?> recipeHome();
+
+  /// Sends the project, runs the recipe, and (in the background) brings its results
+  /// back into the project when it succeeds. With `save`, keeps the choices in the
+  /// project's .yonder/use.toml.
+  Future<Job> recipeRun({
+    required String machineId,
+    required String recipe,
+    String? project,
+    required Map<String, String> given,
+    required bool save,
+  });
+
+  /// Installs what's missing: machine-wide tools as administrator (needs the Admin
+  /// permission), then the build account's. Waits; returns the setup output.
+  Future<String> recipeSetup({
+    required String machineId,
+    required String recipe,
+    String? project,
+    required Map<String, String> given,
+    required List<String> missing,
   });
 
   /// Cuts another device off a machine, removing what it left unless `keep`.
