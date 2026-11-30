@@ -26,13 +26,32 @@ yonder run win --recipe                  # next time: the saved recipe and choic
 
 ## Built-in recipes
 
-| Recipe | Runs on | What it does |
-|---|---|---|
-| `flutter-release` | Windows | A release build: Windows app or web; the project's Flutter (fvm), an exact one or the machine's; Shorebird; obfuscation with symbols; zip, Inno Setup installer or MSIX; dart-defines, flavor, version override. Brings back `dist/<version>/` and `symbols/<version>/`. |
-| `shorebird-patch` | Windows | A Dart-only fix for a release, to staging or stable. |
-| `flutter-tests` | Windows | Unit and widget tests (with coverage, goldens) or integration tests on the machine's desktop; brings back `test-results.json`. |
+All run on Windows machines today; macOS and Linux arrive with those agents.
 
-macOS and Linux targets arrive with those agents.
+| Category | Recipe | What it does |
+|---|---|---|
+| Flutter & Dart | `flutter-release` | Windows app or web; the project's Flutter (fvm), an exact one or the machine's; Shorebird; obfuscation with symbols; zip, Inno Setup or MSIX; dart-defines, flavor, version override |
+| | `shorebird-patch` | A Dart-only fix for a release, to staging or stable |
+| | `flutter-tests` | Unit/widget tests (coverage, goldens) or integration tests on the desktop |
+| Web & JavaScript | `node-build-test` | npm/pnpm/yarn/bun install and scripts, with the project's Node |
+| | `playwright-tests` | End-to-end tests in Windows browsers; the HTML report comes back |
+| Desktop apps | `electron-app` | electron-builder: NSIS, MSI, portable or zip; optional signing |
+| | `tauri-app` | NSIS and MSI bundles |
+| | `dotnet-publish` | Self-contained, single-file, trimmed or ready-to-run .NET apps |
+| Windows packaging | `sign-windows-files` | Authenticode signing with your .pfx (a saved secret), timestamped |
+| Python & data | `python-tests` | pytest with uv, Poetry or requirements.txt |
+| | `pyinstaller-exe` | A Python app as a Windows .exe |
+| | `pytorch-train` | Training on the NVIDIA GPU; checkpoints come back |
+| Systems languages | `rust-build-test` | cargo build/test/clippy (MSVC) |
+| | `go-build-test` | Tests and cross-compiled binaries |
+| Games & 3D | `unity-build` | The project's Editor version; Windows player or your build method |
+| | `blender-render` | A frame or an animation on the GPU |
+| AI | `ollama-server` | Open models served on the machine; `yonder forward` to use them |
+| Machine | `windows-dev-machine` | Build settings plus the toolchains you pick |
+
+The tools they set up (`tools/`): git, fvm, Flutter, the machine's Flutter, Shorebird,
+Visual Studio C++ tools, NuGet, Inno Setup, Windows build settings, Node.js, Bun, uv,
+Rust, Go, .NET SDK, SignTool, Blender, Ollama, NVIDIA GPU (check only), Unity Editor.
 
 ## Writing a recipe
 
