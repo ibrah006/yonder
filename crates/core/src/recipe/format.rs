@@ -70,6 +70,10 @@ pub struct RecipeFile {
 #[derive(Debug, Clone, Default, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct Fits {
+fn yes() -> bool {
+    true
+}
+
     /// Paths that must exist (a trailing `/` means a folder).
     #[serde(default)]
     pub files: Vec<String>,
