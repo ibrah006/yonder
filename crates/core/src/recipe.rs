@@ -6,3 +6,4 @@
 //! runs only when a machine is missing something.
 
 pub mod condition;
+pub mod format;
