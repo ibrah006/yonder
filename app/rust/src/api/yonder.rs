@@ -39,6 +39,17 @@ async fn on_runtime<T: Send + 'static>(
     RUNTIME.spawn(work).await.context("the task stopped")?
 }
 
+/// For the other API files (not exposed to Dart).
+pub(crate) async fn on_runtime_pub<T: Send + 'static>(
+    work: impl Future<Output = Result<T>> + Send + 'static,
+) -> Result<T> {
+    on_runtime(work).await
+}
+
+pub(crate) fn job_pub(j: JobInfo) -> Job {
+    job(j)
+}
+
 #[frb(init)]
 pub fn init_app() {
     flutter_rust_bridge::setup_default_user_utils();
@@ -334,6 +345,14 @@ impl YonderApp {
     pub fn machines(&self) -> Vec<Machine> {
         let _ = self.controller.reload();
         self.controller.machines().iter().map(machine).collect()
+    }
+
+    pub(crate) fn controller(&self) -> Arc<Controller> {
+        self.controller.clone()
+    }
+
+    pub(crate) fn machine(&self, id: &str) -> Result<PairedMachine> {
+        self.find(id)
     }
 
     fn find(&self, id: &str) -> Result<PairedMachine> {
