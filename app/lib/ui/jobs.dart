@@ -7,6 +7,7 @@ import 'package:flutter/services.dart';
 import '../src/rust/api/yonder.dart';
 import 'ansi.dart';
 import 'format.dart';
+import 'projects.dart';
 import 'theme.dart';
 import 'widgets.dart';
 
