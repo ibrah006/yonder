@@ -6,6 +6,7 @@ import 'package:flutter/services.dart';
 import 'src/rust/api/yonder.dart';
 import 'src/rust/frb_generated.dart';
 import 'ui/devices.dart';
+import 'ui/recipes.dart';
 import 'ui/footprint.dart';
 import 'ui/format.dart';
 import 'ui/jobs.dart';
@@ -601,7 +602,7 @@ class MachineView extends StatelessWidget {
           ]),
         );
     return DefaultTabController(
-      length: 4,
+      length: 5,
       child: Builder(builder: (context) {
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -706,6 +707,7 @@ class MachineView extends StatelessWidget {
                 tabs: [
                   tab(Icons.play_circle_outline_rounded, 'Jobs',
                       busy > 0 ? Badge(label: Text('$busy'), backgroundColor: tones.busy) : null),
+                  tab(Icons.menu_book_outlined, 'Recipes'),
                   tab(Icons.terminal_rounded, 'Terminal'),
                   tab(Icons.inventory_2_outlined, 'Footprint'),
                   tab(Icons.devices_rounded, 'Devices'),
@@ -718,6 +720,14 @@ class MachineView extends StatelessWidget {
                 physics: const NeverScrollableScrollPhysics(),
                 children: [
                   JobsTab(app: app, machine: machine),
+                  Builder(
+                    builder: (context) => RecipesTab(
+                      app: app,
+                      machine: machine,
+                      // Watch it run.
+                      onStarted: (_) => DefaultTabController.of(context).animateTo(0),
+                    ),
+                  ),
                   TerminalTab(app: app, machine: machine),
                   FootprintTab(app: app, machine: machine, onUnpaired: onChanged),
                   DevicesTab(app: app, machine: machine),
