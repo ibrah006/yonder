@@ -321,6 +321,14 @@ pub fn run_job(
     job.env.extend(resolved.env());
     job.env
         .push(("YONDER_RECIPE".into(), recipe.file.id.clone()));
+    // The version each tool was set up at, for steps that pick one (YONDER_TOOL_NODE_VERSION).
+    for needed in tools {
+        if let Some(v) = &needed.version {
+            let id = needed.tool.file.id.to_uppercase().replace('-', "_");
+            job.env
+                .push((format!("YONDER_TOOL_{id}_VERSION"), v.clone()));
+        }
+    }
     job.secrets = secrets(recipe, resolved)?;
     Ok(job)
 }
