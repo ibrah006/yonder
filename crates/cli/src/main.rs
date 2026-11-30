@@ -136,6 +136,13 @@ enum Cmd {
         #[arg(long)]
         source: Option<std::path::PathBuf>,
     },
+    /// Recipes: reusable jobs with their setup (list, show, check a machine, set it up).
+    ///
+    /// Run one with `yonder run <machine> --recipe <name>`.
+    Recipe {
+        #[command(subcommand)]
+        what: recipe::RecipeCmd,
+    },
     /// Save, list or delete secrets your jobs use on a machine (tokens, signing keys).
     Secret {
         #[command(subcommand)]
@@ -362,6 +369,7 @@ async fn run(controller: &Controller, command: Cmd, state: &StateDir) -> Result<
         Cmd::Upgrade { machine, source } => {
             return upgrade::run(controller, &machine, source).await;
         }
+        Cmd::Recipe { what } => return recipe::run(controller, what).await,
         Cmd::Secret { what } => secrets::run(controller, what).await?,
         Cmd::Footprint { machine } => footprint::show(controller, machine).await?,
         Cmd::Clean { machine, what } => footprint::clean(controller, &machine, &what).await?,
