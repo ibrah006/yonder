@@ -108,8 +108,8 @@ bring_back = ["dist/{version}/**"]
 Check a recipe while writing it: `yonder recipe show <name>` reads it (and reports
 mistakes), and `yonder recipe check <machine> <name>` tries its tools on a machine.
 
-## Older commands
+## Shortcuts
 
-`yonder prep`, `yonder setup` and `yonder doctor` still run the earlier
-`flutter-windows` scripts in this folder. They move onto recipes (`yonder recipe
-setup` / `check`) together with the app's Prepare button.
+`yonder setup <machine>` and `yonder prep <machine>` set the machine up for the
+project's recipe (the one it saved, or the one that fits it); `yonder doctor <machine>`
+only checks. In the app, a machine's **Prepare** button opens its Recipes tab.
