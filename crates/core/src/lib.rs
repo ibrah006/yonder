@@ -23,7 +23,6 @@ pub mod permissions;
 pub mod powershell;
 pub mod protocol;
 pub mod recipe;
-pub mod recipes;
 pub mod secrets;
 pub mod stats;
 pub mod store;
