@@ -1,0 +1,7 @@
+id = "node"
+name = "Node.js"
+about = "A Node.js version for the build account (what .nvmrc or .node-version asks for, LTS, or one you choose), with corepack for pnpm and yarn. No admin needed."
+scope = "user"
+versions = true
+check = { windows = "check.ps1" }
+install = { windows = "install.ps1" }
