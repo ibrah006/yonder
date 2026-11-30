@@ -9,7 +9,7 @@ import 'package:freezed_annotation/freezed_annotation.dart' hide protected;
 part 'yonder.freezed.dart';
 
 // These functions are ignored because they are not marked as `pub`: `find`, `git_fill`, `job_id`, `job`, `machine`, `on_runtime`, `removed`
-// These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`
+// These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`
 
 /// The recipes this app carries.
 List<RecipeInfo> recipes() => RustLib.instance.api.crateApiYonderRecipes();
@@ -112,6 +112,15 @@ abstract class YonderApp implements RustOpaqueInterface {
 
   /// Asks a machine how it is; fails if it can't be reached.
   Future<MachineStatus> status({required String machineId});
+
+  /// Copies the git project around `folder` (on this device; `~` is the home folder)
+  /// to a machine, like `yonder run --sync`: tracked and untracked files minus ignored
+  /// ones, plus what `.yonderinclude` lists. Only changes are sent. Run the job in
+  /// `remote_cwd` afterwards.
+  Future<SyncedProject> syncProject({
+    required String machineId,
+    required String folder,
+  });
 
   /// Leaves a machine, removing everything of this device's there unless `keep`.
   Future<Removed> unpair({required String machineId, required bool keep});
@@ -583,4 +592,51 @@ class ShellInfo {
           createdAtMs == other.createdAtMs &&
           exited == other.exited &&
           attached == other.attached;
+}
+
+/// A project folder on this device, as copied to a machine.
+class SyncedProject {
+  /// The folder on the machine matching the chosen one: run the job there.
+  final String remoteCwd;
+
+  /// The project here: the git repository around the chosen folder.
+  final String root;
+  final int files;
+
+  /// Files whose contents had to be sent (the rest were already there).
+  final int sentFiles;
+  final BigInt sentBytes;
+
+  /// Lines of `.yonderinclude` that matched nothing here.
+  final List<String> missing;
+
+  const SyncedProject({
+    required this.remoteCwd,
+    required this.root,
+    required this.files,
+    required this.sentFiles,
+    required this.sentBytes,
+    required this.missing,
+  });
+
+  @override
+  int get hashCode =>
+      remoteCwd.hashCode ^
+      root.hashCode ^
+      files.hashCode ^
+      sentFiles.hashCode ^
+      sentBytes.hashCode ^
+      missing.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is SyncedProject &&
+          runtimeType == other.runtimeType &&
+          remoteCwd == other.remoteCwd &&
+          root == other.root &&
+          files == other.files &&
+          sentFiles == other.sentFiles &&
+          sentBytes == other.sentBytes &&
+          missing == other.missing;
 }
