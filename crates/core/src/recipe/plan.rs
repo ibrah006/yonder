@@ -356,7 +356,15 @@ pub fn bring_back(
         .results
         .bring_back
         .iter()
-        .filter_map(|p| fill(p, resolved, facts))
+        .flat_map(|p| {
+            // A list option on its own ("{outputs}") gives one pattern per item.
+            if let Some(name) = p.strip_prefix('{').and_then(|p| p.strip_suffix('}'))
+                && let Some(Value::List(items)) = resolved.scope.get(name)
+            {
+                return items.iter().map(ToString::to_string).collect::<Vec<_>>();
+            }
+            fill(p, resolved, facts).into_iter().collect()
+        })
         .collect()
 }
 
