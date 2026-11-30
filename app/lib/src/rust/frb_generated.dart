@@ -66,7 +66,7 @@ class RustLib extends BaseEntrypoint<RustLibApi, RustLibApiImpl, RustLibWire> {
   String get codegenVersion => '2.13.0';
 
   @override
-  int get rustContentHash => -1928892523;
+  int get rustContentHash => 166829115;
 
   static const kDefaultExternalLibraryLoaderConfig =
       ExternalLibraryLoaderConfig(
@@ -193,6 +193,12 @@ abstract class RustLibApi extends BaseApi {
   Future<MachineStatus> crateApiYonderYonderAppStatus({
     required YonderApp that,
     required String machineId,
+  });
+
+  Future<SyncedProject> crateApiYonderYonderAppSyncProject({
+    required YonderApp that,
+    required String machineId,
+    required String folder,
   });
 
   Future<Removed> crateApiYonderYonderAppUnpair({
@@ -1151,6 +1157,46 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       );
 
   @override
+  Future<SyncedProject> crateApiYonderYonderAppSyncProject({
+    required YonderApp that,
+    required String machineId,
+    required String folder,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYonderApp(
+            that,
+            serializer,
+          );
+          sse_encode_String(machineId, serializer);
+          sse_encode_String(folder, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 26,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_synced_project,
+          decodeErrorData: sse_decode_AnyhowException,
+        ),
+        constMeta: kCrateApiYonderYonderAppSyncProjectConstMeta,
+        argValues: [that, machineId, folder],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiYonderYonderAppSyncProjectConstMeta =>
+      const TaskConstMeta(
+        debugName: "YonderApp_sync_project",
+        argNames: ["that", "machineId", "folder"],
+      );
+
+  @override
   Future<Removed> crateApiYonderYonderAppUnpair({
     required YonderApp that,
     required String machineId,
@@ -1169,7 +1215,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 26,
+            funcId: 27,
             port: port_,
           );
         },
@@ -1199,7 +1245,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 27,
+            funcId: 28,
             port: port_,
           );
         },
@@ -1223,7 +1269,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       SyncTask(
         callFfi: () {
           final serializer = SseSerializer(generalizedFrbRustBinding);
-          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 28)!;
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 29)!;
         },
         codec: SseCodec(
           decodeSuccessData: sse_decode_list_recipe_info,
@@ -1684,6 +1730,22 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       createdAtMs: dco_decode_u_64(arr[2]),
       exited: dco_decode_bool(arr[3]),
       attached: dco_decode_u_32(arr[4]),
+    );
+  }
+
+  @protected
+  SyncedProject dco_decode_synced_project(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 6)
+      throw Exception('unexpected arr length: expect 6 but see ${arr.length}');
+    return SyncedProject(
+      remoteCwd: dco_decode_String(arr[0]),
+      root: dco_decode_String(arr[1]),
+      files: dco_decode_u_32(arr[2]),
+      sentFiles: dco_decode_u_32(arr[3]),
+      sentBytes: dco_decode_u_64(arr[4]),
+      missing: dco_decode_list_String(arr[5]),
     );
   }
 
@@ -2297,6 +2359,25 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  SyncedProject sse_decode_synced_project(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_remoteCwd = sse_decode_String(deserializer);
+    var var_root = sse_decode_String(deserializer);
+    var var_files = sse_decode_u_32(deserializer);
+    var var_sentFiles = sse_decode_u_32(deserializer);
+    var var_sentBytes = sse_decode_u_64(deserializer);
+    var var_missing = sse_decode_list_String(deserializer);
+    return SyncedProject(
+      remoteCwd: var_remoteCwd,
+      root: var_root,
+      files: var_files,
+      sentFiles: var_sentFiles,
+      sentBytes: var_sentBytes,
+      missing: var_missing,
+    );
+  }
+
+  @protected
   int sse_decode_u_16(SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     return deserializer.buffer.getUint16();
@@ -2824,6 +2905,17 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  void sse_encode_synced_project(SyncedProject self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_String(self.remoteCwd, serializer);
+    sse_encode_String(self.root, serializer);
+    sse_encode_u_32(self.files, serializer);
+    sse_encode_u_32(self.sentFiles, serializer);
+    sse_encode_u_64(self.sentBytes, serializer);
+    sse_encode_list_String(self.missing, serializer);
+  }
+
+  @protected
   void sse_encode_u_16(int self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     serializer.buffer.putUint16(self);
@@ -3055,6 +3147,19 @@ class YonderAppImpl extends RustOpaque implements YonderApp {
       .instance
       .api
       .crateApiYonderYonderAppStatus(that: this, machineId: machineId);
+
+  /// Copies the git project around `folder` (on this device; `~` is the home folder)
+  /// to a machine, like `yonder run --sync`: tracked and untracked files minus ignored
+  /// ones, plus what `.yonderinclude` lists. Only changes are sent. Run the job in
+  /// `remote_cwd` afterwards.
+  Future<SyncedProject> syncProject({
+    required String machineId,
+    required String folder,
+  }) => RustLib.instance.api.crateApiYonderYonderAppSyncProject(
+    that: this,
+    machineId: machineId,
+    folder: folder,
+  );
 
   /// Leaves a machine, removing everything of this device's there unless `keep`.
   Future<Removed> unpair({required String machineId, required bool keep}) =>
