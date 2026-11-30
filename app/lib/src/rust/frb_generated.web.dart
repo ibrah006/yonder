@@ -6,6 +6,7 @@
 // Static analysis wrongly picks the IO variant, thus ignore this
 // ignore_for_file: argument_type_not_assignable
 
+import 'api/recipes.dart';
 import 'api/yonder.dart';
 import 'dart:async';
 import 'dart:convert';
@@ -53,6 +54,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYonderApp(
     dynamic raw,
   );
+
+  @protected
+  Map<String, String> dco_decode_Map_String_String_None(dynamic raw);
 
   @protected
   Shell
@@ -121,6 +125,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   List<Machine> dco_decode_list_machine(dynamic raw);
 
   @protected
+  List<OptionField> dco_decode_list_option_field(dynamic raw);
+
+  @protected
   List<int> dco_decode_list_prim_u_8_loose(dynamic raw);
 
   @protected
@@ -133,10 +140,19 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   List<RecipeInfo> dco_decode_list_recipe_info(dynamic raw);
 
   @protected
+  List<RecipeSummary> dco_decode_list_recipe_summary(dynamic raw);
+
+  @protected
+  List<(String, String)> dco_decode_list_record_string_string(dynamic raw);
+
+  @protected
   List<Secret> dco_decode_list_secret(dynamic raw);
 
   @protected
   List<ShellInfo> dco_decode_list_shell_info(dynamic raw);
+
+  @protected
+  List<ToolCheck> dco_decode_list_tool_check(dynamic raw);
 
   @protected
   LogEvent dco_decode_log_event(dynamic raw);
@@ -166,10 +182,22 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   int? dco_decode_opt_box_autoadd_u_8(dynamic raw);
 
   @protected
+  OptionField dco_decode_option_field(dynamic raw);
+
+  @protected
   ProjectCopy dco_decode_project_copy(dynamic raw);
 
   @protected
+  RecipeForm dco_decode_recipe_form(dynamic raw);
+
+  @protected
   RecipeInfo dco_decode_recipe_info(dynamic raw);
+
+  @protected
+  RecipeSummary dco_decode_recipe_summary(dynamic raw);
+
+  @protected
+  (String, String) dco_decode_record_string_string(dynamic raw);
 
   @protected
   Removed dco_decode_removed(dynamic raw);
@@ -185,6 +213,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   SyncedProject dco_decode_synced_project(dynamic raw);
+
+  @protected
+  ToolCheck dco_decode_tool_check(dynamic raw);
 
   @protected
   int dco_decode_u_16(dynamic raw);
@@ -228,6 +259,11 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   @protected
   YonderApp
   sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYonderApp(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  Map<String, String> sse_decode_Map_String_String_None(
     SseDeserializer deserializer,
   );
 
@@ -302,6 +338,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   List<Machine> sse_decode_list_machine(SseDeserializer deserializer);
 
   @protected
+  List<OptionField> sse_decode_list_option_field(SseDeserializer deserializer);
+
+  @protected
   List<int> sse_decode_list_prim_u_8_loose(SseDeserializer deserializer);
 
   @protected
@@ -314,10 +353,23 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   List<RecipeInfo> sse_decode_list_recipe_info(SseDeserializer deserializer);
 
   @protected
+  List<RecipeSummary> sse_decode_list_recipe_summary(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<(String, String)> sse_decode_list_record_string_string(
+    SseDeserializer deserializer,
+  );
+
+  @protected
   List<Secret> sse_decode_list_secret(SseDeserializer deserializer);
 
   @protected
   List<ShellInfo> sse_decode_list_shell_info(SseDeserializer deserializer);
+
+  @protected
+  List<ToolCheck> sse_decode_list_tool_check(SseDeserializer deserializer);
 
   @protected
   LogEvent sse_decode_log_event(SseDeserializer deserializer);
@@ -347,10 +399,24 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   int? sse_decode_opt_box_autoadd_u_8(SseDeserializer deserializer);
 
   @protected
+  OptionField sse_decode_option_field(SseDeserializer deserializer);
+
+  @protected
   ProjectCopy sse_decode_project_copy(SseDeserializer deserializer);
 
   @protected
+  RecipeForm sse_decode_recipe_form(SseDeserializer deserializer);
+
+  @protected
   RecipeInfo sse_decode_recipe_info(SseDeserializer deserializer);
+
+  @protected
+  RecipeSummary sse_decode_recipe_summary(SseDeserializer deserializer);
+
+  @protected
+  (String, String) sse_decode_record_string_string(
+    SseDeserializer deserializer,
+  );
 
   @protected
   Removed sse_decode_removed(SseDeserializer deserializer);
@@ -366,6 +432,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   SyncedProject sse_decode_synced_project(SseDeserializer deserializer);
+
+  @protected
+  ToolCheck sse_decode_tool_check(SseDeserializer deserializer);
 
   @protected
   int sse_decode_u_16(SseDeserializer deserializer);
@@ -416,6 +485,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   void
   sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYonderApp(
     YonderApp self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_Map_String_String_None(
+    Map<String, String> self,
     SseSerializer serializer,
   );
 
@@ -494,6 +569,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   void sse_encode_list_machine(List<Machine> self, SseSerializer serializer);
 
   @protected
+  void sse_encode_list_option_field(
+    List<OptionField> self,
+    SseSerializer serializer,
+  );
+
+  @protected
   void sse_encode_list_prim_u_8_loose(List<int> self, SseSerializer serializer);
 
   @protected
@@ -515,11 +596,29 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  void sse_encode_list_recipe_summary(
+    List<RecipeSummary> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_record_string_string(
+    List<(String, String)> self,
+    SseSerializer serializer,
+  );
+
+  @protected
   void sse_encode_list_secret(List<Secret> self, SseSerializer serializer);
 
   @protected
   void sse_encode_list_shell_info(
     List<ShellInfo> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_tool_check(
+    List<ToolCheck> self,
     SseSerializer serializer,
   );
 
@@ -551,10 +650,25 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   void sse_encode_opt_box_autoadd_u_8(int? self, SseSerializer serializer);
 
   @protected
+  void sse_encode_option_field(OptionField self, SseSerializer serializer);
+
+  @protected
   void sse_encode_project_copy(ProjectCopy self, SseSerializer serializer);
 
   @protected
+  void sse_encode_recipe_form(RecipeForm self, SseSerializer serializer);
+
+  @protected
   void sse_encode_recipe_info(RecipeInfo self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_recipe_summary(RecipeSummary self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_record_string_string(
+    (String, String) self,
+    SseSerializer serializer,
+  );
 
   @protected
   void sse_encode_removed(Removed self, SseSerializer serializer);
@@ -570,6 +684,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   void sse_encode_synced_project(SyncedProject self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_tool_check(ToolCheck self, SseSerializer serializer);
 
   @protected
   void sse_encode_u_16(int self, SseSerializer serializer);
