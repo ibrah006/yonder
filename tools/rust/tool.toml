@@ -1,0 +1,8 @@
+id = "rust"
+name = "Rust (rustup)"
+about = "rustup with the stable toolchain for the build account (MSVC: needs Visual Studio's C++ tools). The project's rust-toolchain.toml is honoured."
+scope = "user"
+needs = ["visual-studio-cpp"]
+check = { windows = "check.ps1" }
+install = { windows = "install.ps1" }
+paths = { windows = ['%USERPROFILE%\.cargo\bin'] }
