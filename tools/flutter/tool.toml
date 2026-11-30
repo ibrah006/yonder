@@ -1,0 +1,8 @@
+id = "flutter"
+name = "Flutter"
+about = "A Flutter SDK version, installed through fvm for the build account (the version the project pins, or the one you choose)."
+scope = "user"
+versions = true
+needs = ["fvm"]
+check = { windows = "check.ps1" }
+install = { windows = "install.ps1" }
