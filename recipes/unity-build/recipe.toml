@@ -1,0 +1,59 @@
+id = "yonder/unity-build"
+name = "Unity build"
+version = "1.0.0"
+summary = "Build a Unity project on a Windows machine with the Editor version it names – a Windows player, or any target through your build method – and bring the build back."
+category = "Games & 3D"
+tags = ["unity", "game", "build"]
+yonder = ">=0.1"
+
+[platforms]
+windows = {}
+
+[fits]
+files = ["ProjectSettings/ProjectVersion.txt"]
+
+[[options]]
+id = "target"
+label = "Build"
+type = "choice"
+choices = [
+  { value = "windows", label = "Windows player (64-bit)" },
+  { value = "method", label = "With my build method (-executeMethod)" },
+]
+default = "windows"
+
+[[options]]
+id = "method"
+label = "Build method (Namespace.Class.Method)"
+type = "text"
+required = true
+pattern = '[A-Za-z_][A-Za-z0-9_.]*'
+show_if = "target == 'method'"
+
+[[options]]
+id = "output"
+label = "Folder the build goes to (in the project)"
+type = "text"
+default = "Builds/Windows"
+
+[[options]]
+id = "license"
+label = "Activate a license from saved secrets (UNITY_EMAIL, UNITY_PASSWORD, UNITY_SERIAL) first"
+type = "bool"
+advanced = true
+
+[[needs]]
+tool = "unity-editor"
+version = "{project.unity_version}"
+
+[secrets]
+UNITY_EMAIL = { if = "license" }
+UNITY_PASSWORD = { if = "license" }
+UNITY_SERIAL = { if = "license", about = "A Plus/Pro serial. Personal licenses are activated once in Unity Hub on the machine instead." }
+
+[[steps]]
+name = "Build"
+script = { windows = "build.ps1" }
+
+[results]
+bring_back = ["{output}/**", "unity-build.log"]
