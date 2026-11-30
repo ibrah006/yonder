@@ -120,9 +120,9 @@ enum Cmd {
         #[arg(long)]
         recipe: Option<String>,
     },
-    /// Install the tools every account needs and set the machine up for builds (Visual
-    /// Studio, Git, Developer Mode, power…), with administrator rights. Needs the admin
-    /// permission: on the machine, `yonder-agent allow <this device> admin`.
+    /// The same as `yonder setup`: machine-wide tools (Visual Studio, Git…) install
+    /// with administrator rights, which needs the Admin permission
+    /// (`yonder-agent allow <this device> admin` on the machine).
     Prep {
         machine: String,
         /// Recipe to use (default: the one that fits the project you're in).
