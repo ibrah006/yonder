@@ -1,0 +1,6 @@
+id = "blender"
+name = "Blender"
+about = "Blender, for every account, to render scenes from the command line."
+scope = "machine"
+check = { windows = "check.ps1" }
+install = { windows = "install.ps1" }
