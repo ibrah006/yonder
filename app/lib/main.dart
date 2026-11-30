@@ -147,6 +147,7 @@ class _HomeState extends State<Home> {
       return Scaffold(
         body: EmptyState(
           icon: Icons.error_outline,
+          art: const YonderLogo(size: 56),
           title: "Couldn't open Yonder",
           message: openError,
           action: FilledButton.icon(
