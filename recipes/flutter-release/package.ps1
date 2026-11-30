@@ -5,6 +5,8 @@ function Fail([string]$m) { Write-Host "X $m" -ForegroundColor Red; exit 1 }
 $name = $env:YONDER_APP_NAME
 $version = $env:YONDER_APP_VERSION
 $dist = "dist\$version"
+# Only this build's packages: earlier ones in the copy would come back too.
+Remove-Item -Recurse -Force $dist -ErrorAction SilentlyContinue
 New-Item -ItemType Directory -Force $dist | Out-Null
 $distFull = (Resolve-Path $dist).Path
 
