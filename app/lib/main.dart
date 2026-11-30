@@ -652,15 +652,8 @@ class MachineView extends StatelessWidget {
                   ),
                   const SizedBox(width: 8),
                   OutlinedButton.icon(
-                    onPressed: () async {
-                      final job = await showDialog<Job>(
-                        context: context,
-                        builder: (_) => PrepareDialog(app: app, machine: machine),
-                      );
-                      if (job == null || !context.mounted) return;
-                      DefaultTabController.of(context).animateTo(0);
-                      toast(context, 'Preparing ${machine.name}: follow it in Jobs.', icon: Icons.build_outlined);
-                    },
+                    // Setting a machine up is per recipe now: its Recipes tab.
+                    onPressed: () => DefaultTabController.of(context).animateTo(1),
                     icon: const Icon(Icons.build_outlined, size: 18),
                     label: const Text('Prepare'),
                   ),
