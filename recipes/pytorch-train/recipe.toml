@@ -1,0 +1,64 @@
+id = "yonder/pytorch-train"
+name = "PyTorch training on the GPU machine"
+version = "1.0.0"
+summary = "Run a PyTorch training script on another machine's NVIDIA GPU – the project's packages plus CUDA-enabled PyTorch – and bring the checkpoints and logs back."
+category = "Python & data"
+tags = ["pytorch", "cuda", "gpu", "training", "machine learning"]
+yonder = ">=0.1"
+
+[platforms]
+windows = {}
+
+[fits]
+files = ["pyproject.toml"]
+contains = { "pyproject.toml" = "torch" }
+
+[[options]]
+id = "script"
+label = "Training script"
+type = "text"
+required = true
+default = { first_of = [{ if_file = "train.py", then = "train.py" }, ""] }
+
+[[options]]
+id = "args"
+label = "Arguments (one per line)"
+type = "list"
+
+[[options]]
+id = "cuda"
+label = "CUDA build of PyTorch"
+type = "choice"
+choices = ["cu128", "cu126", "cu124", "cpu"]
+default = "cu128"
+
+[[options]]
+id = "outputs"
+label = "Bring back (patterns, one per line)"
+type = "list"
+default = ["checkpoints/**", "runs/**", "outputs/**"]
+
+[[options]]
+id = "python"
+label = "Python version (empty: .python-version, else 3.12)"
+type = "text"
+pattern = '3\.\d+(\.\d+)?'
+advanced = true
+
+[[needs]]
+tool = "uv"
+
+[[needs]]
+tool = "nvidia-gpu"
+if = "cuda != 'cpu'"
+
+[[steps]]
+name = "Environment"
+script = { windows = "env.ps1" }
+
+[[steps]]
+name = "Train"
+script = { windows = "train.ps1" }
+
+[results]
+bring_back = ["{outputs}"]
