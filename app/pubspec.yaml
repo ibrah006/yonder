@@ -65,6 +65,13 @@ flutter:
   # the material Icons class.
   uses-material-design: true
 
+  # Sora (SIL Open Font License, fonts/Sora-OFL.txt): the wordmark's font. A variable
+  # font; the wordmark asks for weight 600 (brand/README.md).
+  fonts:
+    - family: Sora
+      fonts:
+        - asset: fonts/Sora.ttf
+
   # To add assets to your application, add an assets section, like this:
   # assets:
   #   - images/a_dot_burr.jpeg
