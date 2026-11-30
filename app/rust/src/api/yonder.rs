@@ -115,6 +115,21 @@ pub struct Job {
     pub log_bytes: u64,
 }
 
+/// A project folder on this device, as copied to a machine.
+#[derive(Debug, Clone)]
+pub struct SyncedProject {
+    /// The folder on the machine matching the chosen one: run the job there.
+    pub remote_cwd: String,
+    /// The project here: the git repository around the chosen folder.
+    pub root: String,
+    pub files: u32,
+    /// Files whose contents had to be sent (the rest were already there).
+    pub sent_files: u32,
+    pub sent_bytes: u64,
+    /// Lines of `.yonderinclude` that matched nothing here.
+    pub missing: Vec<String>,
+}
+
 /// Part of a job's log, or its end.
 #[derive(Debug, Clone)]
 pub enum LogEvent {
