@@ -3,6 +3,7 @@
 
 // ignore_for_file: unused_import, unused_element, unnecessary_import, duplicate_ignore, invalid_use_of_internal_member, annotate_overrides, non_constant_identifier_names, curly_braces_in_flow_control_structures, prefer_const_literals_to_create_immutables, unused_field
 
+import 'api/recipes.dart';
 import 'api/yonder.dart';
 import 'dart:async';
 import 'dart:convert';
@@ -66,7 +67,7 @@ class RustLib extends BaseEntrypoint<RustLibApi, RustLibApiImpl, RustLibWire> {
   String get codegenVersion => '2.13.0';
 
   @override
-  int get rustContentHash => 166829115;
+  int get rustContentHash => -1840821925;
 
   static const kDefaultExternalLibraryLoaderConfig =
       ExternalLibraryLoaderConfig(
@@ -159,6 +160,34 @@ abstract class RustLibApi extends BaseApi {
     required String recipe,
   });
 
+  Future<List<ToolCheck>> crateApiYonderYonderAppRecipeCheck({
+    required YonderApp that,
+    required String machineId,
+    required String recipe,
+    String? project,
+    required Map<String, String> given,
+  });
+
+  Future<String?> crateApiYonderYonderAppRecipeHome({required YonderApp that});
+
+  Future<Job> crateApiYonderYonderAppRecipeRun({
+    required YonderApp that,
+    required String machineId,
+    required String recipe,
+    String? project,
+    required Map<String, String> given,
+    required bool save,
+  });
+
+  Future<String> crateApiYonderYonderAppRecipeSetup({
+    required YonderApp that,
+    required String machineId,
+    required String recipe,
+    String? project,
+    required Map<String, String> given,
+    required List<String> missing,
+  });
+
   Future<Removed> crateApiYonderYonderAppRevoke({
     required YonderApp that,
     required String machineId,
@@ -208,6 +237,20 @@ abstract class RustLibApi extends BaseApi {
   });
 
   Future<void> crateApiYonderInitApp();
+
+  RecipeForm crateApiRecipesRecipeForm({
+    required String recipe,
+    required String os,
+    String? project,
+    required Map<String, String> given,
+  });
+
+  List<RecipeSummary> crateApiRecipesRecipeList({String? project});
+
+  Map<String, String> crateApiRecipesRecipeSaved({
+    required String recipe,
+    String? project,
+  });
 
   List<RecipeInfo> crateApiYonderRecipes();
 
@@ -917,6 +960,183 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       );
 
   @override
+  Future<List<ToolCheck>> crateApiYonderYonderAppRecipeCheck({
+    required YonderApp that,
+    required String machineId,
+    required String recipe,
+    String? project,
+    required Map<String, String> given,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYonderApp(
+            that,
+            serializer,
+          );
+          sse_encode_String(machineId, serializer);
+          sse_encode_String(recipe, serializer);
+          sse_encode_opt_String(project, serializer);
+          sse_encode_Map_String_String_None(given, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 20,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_list_tool_check,
+          decodeErrorData: sse_decode_AnyhowException,
+        ),
+        constMeta: kCrateApiYonderYonderAppRecipeCheckConstMeta,
+        argValues: [that, machineId, recipe, project, given],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiYonderYonderAppRecipeCheckConstMeta =>
+      const TaskConstMeta(
+        debugName: "YonderApp_recipe_check",
+        argNames: ["that", "machineId", "recipe", "project", "given"],
+      );
+
+  @override
+  Future<String?> crateApiYonderYonderAppRecipeHome({required YonderApp that}) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYonderApp(
+            that,
+            serializer,
+          );
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 21,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_opt_String,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiYonderYonderAppRecipeHomeConstMeta,
+        argValues: [that],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiYonderYonderAppRecipeHomeConstMeta =>
+      const TaskConstMeta(
+        debugName: "YonderApp_recipe_home",
+        argNames: ["that"],
+      );
+
+  @override
+  Future<Job> crateApiYonderYonderAppRecipeRun({
+    required YonderApp that,
+    required String machineId,
+    required String recipe,
+    String? project,
+    required Map<String, String> given,
+    required bool save,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYonderApp(
+            that,
+            serializer,
+          );
+          sse_encode_String(machineId, serializer);
+          sse_encode_String(recipe, serializer);
+          sse_encode_opt_String(project, serializer);
+          sse_encode_Map_String_String_None(given, serializer);
+          sse_encode_bool(save, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 22,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_job,
+          decodeErrorData: sse_decode_AnyhowException,
+        ),
+        constMeta: kCrateApiYonderYonderAppRecipeRunConstMeta,
+        argValues: [that, machineId, recipe, project, given, save],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiYonderYonderAppRecipeRunConstMeta =>
+      const TaskConstMeta(
+        debugName: "YonderApp_recipe_run",
+        argNames: ["that", "machineId", "recipe", "project", "given", "save"],
+      );
+
+  @override
+  Future<String> crateApiYonderYonderAppRecipeSetup({
+    required YonderApp that,
+    required String machineId,
+    required String recipe,
+    String? project,
+    required Map<String, String> given,
+    required List<String> missing,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerYonderApp(
+            that,
+            serializer,
+          );
+          sse_encode_String(machineId, serializer);
+          sse_encode_String(recipe, serializer);
+          sse_encode_opt_String(project, serializer);
+          sse_encode_Map_String_String_None(given, serializer);
+          sse_encode_list_String(missing, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 23,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_String,
+          decodeErrorData: sse_decode_AnyhowException,
+        ),
+        constMeta: kCrateApiYonderYonderAppRecipeSetupConstMeta,
+        argValues: [that, machineId, recipe, project, given, missing],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiYonderYonderAppRecipeSetupConstMeta =>
+      const TaskConstMeta(
+        debugName: "YonderApp_recipe_setup",
+        argNames: [
+          "that",
+          "machineId",
+          "recipe",
+          "project",
+          "given",
+          "missing",
+        ],
+      );
+
+  @override
   Future<Removed> crateApiYonderYonderAppRevoke({
     required YonderApp that,
     required String machineId,
@@ -937,7 +1157,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 20,
+            funcId: 24,
             port: port_,
           );
         },
@@ -981,7 +1201,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 21,
+            funcId: 25,
             port: port_,
           );
         },
@@ -1019,7 +1239,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 22,
+            funcId: 26,
             port: port_,
           );
         },
@@ -1059,7 +1279,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 23,
+            funcId: 27,
             port: port_,
           );
         },
@@ -1097,7 +1317,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 24,
+            funcId: 28,
             port: port_,
           );
         },
@@ -1135,7 +1355,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 25,
+            funcId: 29,
             port: port_,
           );
         },
@@ -1175,7 +1395,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 26,
+            funcId: 30,
             port: port_,
           );
         },
@@ -1215,7 +1435,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 27,
+            funcId: 31,
             port: port_,
           );
         },
@@ -1245,7 +1465,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 28,
+            funcId: 32,
             port: port_,
           );
         },
@@ -1264,12 +1484,97 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       const TaskConstMeta(debugName: "init_app", argNames: []);
 
   @override
+  RecipeForm crateApiRecipesRecipeForm({
+    required String recipe,
+    required String os,
+    String? project,
+    required Map<String, String> given,
+  }) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_String(recipe, serializer);
+          sse_encode_String(os, serializer);
+          sse_encode_opt_String(project, serializer);
+          sse_encode_Map_String_String_None(given, serializer);
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 33)!;
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_recipe_form,
+          decodeErrorData: sse_decode_AnyhowException,
+        ),
+        constMeta: kCrateApiRecipesRecipeFormConstMeta,
+        argValues: [recipe, os, project, given],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiRecipesRecipeFormConstMeta => const TaskConstMeta(
+    debugName: "recipe_form",
+    argNames: ["recipe", "os", "project", "given"],
+  );
+
+  @override
+  List<RecipeSummary> crateApiRecipesRecipeList({String? project}) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_opt_String(project, serializer);
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 34)!;
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_list_recipe_summary,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiRecipesRecipeListConstMeta,
+        argValues: [project],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiRecipesRecipeListConstMeta =>
+      const TaskConstMeta(debugName: "recipe_list", argNames: ["project"]);
+
+  @override
+  Map<String, String> crateApiRecipesRecipeSaved({
+    required String recipe,
+    String? project,
+  }) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_String(recipe, serializer);
+          sse_encode_opt_String(project, serializer);
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 35)!;
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_Map_String_String_None,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiRecipesRecipeSavedConstMeta,
+        argValues: [recipe, project],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiRecipesRecipeSavedConstMeta => const TaskConstMeta(
+    debugName: "recipe_saved",
+    argNames: ["recipe", "project"],
+  );
+
+  @override
   List<RecipeInfo> crateApiYonderRecipes() {
     return handler.executeSync(
       SyncTask(
         callFfi: () {
           final serializer = SseSerializer(generalizedFrbRustBinding);
-          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 29)!;
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 36)!;
         },
         codec: SseCodec(
           decodeSuccessData: sse_decode_list_recipe_info,
@@ -1341,6 +1646,16 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   ) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return YonderAppImpl.frbInternalDcoDecode(raw as List<dynamic>);
+  }
+
+  @protected
+  Map<String, String> dco_decode_Map_String_String_None(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return Map.fromEntries(
+      dco_decode_list_record_string_string(
+        raw,
+      ).map((e) => MapEntry(e.$1, e.$2)),
+    );
   }
 
   @protected
@@ -1510,6 +1825,12 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  List<OptionField> dco_decode_list_option_field(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>).map(dco_decode_option_field).toList();
+  }
+
+  @protected
   List<int> dco_decode_list_prim_u_8_loose(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return raw as List<int>;
@@ -1534,6 +1855,18 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  List<RecipeSummary> dco_decode_list_recipe_summary(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>).map(dco_decode_recipe_summary).toList();
+  }
+
+  @protected
+  List<(String, String)> dco_decode_list_record_string_string(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>).map(dco_decode_record_string_string).toList();
+  }
+
+  @protected
   List<Secret> dco_decode_list_secret(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return (raw as List<dynamic>).map(dco_decode_secret).toList();
@@ -1543,6 +1876,12 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   List<ShellInfo> dco_decode_list_shell_info(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return (raw as List<dynamic>).map(dco_decode_shell_info).toList();
+  }
+
+  @protected
+  List<ToolCheck> dco_decode_list_tool_check(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>).map(dco_decode_tool_check).toList();
   }
 
   @protected
@@ -1641,6 +1980,27 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  OptionField dco_decode_option_field(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 11)
+      throw Exception('unexpected arr length: expect 11 but see ${arr.length}');
+    return OptionField(
+      id: dco_decode_String(arr[0]),
+      label: dco_decode_String(arr[1]),
+      help: dco_decode_opt_String(arr[2]),
+      kind: dco_decode_String(arr[3]),
+      choiceValues: dco_decode_list_String(arr[4]),
+      choiceLabels: dco_decode_list_String(arr[5]),
+      value: dco_decode_String(arr[6]),
+      advanced: dco_decode_bool(arr[7]),
+      required_: dco_decode_bool(arr[8]),
+      hidden: dco_decode_bool(arr[9]),
+      problem: dco_decode_opt_String(arr[10]),
+    );
+  }
+
+  @protected
   ProjectCopy dco_decode_project_copy(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
@@ -1656,6 +2016,24 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  RecipeForm dco_decode_recipe_form(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 8)
+      throw Exception('unexpected arr length: expect 8 but see ${arr.length}');
+    return RecipeForm(
+      id: dco_decode_String(arr[0]),
+      name: dco_decode_String(arr[1]),
+      summary: dco_decode_String(arr[2]),
+      options: dco_decode_list_option_field(arr[3]),
+      problems: dco_decode_list_String(arr[4]),
+      secrets: dco_decode_list_String(arr[5]),
+      bringBack: dco_decode_list_String(arr[6]),
+      steps: dco_decode_list_String(arr[7]),
+    );
+  }
+
+  @protected
   RecipeInfo dco_decode_recipe_info(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
@@ -1666,6 +2044,34 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       os: dco_decode_String(arr[1]),
       about: dco_decode_String(arr[2]),
     );
+  }
+
+  @protected
+  RecipeSummary dco_decode_recipe_summary(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 8)
+      throw Exception('unexpected arr length: expect 8 but see ${arr.length}');
+    return RecipeSummary(
+      id: dco_decode_String(arr[0]),
+      name: dco_decode_String(arr[1]),
+      summary: dco_decode_String(arr[2]),
+      category: dco_decode_String(arr[3]),
+      platforms: dco_decode_list_String(arr[4]),
+      fits: dco_decode_bool(arr[5]),
+      source: dco_decode_String(arr[6]),
+      saved: dco_decode_bool(arr[7]),
+    );
+  }
+
+  @protected
+  (String, String) dco_decode_record_string_string(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 2) {
+      throw Exception('Expected 2 elements, got ${arr.length}');
+    }
+    return (dco_decode_String(arr[0]), dco_decode_String(arr[1]));
   }
 
   @protected
@@ -1746,6 +2152,23 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       sentFiles: dco_decode_u_32(arr[3]),
       sentBytes: dco_decode_u_64(arr[4]),
       missing: dco_decode_list_String(arr[5]),
+    );
+  }
+
+  @protected
+  ToolCheck dco_decode_tool_check(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 7)
+      throw Exception('unexpected arr length: expect 7 but see ${arr.length}');
+    return ToolCheck(
+      id: dco_decode_String(arr[0]),
+      name: dco_decode_String(arr[1]),
+      about: dco_decode_String(arr[2]),
+      version: dco_decode_opt_String(arr[3]),
+      present: dco_decode_bool(arr[4]),
+      found: dco_decode_String(arr[5]),
+      machineWide: dco_decode_bool(arr[6]),
     );
   }
 
@@ -1838,6 +2261,15 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       sse_decode_usize(deserializer),
       sse_decode_i_32(deserializer),
     );
+  }
+
+  @protected
+  Map<String, String> sse_decode_Map_String_String_None(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var inner = sse_decode_list_record_string_string(deserializer);
+    return Map.fromEntries(inner.map((e) => MapEntry(e.$1, e.$2)));
   }
 
   @protected
@@ -2057,6 +2489,18 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  List<OptionField> sse_decode_list_option_field(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <OptionField>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_option_field(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
   List<int> sse_decode_list_prim_u_8_loose(SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     var len_ = sse_decode_i_32(deserializer);
@@ -2095,6 +2539,34 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  List<RecipeSummary> sse_decode_list_recipe_summary(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <RecipeSummary>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_recipe_summary(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
+  List<(String, String)> sse_decode_list_record_string_string(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <(String, String)>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_record_string_string(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
   List<Secret> sse_decode_list_secret(SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
 
@@ -2114,6 +2586,18 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     var ans_ = <ShellInfo>[];
     for (var idx_ = 0; idx_ < len_; ++idx_) {
       ans_.add(sse_decode_shell_info(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
+  List<ToolCheck> sse_decode_list_tool_check(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <ToolCheck>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_tool_check(deserializer));
     }
     return ans_;
   }
@@ -2257,6 +2741,35 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  OptionField sse_decode_option_field(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_id = sse_decode_String(deserializer);
+    var var_label = sse_decode_String(deserializer);
+    var var_help = sse_decode_opt_String(deserializer);
+    var var_kind = sse_decode_String(deserializer);
+    var var_choiceValues = sse_decode_list_String(deserializer);
+    var var_choiceLabels = sse_decode_list_String(deserializer);
+    var var_value = sse_decode_String(deserializer);
+    var var_advanced = sse_decode_bool(deserializer);
+    var var_required_ = sse_decode_bool(deserializer);
+    var var_hidden = sse_decode_bool(deserializer);
+    var var_problem = sse_decode_opt_String(deserializer);
+    return OptionField(
+      id: var_id,
+      label: var_label,
+      help: var_help,
+      kind: var_kind,
+      choiceValues: var_choiceValues,
+      choiceLabels: var_choiceLabels,
+      value: var_value,
+      advanced: var_advanced,
+      required_: var_required_,
+      hidden: var_hidden,
+      problem: var_problem,
+    );
+  }
+
+  @protected
   ProjectCopy sse_decode_project_copy(SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     var var_id = sse_decode_String(deserializer);
@@ -2274,12 +2787,68 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  RecipeForm sse_decode_recipe_form(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_id = sse_decode_String(deserializer);
+    var var_name = sse_decode_String(deserializer);
+    var var_summary = sse_decode_String(deserializer);
+    var var_options = sse_decode_list_option_field(deserializer);
+    var var_problems = sse_decode_list_String(deserializer);
+    var var_secrets = sse_decode_list_String(deserializer);
+    var var_bringBack = sse_decode_list_String(deserializer);
+    var var_steps = sse_decode_list_String(deserializer);
+    return RecipeForm(
+      id: var_id,
+      name: var_name,
+      summary: var_summary,
+      options: var_options,
+      problems: var_problems,
+      secrets: var_secrets,
+      bringBack: var_bringBack,
+      steps: var_steps,
+    );
+  }
+
+  @protected
   RecipeInfo sse_decode_recipe_info(SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     var var_name = sse_decode_String(deserializer);
     var var_os = sse_decode_String(deserializer);
     var var_about = sse_decode_String(deserializer);
     return RecipeInfo(name: var_name, os: var_os, about: var_about);
+  }
+
+  @protected
+  RecipeSummary sse_decode_recipe_summary(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_id = sse_decode_String(deserializer);
+    var var_name = sse_decode_String(deserializer);
+    var var_summary = sse_decode_String(deserializer);
+    var var_category = sse_decode_String(deserializer);
+    var var_platforms = sse_decode_list_String(deserializer);
+    var var_fits = sse_decode_bool(deserializer);
+    var var_source = sse_decode_String(deserializer);
+    var var_saved = sse_decode_bool(deserializer);
+    return RecipeSummary(
+      id: var_id,
+      name: var_name,
+      summary: var_summary,
+      category: var_category,
+      platforms: var_platforms,
+      fits: var_fits,
+      source: var_source,
+      saved: var_saved,
+    );
+  }
+
+  @protected
+  (String, String) sse_decode_record_string_string(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_field0 = sse_decode_String(deserializer);
+    var var_field1 = sse_decode_String(deserializer);
+    return (var_field0, var_field1);
   }
 
   @protected
@@ -2378,6 +2947,27 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  ToolCheck sse_decode_tool_check(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_id = sse_decode_String(deserializer);
+    var var_name = sse_decode_String(deserializer);
+    var var_about = sse_decode_String(deserializer);
+    var var_version = sse_decode_opt_String(deserializer);
+    var var_present = sse_decode_bool(deserializer);
+    var var_found = sse_decode_String(deserializer);
+    var var_machineWide = sse_decode_bool(deserializer);
+    return ToolCheck(
+      id: var_id,
+      name: var_name,
+      about: var_about,
+      version: var_version,
+      present: var_present,
+      found: var_found,
+      machineWide: var_machineWide,
+    );
+  }
+
+  @protected
   int sse_decode_u_16(SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     return deserializer.buffer.getUint16();
@@ -2469,6 +3059,18 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_usize(
       (self as YonderAppImpl).frbInternalSseEncode(move: false),
+      serializer,
+    );
+  }
+
+  @protected
+  void sse_encode_Map_String_String_None(
+    Map<String, String> self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_list_record_string_string(
+      self.entries.map((e) => (e.key, e.value)).toList(),
       serializer,
     );
   }
@@ -2665,6 +3267,18 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  void sse_encode_list_option_field(
+    List<OptionField> self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_option_field(item, serializer);
+    }
+  }
+
+  @protected
   void sse_encode_list_prim_u_8_loose(
     List<int> self,
     SseSerializer serializer,
@@ -2711,6 +3325,30 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  void sse_encode_list_recipe_summary(
+    List<RecipeSummary> self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_recipe_summary(item, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_list_record_string_string(
+    List<(String, String)> self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_record_string_string(item, serializer);
+    }
+  }
+
+  @protected
   void sse_encode_list_secret(List<Secret> self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_i_32(self.length, serializer);
@@ -2728,6 +3366,18 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     sse_encode_i_32(self.length, serializer);
     for (final item in self) {
       sse_encode_shell_info(item, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_list_tool_check(
+    List<ToolCheck> self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_tool_check(item, serializer);
     }
   }
 
@@ -2838,6 +3488,22 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  void sse_encode_option_field(OptionField self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_String(self.id, serializer);
+    sse_encode_String(self.label, serializer);
+    sse_encode_opt_String(self.help, serializer);
+    sse_encode_String(self.kind, serializer);
+    sse_encode_list_String(self.choiceValues, serializer);
+    sse_encode_list_String(self.choiceLabels, serializer);
+    sse_encode_String(self.value, serializer);
+    sse_encode_bool(self.advanced, serializer);
+    sse_encode_bool(self.required_, serializer);
+    sse_encode_bool(self.hidden, serializer);
+    sse_encode_opt_String(self.problem, serializer);
+  }
+
+  @protected
   void sse_encode_project_copy(ProjectCopy self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_String(self.id, serializer);
@@ -2848,11 +3514,47 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  void sse_encode_recipe_form(RecipeForm self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_String(self.id, serializer);
+    sse_encode_String(self.name, serializer);
+    sse_encode_String(self.summary, serializer);
+    sse_encode_list_option_field(self.options, serializer);
+    sse_encode_list_String(self.problems, serializer);
+    sse_encode_list_String(self.secrets, serializer);
+    sse_encode_list_String(self.bringBack, serializer);
+    sse_encode_list_String(self.steps, serializer);
+  }
+
+  @protected
   void sse_encode_recipe_info(RecipeInfo self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_String(self.name, serializer);
     sse_encode_String(self.os, serializer);
     sse_encode_String(self.about, serializer);
+  }
+
+  @protected
+  void sse_encode_recipe_summary(RecipeSummary self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_String(self.id, serializer);
+    sse_encode_String(self.name, serializer);
+    sse_encode_String(self.summary, serializer);
+    sse_encode_String(self.category, serializer);
+    sse_encode_list_String(self.platforms, serializer);
+    sse_encode_bool(self.fits, serializer);
+    sse_encode_String(self.source, serializer);
+    sse_encode_bool(self.saved, serializer);
+  }
+
+  @protected
+  void sse_encode_record_string_string(
+    (String, String) self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_String(self.$1, serializer);
+    sse_encode_String(self.$2, serializer);
   }
 
   @protected
@@ -2913,6 +3615,18 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     sse_encode_u_32(self.sentFiles, serializer);
     sse_encode_u_64(self.sentBytes, serializer);
     sse_encode_list_String(self.missing, serializer);
+  }
+
+  @protected
+  void sse_encode_tool_check(ToolCheck self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_String(self.id, serializer);
+    sse_encode_String(self.name, serializer);
+    sse_encode_String(self.about, serializer);
+    sse_encode_opt_String(self.version, serializer);
+    sse_encode_bool(self.present, serializer);
+    sse_encode_String(self.found, serializer);
+    sse_encode_bool(self.machineWide, serializer);
   }
 
   @protected
@@ -3094,6 +3808,59 @@ class YonderAppImpl extends RustOpaque implements YonderApp {
     that: this,
     machineId: machineId,
     recipe: recipe,
+  );
+
+  /// What `machine` has of the tools the recipe needs with these choices.
+  Future<List<ToolCheck>> recipeCheck({
+    required String machineId,
+    required String recipe,
+    String? project,
+    required Map<String, String> given,
+  }) => RustLib.instance.api.crateApiYonderYonderAppRecipeCheck(
+    that: this,
+    machineId: machineId,
+    recipe: recipe,
+    project: project,
+    given: given,
+  );
+
+  /// Recipes a job left results for are pulled by recipe_run; this pulls again by hand.
+  Future<String?> recipeHome() =>
+      RustLib.instance.api.crateApiYonderYonderAppRecipeHome(that: this);
+
+  /// Sends the project, runs the recipe, and (in the background) brings its results
+  /// back into the project when it succeeds. With `save`, keeps the choices in the
+  /// project's .yonder/use.toml.
+  Future<Job> recipeRun({
+    required String machineId,
+    required String recipe,
+    String? project,
+    required Map<String, String> given,
+    required bool save,
+  }) => RustLib.instance.api.crateApiYonderYonderAppRecipeRun(
+    that: this,
+    machineId: machineId,
+    recipe: recipe,
+    project: project,
+    given: given,
+    save: save,
+  );
+
+  /// Installs what's missing: machine-wide tools as administrator (needs the Admin
+  /// permission), then the build account's. Waits; returns the setup output.
+  Future<String> recipeSetup({
+    required String machineId,
+    required String recipe,
+    String? project,
+    required Map<String, String> given,
+    required List<String> missing,
+  }) => RustLib.instance.api.crateApiYonderYonderAppRecipeSetup(
+    that: this,
+    machineId: machineId,
+    recipe: recipe,
+    project: project,
+    given: given,
+    missing: missing,
   );
 
   /// Cuts another device off a machine, removing what it left unless `keep`.
