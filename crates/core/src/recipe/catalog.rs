@@ -72,6 +72,8 @@ impl Recipe {
         }
         fits.files.iter().all(|f| match f.strip_suffix('/') {
             Some(dir) => root.join(dir).is_dir(),
+            // A pattern (`*.csproj`, `*.{sln,csproj}`) matches a file at the top.
+            None if f.contains(['*', '?', '[', '{']) => top_level_match(root, f),
             None => root.join(f).is_file(),
         }) && fits.contains.iter().all(|(file, text)| {
             std::fs::read_to_string(root.join(file))
@@ -298,8 +300,6 @@ impl Catalog {
     }
 }
 
-fn missing_files<'a>(
-    mut wanted: impl Iterator<Item = &'a str>,
 /// Whether a file directly in `root` matches the glob `pattern`.
 fn top_level_match(root: &Path, pattern: &str) -> bool {
     let Ok(glob) = globset::Glob::new(pattern) else {
@@ -313,6 +313,8 @@ fn top_level_match(root: &Path, pattern: &str) -> bool {
     })
 }
 
+fn missing_files<'a>(
+    mut wanted: impl Iterator<Item = &'a str>,
     files: &BTreeMap<String, String>,
 ) -> Option<String> {
     wanted.find(|f| !files.contains_key(*f)).map(str::to_string)
