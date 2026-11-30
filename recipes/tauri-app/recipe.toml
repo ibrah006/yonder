@@ -1,0 +1,105 @@
+id = "yonder/tauri-app"
+name = "Tauri app for Windows"
+version = "1.0.0"
+summary = "Build a Tauri app's Windows installers (NSIS and MSI) on a Windows machine, and bring the bundles back."
+category = "Desktop apps"
+tags = ["tauri", "rust", "installer", "windows"]
+yonder = ">=0.1"
+
+[platforms]
+windows = { bundles = ["nsis", "msi"] }
+
+[fits]
+files = ["package.json", "src-tauri/"]
+
+[[options]]
+id = "pm"
+label = "Package manager"
+type = "choice"
+choices = ["npm", "pnpm", "yarn", "bun"]
+default = { first_of = [{ detect = "node-package-manager" }, "npm"] }
+
+[[options]]
+id = "node"
+label = "Node.js version"
+type = "choice"
+choices = [
+  { value = "project", label = "The project's (.nvmrc or .node-version)" },
+  { value = "lts", label = "The latest LTS" },
+  { value = "exact", label = "A version I choose" },
+]
+default = { first_of = [{ if_file = ".nvmrc", then = "project" }, { if_file = ".node-version", then = "project" }, "lts"] }
+
+[[options]]
+id = "node_version"
+label = "Node.js version to use"
+type = "text"
+pattern = '\d+(\.\d+){0,2}'
+required = true
+show_if = "node == 'exact'"
+
+[[options]]
+id = "frozen"
+label = "Install exactly what the lock file says"
+type = "bool"
+default = true
+advanced = true
+
+[[options]]
+id = "bundles"
+label = "Installers (one per line)"
+type = "list"
+default = ["nsis", "msi"]
+pattern = '(nsis|msi)'
+
+[[options]]
+id = "debug"
+label = "Debug build"
+type = "bool"
+advanced = true
+
+[[needs]]
+tool = "git"
+
+[[needs]]
+tool = "node"
+version = "{project.node_version}"
+if = "node == 'project'"
+
+[[needs]]
+tool = "node"
+version = "lts"
+if = "node == 'lts'"
+
+[[needs]]
+tool = "node"
+version = "{node_version}"
+if = "node == 'exact'"
+
+[[needs]]
+tool = "bun"
+if = "pm == 'bun'"
+
+[[needs]]
+tool = "windows-build-settings"
+
+[[needs]]
+tool = "rust"
+
+[[needs]]
+tool = "visual-studio-cpp"
+
+[[steps]]
+name = "Node.js"
+script = { windows = "node.ps1" }
+
+[[steps]]
+name = "Packages"
+script = { windows = "install.ps1" }
+
+[[steps]]
+name = "Build"
+script = { windows = "build.ps1" }
+
+[results]
+bring_back = ["src-tauri/target/release/bundle/**", "src-tauri/target/debug/bundle/**"]
