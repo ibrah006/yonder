@@ -468,7 +468,7 @@ class _RecipePanelState extends State<_RecipePanel> {
         if (problems.isNotEmpty) ...[for (final p in problems) ErrorText(p), const SizedBox(height: 8)],
         Row(children: [
           FilledButton.icon(
-            onPressed: starting || problems.isNotEmpty || !ready ? null : _run,
+            onPressed: starting || problems.isNotEmpty || !ready || widget.project == null ? null : _run,
             icon: starting
                 ? const SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2))
                 : const Icon(Icons.play_arrow_rounded, size: 18),
