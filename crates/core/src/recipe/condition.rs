@@ -72,7 +72,10 @@ impl Condition {
         let mut parser = Parser { tokens, at: 0 };
         let expr = parser.or()?;
         if parser.at != parser.tokens.len() {
-            return Err(format!("unexpected {} in `{text}`", parser.tokens[parser.at]));
+            return Err(format!(
+                "unexpected {} in `{text}`",
+                parser.tokens[parser.at]
+            ));
         }
         Ok(Condition(expr))
     }
@@ -220,7 +223,11 @@ fn tokenize(text: &str) -> Result<Vec<Token>, String> {
     Ok(tokens)
 }
 
-fn push(chars: &mut std::iter::Peekable<std::str::Chars<'_>>, tokens: &mut Vec<Token>, token: Token) {
+fn push(
+    chars: &mut std::iter::Peekable<std::str::Chars<'_>>,
+    tokens: &mut Vec<Token>,
+    token: Token,
+) {
     chars.next();
     tokens.push(token);
 }
@@ -287,7 +294,10 @@ impl Parser {
             _ if self.word("not") && self.word_at(1, "in") => {
                 self.at += 2;
                 let right = self.atom()?;
-                return Ok(Expr::Not(Box::new(Expr::In(Box::new(left), Box::new(right)))));
+                return Ok(Expr::Not(Box::new(Expr::In(
+                    Box::new(left),
+                    Box::new(right),
+                ))));
             }
             _ => return Ok(left),
         };
@@ -377,14 +387,25 @@ mod tests {
 
     #[test]
     fn mistakes_are_explained() {
-        for bad in ["", "target ==", "target = 'x'", "(shorebird", "['a'", "'open", "and x", "a b", "x & y"] {
+        for bad in [
+            "",
+            "target ==",
+            "target = 'x'",
+            "(shorebird",
+            "['a'",
+            "'open",
+            "and x",
+            "a b",
+            "x & y",
+        ] {
             assert!(Condition::parse(bad).is_err(), "{bad} should fail");
         }
     }
 
     #[test]
     fn names_are_listed() {
-        let c = Condition::parse("target in ['a'] and not shorebird or platform == 'linux'").unwrap();
+        let c =
+            Condition::parse("target in ['a'] and not shorebird or platform == 'linux'").unwrap();
         assert_eq!(c.names(), ["target", "shorebird", "platform"]);
     }
 }
