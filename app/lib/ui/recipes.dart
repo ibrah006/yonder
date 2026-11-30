@@ -402,7 +402,7 @@ class _RecipePanelState extends State<_RecipePanel> {
         Text(form.name, style: text.headlineSmall),
         const SizedBox(height: 4),
         Text(form.summary, style: text.bodyMedium?.copyWith(color: scheme.onSurfaceVariant)),
-        if (widget.project == null) ...[
+        if (widget.project == null && widget.summary.usesProject) ...[
           const SizedBox(height: 12),
           Notice(
             icon: Icons.folder_off_outlined,
