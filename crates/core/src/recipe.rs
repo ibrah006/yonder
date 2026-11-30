@@ -11,3 +11,4 @@ pub mod format;
 pub mod options;
 pub mod plan;
 pub mod tool;
+pub mod uses;
