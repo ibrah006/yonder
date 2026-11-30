@@ -150,6 +150,9 @@ fn secret_use(item: &str, as_file: bool) -> Result<SecretUse> {
 }
 
 pub async fn run(controller: &Controller, args: RunArgs) -> Result<ExitCode> {
+    if let Some(name) = &args.recipe {
+        return run_recipe(controller, &args, name).await;
+    }
     let mut spec = args.spec()?;
     let machine = controller.pick_machine(&args.machine).await?;
     let synced = if args.sync || !args.pull.is_empty() {
