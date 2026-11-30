@@ -1,0 +1,7 @@
+id = "go"
+name = "Go"
+about = "The Go toolchain for every account. Newer toolchains a project's go.mod asks for download by themselves."
+scope = "machine"
+check = { windows = "check.ps1" }
+install = { windows = "install.ps1" }
+paths = { windows = ['%ProgramFiles%\Go\bin'] }
