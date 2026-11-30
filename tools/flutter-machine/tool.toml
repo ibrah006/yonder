@@ -1,0 +1,8 @@
+id = "flutter-machine"
+name = "Flutter (the machine's)"
+about = "A Flutter for projects that don't pin one: fvm's default (stable) for the build account, or one already on PATH."
+scope = "user"
+needs = ["fvm"]
+check = { windows = "check.ps1" }
+install = { windows = "install.ps1" }
+paths = { windows = ['%USERPROFILE%\fvm\default\bin'] }
