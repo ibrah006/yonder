@@ -1,0 +1,58 @@
+id = "yonder/go-build-test"
+name = "Go build & test"
+version = "1.0.0"
+summary = "Build and test a Go module on another machine – for Windows, or cross-compiled for Linux and macOS – and bring the binaries back."
+category = "Systems languages"
+tags = ["go", "golang", "cross-compile"]
+yonder = ">=0.1"
+
+[platforms]
+windows = {}
+
+[fits]
+files = ["go.mod"]
+
+[[options]]
+id = "packages"
+label = "What to build (package path)"
+type = "text"
+default = "./..."
+
+[[options]]
+id = "targets"
+label = "Build for (os/arch, one per line)"
+type = "list"
+default = ["windows/amd64"]
+pattern = '(windows|linux|darwin|freebsd)/(amd64|arm64|386|arm)'
+
+[[options]]
+id = "test"
+label = "Run the tests"
+type = "bool"
+default = true
+
+[[options]]
+id = "race"
+label = "With the race detector"
+type = "bool"
+show_if = "test"
+advanced = true
+
+[[options]]
+id = "ldflags"
+label = "-ldflags (e.g. -s -w)"
+type = "text"
+advanced = true
+
+[[needs]]
+tool = "git"
+
+[[needs]]
+tool = "go"
+
+[[steps]]
+name = "Build"
+script = { windows = "build.ps1" }
+
+[results]
+bring_back = ["bin/**"]
