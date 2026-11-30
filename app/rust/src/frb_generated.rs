@@ -40,7 +40,7 @@ flutter_rust_bridge::frb_generated_boilerplate!(
     default_rust_auto_opaque = RustAutoOpaqueMoi,
 );
 pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_VERSION: &str = "2.13.0";
-pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_CONTENT_HASH: i32 = -1928892523;
+pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_CONTENT_HASH: i32 = 166829115;
 
 // Section: executor
 
@@ -1486,6 +1486,68 @@ fn wire__crate__api__yonder__YonderApp_status_impl(
         },
     )
 }
+fn wire__crate__api__yonder__YonderApp_sync_project_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_async::<flutter_rust_bridge::for_generated::SseCodec, _, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "YonderApp_sync_project",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_that = <RustOpaqueMoi<
+                flutter_rust_bridge::for_generated::RustAutoOpaqueInner<YonderApp>,
+            >>::sse_decode(&mut deserializer);
+            let api_machine_id = <String>::sse_decode(&mut deserializer);
+            let api_folder = <String>::sse_decode(&mut deserializer);
+            deserializer.end();
+            move |context| async move {
+                transform_result_sse::<_, flutter_rust_bridge::for_generated::anyhow::Error>(
+                    (move || async move {
+                        let mut api_that_guard = None;
+                        let decode_indices_ =
+                            flutter_rust_bridge::for_generated::lockable_compute_decode_order(
+                                vec![flutter_rust_bridge::for_generated::LockableOrderInfo::new(
+                                    &api_that, 0, false,
+                                )],
+                            );
+                        for i in decode_indices_ {
+                            match i {
+                                0 => {
+                                    api_that_guard =
+                                        Some(api_that.lockable_decode_async_ref().await)
+                                }
+                                _ => unreachable!(),
+                            }
+                        }
+                        let api_that_guard = api_that_guard.unwrap();
+                        let output_ok = crate::api::yonder::YonderApp::sync_project(
+                            &*api_that_guard,
+                            api_machine_id,
+                            api_folder,
+                        )
+                        .await?;
+                        std::result::Result::Ok(output_ok)
+                    })()
+                    .await,
+                )
+            }
+        },
+    )
+}
 fn wire__crate__api__yonder__YonderApp_unpair_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
@@ -2165,6 +2227,26 @@ impl SseDecode for crate::api::yonder::ShellInfo {
     }
 }
 
+impl SseDecode for crate::api::yonder::SyncedProject {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_remoteCwd = <String>::sse_decode(deserializer);
+        let mut var_root = <String>::sse_decode(deserializer);
+        let mut var_files = <u32>::sse_decode(deserializer);
+        let mut var_sentFiles = <u32>::sse_decode(deserializer);
+        let mut var_sentBytes = <u64>::sse_decode(deserializer);
+        let mut var_missing = <Vec<String>>::sse_decode(deserializer);
+        return crate::api::yonder::SyncedProject {
+            remote_cwd: var_remoteCwd,
+            root: var_root,
+            files: var_files,
+            sent_files: var_sentFiles,
+            sent_bytes: var_sentBytes,
+            missing: var_missing,
+        };
+    }
+}
+
 impl SseDecode for u16 {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
@@ -2250,8 +2332,11 @@ fn pde_ffi_dispatcher_primary_impl(
         }
         24 => wire__crate__api__yonder__YonderApp_shells_impl(port, ptr, rust_vec_len, data_len),
         25 => wire__crate__api__yonder__YonderApp_status_impl(port, ptr, rust_vec_len, data_len),
-        26 => wire__crate__api__yonder__YonderApp_unpair_impl(port, ptr, rust_vec_len, data_len),
-        27 => wire__crate__api__yonder__init_app_impl(port, ptr, rust_vec_len, data_len),
+        26 => {
+            wire__crate__api__yonder__YonderApp_sync_project_impl(port, ptr, rust_vec_len, data_len)
+        }
+        27 => wire__crate__api__yonder__YonderApp_unpair_impl(port, ptr, rust_vec_len, data_len),
+        28 => wire__crate__api__yonder__init_app_impl(port, ptr, rust_vec_len, data_len),
         _ => unreachable!(),
     }
 }
@@ -2268,7 +2353,7 @@ fn pde_ffi_dispatcher_sync_impl(
         8 => wire__crate__api__yonder__YonderApp_device_name_impl(ptr, rust_vec_len, data_len),
         10 => wire__crate__api__yonder__YonderApp_fingerprint_impl(ptr, rust_vec_len, data_len),
         15 => wire__crate__api__yonder__YonderApp_machines_impl(ptr, rust_vec_len, data_len),
-        28 => wire__crate__api__yonder__recipes_impl(ptr, rust_vec_len, data_len),
+        29 => wire__crate__api__yonder__recipes_impl(ptr, rust_vec_len, data_len),
         _ => unreachable!(),
     }
 }
@@ -2600,6 +2685,31 @@ impl flutter_rust_bridge::IntoIntoDart<crate::api::yonder::ShellInfo>
     for crate::api::yonder::ShellInfo
 {
     fn into_into_dart(self) -> crate::api::yonder::ShellInfo {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::yonder::SyncedProject {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.remote_cwd.into_into_dart().into_dart(),
+            self.root.into_into_dart().into_dart(),
+            self.files.into_into_dart().into_dart(),
+            self.sent_files.into_into_dart().into_dart(),
+            self.sent_bytes.into_into_dart().into_dart(),
+            self.missing.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::api::yonder::SyncedProject
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::yonder::SyncedProject>
+    for crate::api::yonder::SyncedProject
+{
+    fn into_into_dart(self) -> crate::api::yonder::SyncedProject {
         self
     }
 }
@@ -3012,6 +3122,18 @@ impl SseEncode for crate::api::yonder::ShellInfo {
         <u64>::sse_encode(self.created_at_ms, serializer);
         <bool>::sse_encode(self.exited, serializer);
         <u32>::sse_encode(self.attached, serializer);
+    }
+}
+
+impl SseEncode for crate::api::yonder::SyncedProject {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <String>::sse_encode(self.remote_cwd, serializer);
+        <String>::sse_encode(self.root, serializer);
+        <u32>::sse_encode(self.files, serializer);
+        <u32>::sse_encode(self.sent_files, serializer);
+        <u64>::sse_encode(self.sent_bytes, serializer);
+        <Vec<String>>::sse_encode(self.missing, serializer);
     }
 }
 
