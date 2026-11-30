@@ -13,7 +13,6 @@ import 'ui/jobs.dart';
 import 'ui/logo.dart';
 import 'ui/notify.dart';
 import 'ui/pair.dart';
-import 'ui/prepare.dart';
 import 'ui/snapshot.dart';
 import 'ui/terminal.dart';
 import 'ui/theme.dart';
