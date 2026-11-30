@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <!-- Yonder's mark for the macOS icon (Icon Composer layer): the geometry of
+       brand/yonder-icon.svg on the 1024 canvas; the system draws the tile. -->
+  <g transform="scale(10.24) translate(19 19) scale(0.62)" fill="none">
+    <path d="M25 75 A52 52 0 0 1 63 28" stroke="#8FE3BE" stroke-width="8" stroke-linecap="round"/>
+    <circle cx="25" cy="75" r="11" fill="#8FE3BE"/>
+    <circle cx="75" cy="27" r="10" stroke="#8FE3BE" stroke-width="7"/>
+  </g>
+</svg>
