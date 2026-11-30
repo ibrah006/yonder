@@ -205,6 +205,71 @@ pub async fn run(controller: &Controller, args: RunArgs) -> Result<ExitCode> {
     Ok(code)
 }
 
+/// `yonder run <machine> --recipe`: check (and with --setup, set up) the machine, send
+/// the project, run the recipe's steps, and bring its results back.
+async fn run_recipe(controller: &Controller, args: &RunArgs, name: &str) -> Result<ExitCode> {
+    if !args.command.is_empty() {
+        bail!("give either a recipe or a command, not both");
+    }
+    let machine = controller.pick_machine(&args.machine).await?;
+    let name = (!name.is_empty()).then_some(name);
+    let prepared = crate::recipe::Prepared::prepare(name, &machine, &args.opts)?;
+    let recipe_name = prepared.recipe().file.name.clone();
+    if args.setup {
+        prepared.setup(controller, &machine).await?;
+    } else {
+        let missing = prepared.check(controller, &machine).await?;
+        if !missing.is_empty() {
+            bail!(
+                "{} isn't ready for {recipe_name}. Set it up: add --setup, or yonder recipe setup {} {}",
+                machine.name,
+                machine.name,
+                prepared.recipe().file.id
+            );
+        }
+    }
+    prepared.check_secrets(controller, &machine).await?;
+    let synced = if prepared.root.is_some() {
+        Some(crate::workspace::sync_here(controller, &machine).await?)
+    } else {
+        None
+    };
+    let cwd = match (&args.cwd, &synced) {
+        (Some(cwd), _) => Some(cwd.clone()),
+        (None, Some(s)) => Some(s.remote_cwd(&machine)?),
+        (None, None) => None,
+    };
+    let mut spec = prepared.run_job(cwd)?;
+    if let Some(label) = &args.label {
+        spec.label = Some(label.clone());
+    }
+    let job = controller.run(&machine, spec).await?;
+    eprintln!(
+        "[yonder] {recipe_name} on {} as job {}",
+        machine.name, job.meta.id
+    );
+    if args.save {
+        prepared.save(&machine)?;
+    }
+    if args.detach {
+        println!("{}", job.meta.id);
+        return Ok(ExitCode::SUCCESS);
+    }
+    let code = follow(controller, &machine, &job.meta.id, 0).await?;
+    let results = prepared.bring_back();
+    if let Some(synced) = synced
+        && !results.is_empty()
+    {
+        if code == ExitCode::SUCCESS {
+            crate::workspace::pull_into(controller, &machine, &synced.id, &synced.root, &results)
+                .await?;
+        } else {
+            eprintln!("[yonder] the recipe failed; its results weren't brought back");
+        }
+    }
+    Ok(code)
+}
+
 /// Streams a job's output to stdout until it finishes, reconnecting after network drops.
 /// Ctrl-C detaches and leaves the job running.
 pub async fn follow(
