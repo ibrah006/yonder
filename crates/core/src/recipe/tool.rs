@@ -36,6 +36,11 @@ pub struct ToolFile {
     pub needs: Vec<String>,
     pub check: PerPlatform,
     pub install: PerPlatform,
+    /// Folders to put on PATH for later steps, per platform (`windows`, `unix`, `macos`,
+    /// `linux`), with `%VAR%` (Windows) or `$VAR` (elsewhere) expanded on the machine:
+    /// `paths = { windows = ['%USERPROFILE%\.shorebird\bin'] }`.
+    #[serde(default)]
+    pub paths: std::collections::BTreeMap<String, Vec<String>>,
 }
 
 /// Tool ids: lowercase letters, digits and `-`.
@@ -70,6 +75,16 @@ impl ToolFile {
                 ));
             }
         }
+        if let Some(key) = tool
+            .paths
+            .keys()
+            .find(|k| !matches!(k.as_str(), "windows" | "unix" | "macos" | "linux"))
+        {
+            return Err(format!(
+                "tool {}: paths are per windows, unix, macos or linux, not {key}",
+                tool.id
+            ));
+        }
         if tool.platforms().is_empty() {
             return Err(format!(
                 "tool {} has no check and install for any platform",
@@ -77,6 +92,24 @@ impl ToolFile {
             ));
         }
         Ok(tool)
+    }
+
+    /// Folders this tool adds to PATH on `platform`.
+    pub fn paths_for(&self, platform: Platform) -> Vec<&str> {
+        let specific = match platform {
+            Platform::Windows => "windows",
+            Platform::Macos => "macos",
+            Platform::Linux => "linux",
+        };
+        let mut keys = vec![specific];
+        if platform != Platform::Windows {
+            keys.push("unix");
+        }
+        keys.iter()
+            .filter_map(|k| self.paths.get(*k))
+            .flatten()
+            .map(String::as_str)
+            .collect()
     }
 
     /// Platforms with both a check and an install.
@@ -102,6 +135,7 @@ scope = "user"
 needs = ["git"]
 check = { windows = "check.ps1", unix = "check.sh" }
 install = { windows = "install.ps1" }
+paths = { windows = ['%USERPROFILE%\.shorebird\bin'], unix = ["$HOME/.shorebird/bin"] }
 "#;
 
     #[test]
@@ -110,6 +144,7 @@ install = { windows = "install.ps1" }
         assert_eq!(tool.scope, Scope::User);
         // Linux has a check but no install: not a platform it supports.
         assert_eq!(tool.platforms(), [Platform::Windows]);
+        assert_eq!(tool.paths_for(Platform::Linux), ["$HOME/.shorebird/bin"]);
     }
 
     #[test]
