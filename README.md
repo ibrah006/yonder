@@ -23,7 +23,13 @@ yonder run win -- flutter build windows
 
 ## Status
 
-Under active development. Not ready for use yet.
+Usable today for controlling Windows machines from a Mac: jobs, terminals, file sync,
+saved secrets, port forwarding, Wake-on-LAN and screenshots, from the command line or
+the Mac app. Agents for macOS and Linux come later.
+
+There are no signed downloads yet, so build it from source (below). Until the Windows
+code-signing certificate and the Apple Developer ID are in place, Windows SmartScreen
+and macOS Gatekeeper may warn about the programs the first time you run them.
 
 ## Layout
 
