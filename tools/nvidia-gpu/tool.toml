@@ -1,0 +1,6 @@
+id = "nvidia-gpu"
+name = "NVIDIA GPU and driver"
+about = "An NVIDIA graphics card with its driver (nvidia-smi). Yonder can't install a driver: install NVIDIA's on the machine."
+scope = "machine"
+check = { windows = "check.ps1" }
+install = { windows = "install.ps1" }
