@@ -1,0 +1,8 @@
+id = "shorebird"
+name = "Shorebird"
+about = "Code push for Flutter: releases that later Dart-only fixes can patch. Installed for the build account."
+scope = "user"
+needs = ["git"]
+check = { windows = "check.ps1" }
+install = { windows = "install.ps1" }
+paths = { windows = ['%USERPROFILE%\.shorebird\bin'] }
