@@ -14,7 +14,7 @@ use anyhow::{Context, Result, bail};
 use yonder_core::Os;
 use yonder_core::controller::Controller;
 use yonder_core::jobs::JobSpec;
-use yonder_core::recipes;
+use yonder_core::powershell::powershell;
 use yonder_core::store::PairedMachine;
 
 const SCRIPT: &str = include_str!("upgrade.ps1");
@@ -67,7 +67,7 @@ pub async fn run(
     let synced = crate::workspace::sync_at(controller, &machine, &source).await?;
 
     let mut spec = JobSpec::shell("");
-    spec.program = recipes::powershell(SCRIPT, &[]);
+    spec.program = powershell(SCRIPT, &[]);
     spec.cwd = Some(synced.remote.clone());
     spec.label = Some("upgrade agent".into());
     spec.admin = true;
@@ -93,7 +93,7 @@ pub async fn run(
     );
 
     let mut spec = JobSpec::shell("");
-    spec.program = recipes::powershell(SHOW_LOG, &[]);
+    spec.program = powershell(SHOW_LOG, &[]);
     spec.label = Some("upgrade log".into());
     spec.admin = true;
     let job = controller.run(&machine, spec).await?;
