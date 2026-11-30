@@ -1,0 +1,59 @@
+id = "yonder/rust-build-test"
+name = "Rust build & test"
+version = "1.0.0"
+summary = "Build and test a Rust project on Windows (MSVC), with clippy if you like, and bring the executables back."
+category = "Systems languages"
+tags = ["rust", "cargo", "msvc", "windows"]
+yonder = ">=0.1"
+
+[platforms]
+windows = {}
+
+[fits]
+files = ["Cargo.toml"]
+
+[[options]]
+id = "profile"
+label = "Profile"
+type = "choice"
+choices = ["release", "debug"]
+default = "release"
+
+[[options]]
+id = "test"
+label = "Run the tests"
+type = "bool"
+default = true
+
+[[options]]
+id = "clippy"
+label = "Run clippy (warnings fail the job)"
+type = "bool"
+
+[[options]]
+id = "features"
+label = "Features (comma-separated; empty: the defaults)"
+type = "text"
+advanced = true
+
+[[options]]
+id = "all_features"
+label = "All features"
+type = "bool"
+advanced = true
+
+[[needs]]
+tool = "git"
+
+[[needs]]
+tool = "rust"
+
+[[needs]]
+tool = "windows-build-settings"
+
+[[steps]]
+name = "Build"
+script = { windows = "build.ps1" }
+
+[results]
+bring_back = ["target/{profile}/*.exe", "target/{profile}/*.dll"]
