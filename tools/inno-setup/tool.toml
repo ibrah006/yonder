@@ -1,0 +1,7 @@
+id = "inno-setup"
+name = "Inno Setup 6"
+about = "Makes Windows installers (.exe) from an .iss script."
+scope = "machine"
+check = { windows = "check.ps1" }
+install = { windows = "install.ps1" }
+paths = { windows = ['%ProgramFiles(x86)%\Inno Setup 6'] }
