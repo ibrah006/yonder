@@ -279,6 +279,19 @@ class _RecipePanelState extends State<_RecipePanel> {
       _form();
       tools = null; // the needed tools may have changed
     });
+    // Check again once the choices settle.
+    recheck?.cancel();
+    recheck = Timer(const Duration(milliseconds: 600), () {
+      if (mounted && !settingUp) _check();
+    });
+  }
+
+  Timer? recheck;
+
+  @override
+  void dispose() {
+    recheck?.cancel();
+    super.dispose();
   }
 
   Future<void> _check() async {
@@ -353,6 +366,16 @@ class _RecipePanelState extends State<_RecipePanel> {
     } finally {
       if (mounted) setState(() => starting = false);
     }
+  }
+
+  /// Why Run can't be pressed yet, or null.
+  String? _whyNot(List<String> problems, bool ready) {
+    if (widget.project == null) return 'Choose the project folder first.';
+    if (problems.isNotEmpty) return 'Fix the options above first.';
+    if (checking || settingUp) return 'Checking ${widget.machine.name}…';
+    if (tools == null) return 'Check ${widget.machine.name} first.';
+    if (!ready) return 'Set up the missing tools first.';
+    return null;
   }
 
   @override
@@ -468,7 +491,7 @@ class _RecipePanelState extends State<_RecipePanel> {
         if (problems.isNotEmpty) ...[for (final p in problems) ErrorText(p), const SizedBox(height: 8)],
         Row(children: [
           FilledButton.icon(
-            onPressed: starting || problems.isNotEmpty || !ready || widget.project == null ? null : _run,
+            onPressed: starting || _whyNot(problems, ready) != null ? null : _run,
             icon: starting
                 ? const SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2))
                 : const Icon(Icons.play_arrow_rounded, size: 18),
@@ -487,10 +510,10 @@ class _RecipePanelState extends State<_RecipePanel> {
               ),
             ),
         ]),
-        if (!ready && tools != null)
+        if (_whyNot(problems, ready) case final why?)
           Padding(
             padding: const EdgeInsets.only(top: 6),
-            child: Text('Set up the missing tools first.', style: text.bodySmall?.copyWith(color: scheme.outline)),
+            child: Text(why, style: text.bodySmall?.copyWith(color: scheme.outline)),
           ),
         if (runError != null) ErrorText(runError!),
       ],
