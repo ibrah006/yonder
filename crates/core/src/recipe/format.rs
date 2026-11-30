@@ -404,7 +404,7 @@ impl RecipeFile {
                 _ => {}
             }
             if let Some(pattern) = &option.pattern {
-                regex_lite_check(pattern)
+                regex_lite::Regex::new(pattern)
                     .map_err(|e| format!("option \"{}\": pattern {e}", option.id))?;
             }
         }
@@ -482,31 +482,6 @@ impl RecipeFile {
         }
         Ok(())
     }
-}
-
-/// Patterns are checked by the agent-independent rules: balanced brackets, no
-/// lookaround (kept simple so every Yonder version reads them the same).
-fn regex_lite_check(pattern: &str) -> Result<(), String> {
-    let mut depth = 0i32;
-    for c in pattern.chars() {
-        match c {
-            '(' | '[' => depth += 1,
-            ')' | ']' => depth -= 1,
-            _ => {}
-        }
-        if depth < 0 {
-            return Err(format!("`{pattern}` has an unmatched bracket"));
-        }
-    }
-    if depth != 0 {
-        return Err(format!("`{pattern}` has an unmatched bracket"));
-    }
-    if pattern.contains("(?=") || pattern.contains("(?!") || pattern.contains("(?<") {
-        return Err(format!(
-            "`{pattern}` uses lookaround, which isn't supported"
-        ));
-    }
-    Ok(())
 }
 
 #[cfg(test)]
