@@ -70,7 +70,9 @@ pub fn project_facts(root: &Path) -> BTreeMap<String, String> {
     {
         facts.entry("version".into()).or_insert(v.to_string());
     }
-    if let Ok(text) = std::fs::read_to_string(root.join(".nvmrc")) {
+    if let Ok(text) = std::fs::read_to_string(root.join(".nvmrc"))
+        .or_else(|_| std::fs::read_to_string(root.join(".node-version")))
+    {
         facts.insert(
             "project.node_version".into(),
             text.trim().trim_start_matches('v').to_string(),
