@@ -75,14 +75,21 @@ class _JobsTabState extends State<JobsTab> {
 
   Future<void> _again(Job job) async {
     try {
-      final started = await widget.app.runJob(
-        machineId: widget.machine.id,
-        command: job.command,
-        cwd: job.cwd,
-        label: job.label,
-      );
+      // From a project on this Mac: send its latest files first.
+      final local = await Projects.localFor(widget.machine.id, job.cwd);
+      final started = local != null
+          ? await Projects.run(widget.app, widget.machine, local: local, command: job.command, label: job.label)
+          : await widget.app.runJob(
+              machineId: widget.machine.id,
+              command: job.command,
+              cwd: job.cwd,
+              label: job.label,
+            );
       _started(started);
-      if (mounted) toast(context, 'Started again', icon: Icons.replay_rounded);
+      if (mounted) {
+        toast(context, local != null ? 'Sent the latest files and started again' : 'Started again',
+            icon: Icons.replay_rounded);
+      }
     } catch (e) {
       if (mounted) toast(context, errorText(e), error: true);
     }
@@ -683,32 +690,65 @@ class _RunDialog extends StatefulWidget {
   State<_RunDialog> createState() => _RunDialogState();
 }
 
+/// Where a job runs: in the copy of a project on this Mac, or in a folder that's
+/// already on the machine.
+enum _Where { project, machine }
+
 class _RunDialogState extends State<_RunDialog> {
   late final command = TextEditingController(text: widget.like?.command);
+  final project = TextEditingController();
   late final cwd = TextEditingController(text: widget.like?.cwd);
   late final label = TextEditingController(text: widget.like?.label);
-  late bool more = widget.like?.cwd != null || widget.like?.label != null;
-  bool starting = false;
+  late bool more = widget.like?.label != null;
+  late _Where where = widget.like == null ? _Where.project : _Where.machine;
+
+  /// What's happening while starting ("Sending files…"), or null.
+  String? starting;
   String? error;
 
+  @override
+  void initState() {
+    super.initState();
+    // A job that ran in a project's copy: start from the project here again.
+    Projects.localFor(widget.machine.id, widget.like?.cwd).then((local) {
+      if (local == null || !mounted) return;
+      setState(() {
+        project.text = local;
+        where = _Where.project;
+      });
+    });
+  }
+
+  bool get _ready =>
+      command.text.trim().isNotEmpty && (where == _Where.machine || project.text.trim().isNotEmpty);
+
   Future<void> _start() async {
-    if (command.text.trim().isEmpty || starting) return;
+    if (!_ready || starting != null) return;
+    final name = label.text.trim().isEmpty ? null : label.text.trim();
     setState(() {
-      starting = true;
+      starting = where == _Where.project ? 'Sending files…' : 'Starting…';
       error = null;
     });
     try {
-      final job = await widget.app.runJob(
-        machineId: widget.machine.id,
-        command: command.text,
-        cwd: cwd.text.trim().isEmpty ? null : cwd.text.trim(),
-        label: label.text.trim().isEmpty ? null : label.text.trim(),
-      );
+      final job = where == _Where.project
+          ? await Projects.run(
+              widget.app,
+              widget.machine,
+              local: project.text.trim(),
+              command: command.text,
+              label: name,
+            )
+          : await widget.app.runJob(
+              machineId: widget.machine.id,
+              command: command.text,
+              cwd: cwd.text.trim().isEmpty ? null : cwd.text.trim(),
+              label: name,
+            );
       if (mounted) Navigator.pop(context, job);
     } catch (e) {
       if (mounted) {
         setState(() {
-          starting = false;
+          starting = null;
           error = errorText(e);
         });
       }
