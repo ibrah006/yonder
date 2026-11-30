@@ -53,6 +53,10 @@ pub struct RecipeFile {
     /// Platforms it runs on, each with named lists options can choose from
     /// (`choices = "platform.targets"`).
     pub platforms: BTreeMap<Platform, BTreeMap<String, Vec<String>>>,
+    /// Runs in a project's copy (sent first). False for machine-level recipes (a model
+    /// server, setting a machine up), which run in the build account's home.
+    #[serde(default = "yes")]
+    pub project: bool,
     #[serde(default)]
     pub fits: Fits,
     #[serde(default)]
@@ -66,14 +70,14 @@ pub struct RecipeFile {
     pub results: Results,
 }
 
-/// Which projects a recipe fits, so it can be suggested.
-#[derive(Debug, Clone, Default, Deserialize)]
-#[serde(deny_unknown_fields)]
-pub struct Fits {
 fn yes() -> bool {
     true
 }
 
+/// Which projects a recipe fits, so it can be suggested.
+#[derive(Debug, Clone, Default, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Fits {
     /// Paths that must exist (a trailing `/` means a folder).
     #[serde(default)]
     pub files: Vec<String>,
