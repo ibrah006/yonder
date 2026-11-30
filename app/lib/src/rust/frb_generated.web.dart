@@ -184,6 +184,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   ShellInfo dco_decode_shell_info(dynamic raw);
 
   @protected
+  SyncedProject dco_decode_synced_project(dynamic raw);
+
+  @protected
   int dco_decode_u_16(dynamic raw);
 
   @protected
@@ -360,6 +363,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   ShellInfo sse_decode_shell_info(SseDeserializer deserializer);
+
+  @protected
+  SyncedProject sse_decode_synced_project(SseDeserializer deserializer);
 
   @protected
   int sse_decode_u_16(SseDeserializer deserializer);
@@ -561,6 +567,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   void sse_encode_shell_info(ShellInfo self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_synced_project(SyncedProject self, SseSerializer serializer);
 
   @protected
   void sse_encode_u_16(int self, SseSerializer serializer);
