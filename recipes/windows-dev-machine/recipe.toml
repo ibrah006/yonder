@@ -1,0 +1,87 @@
+id = "yonder/windows-dev-machine"
+name = "Prepare a Windows dev machine"
+version = "1.0.0"
+summary = "Set a Windows PC up as a build machine: Git with long paths, Developer Mode, local scripts, no sleep, Defender exclusions, and the toolchains you pick."
+category = "Machine & dev environment"
+tags = ["setup", "windows", "toolchains"]
+yonder = ">=0.1"
+project = false
+
+[platforms]
+windows = {}
+
+[[options]]
+id = "cpp"
+label = "Visual Studio C++ build tools (Flutter, Rust, C++, Electron native modules)"
+type = "bool"
+default = true
+
+[[options]]
+id = "flutter"
+label = "Flutter (fvm and the latest stable)"
+type = "bool"
+
+[[options]]
+id = "node"
+label = "Node.js LTS"
+type = "bool"
+
+[[options]]
+id = "python"
+label = "Python (uv)"
+type = "bool"
+
+[[options]]
+id = "rust"
+label = "Rust"
+type = "bool"
+
+[[options]]
+id = "go"
+label = "Go"
+type = "bool"
+
+[[options]]
+id = "dotnet"
+label = ".NET SDK 8.0"
+type = "bool"
+
+[[needs]]
+tool = "git"
+
+[[needs]]
+tool = "windows-build-settings"
+
+[[needs]]
+tool = "visual-studio-cpp"
+if = "cpp"
+
+[[needs]]
+tool = "flutter-machine"
+if = "flutter"
+
+[[needs]]
+tool = "node"
+version = "lts"
+if = "node"
+
+[[needs]]
+tool = "uv"
+if = "python"
+
+[[needs]]
+tool = "rust"
+if = "rust"
+
+[[needs]]
+tool = "go"
+if = "go"
+
+[[needs]]
+tool = "dotnet-sdk"
+version = "8.0"
+if = "dotnet"
+
+[[steps]]
+name = "Done"
+run = "Write-Host \"$env:COMPUTERNAME is set up for builds.\""
