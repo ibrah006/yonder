@@ -1,0 +1,82 @@
+id = "yonder/dotnet-publish"
+name = ".NET publish"
+version = "1.0.0"
+summary = "Test and publish a .NET app (WPF, WinForms, console, ASP.NET) on Windows: self-contained or not, single file, trimmed, ready-to-run – and bring it back."
+category = "Desktop apps"
+tags = ["dotnet", "csharp", "wpf", "winforms", "publish"]
+yonder = ">=0.1"
+
+[platforms]
+windows = { runtimes = ["win-x64", "win-arm64", "win-x86", "linux-x64", "osx-arm64"] }
+
+[fits]
+files = []
+contains = {}
+
+[[options]]
+id = "project"
+label = "Project or solution (empty: the one in the folder)"
+type = "text"
+
+[[options]]
+id = "sdk"
+label = ".NET SDK channel"
+type = "choice"
+choices = ["8.0", "9.0", "10.0"]
+default = "8.0"
+
+[[options]]
+id = "runtime"
+label = "For"
+type = "choice"
+choices = "platform.runtimes"
+
+[[options]]
+id = "configuration"
+type = "choice"
+choices = ["Release", "Debug"]
+default = "Release"
+
+[[options]]
+id = "self_contained"
+label = "Self-contained (no .NET needed where it runs)"
+type = "bool"
+default = true
+
+[[options]]
+id = "single_file"
+label = "A single file"
+type = "bool"
+
+[[options]]
+id = "trim"
+label = "Trim unused code (test the result!)"
+type = "bool"
+advanced = true
+show_if = "self_contained"
+
+[[options]]
+id = "ready_to_run"
+label = "Ready-to-run (faster start, bigger)"
+type = "bool"
+advanced = true
+
+[[options]]
+id = "test"
+label = "Run dotnet test first"
+type = "bool"
+default = true
+
+[[needs]]
+tool = "git"
+
+[[needs]]
+tool = "dotnet-sdk"
+version = "{sdk}"
+
+[[steps]]
+name = "Publish"
+script = { windows = "publish.ps1" }
+
+[results]
+bring_back = ["publish/**"]
