@@ -1,0 +1,6 @@
+id = "signtool"
+name = "SignTool (Windows SDK)"
+about = "Microsoft's SignTool, from the Windows SDK, to Authenticode-sign executables and installers."
+scope = "machine"
+check = { windows = "check.ps1" }
+install = { windows = "install.ps1" }
