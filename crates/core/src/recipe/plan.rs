@@ -78,6 +78,14 @@ pub fn project_facts(root: &Path) -> BTreeMap<String, String> {
             text.trim().trim_start_matches('v').to_string(),
         );
     }
+    // m_EditorVersion: 2022.3.20f1
+    if let Ok(text) = std::fs::read_to_string(root.join("ProjectSettings/ProjectVersion.txt"))
+        && let Some(v) = text
+            .lines()
+            .find_map(|l| l.strip_prefix("m_EditorVersion:"))
+    {
+        facts.insert("project.unity_version".into(), v.trim().to_string());
+    }
     if let Ok(text) = std::fs::read_to_string(root.join(".python-version")) {
         facts.insert("project.python_version".into(), text.trim().to_string());
     }
