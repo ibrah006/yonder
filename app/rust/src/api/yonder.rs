@@ -461,22 +461,6 @@ impl YonderApp {
         .await
     }
 
-    /// Runs a recipe's machine part with administrator rights: tools for every account
-    /// and settings for builds. Needs the admin permission on the machine.
-    pub async fn prepare_machine(&self, machine_id: String, recipe: String) -> Result<Job> {
-        let (c, m) = (self.controller.clone(), self.find(&machine_id)?);
-        let recipe = yonder_core::recipes::by_name(&recipe)
-            .ok_or_else(|| anyhow!("no recipe called {recipe}"))?;
-        on_runtime(async move {
-            let mut spec = JobSpec::shell("");
-            spec.program = yonder_core::recipes::powershell(recipe.machine_script, &[]);
-            spec.label = Some(format!("prep {}", recipe.name));
-            spec.admin = true;
-            Ok(job(c.run(&m, spec).await?))
-        })
-        .await
-    }
-
     pub async fn cancel_job(&self, machine_id: String, job_id: String) -> Result<Job> {
         let (c, m) = (self.controller.clone(), self.find(&machine_id)?);
         let id = self::job_id(&job_id)?;
