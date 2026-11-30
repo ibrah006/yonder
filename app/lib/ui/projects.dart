@@ -120,35 +120,39 @@ class _ProjectFolderFieldState extends State<ProjectFolderField> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Expanded(
-              child: TextField(
-                controller: widget.controller,
-                onChanged: (_) {
-                  widget.onChanged?.call();
-                  setState(() {});
-                },
-                style: monoStyle(size: 12.5),
-                decoration: const InputDecoration(
-                  labelText: 'Project folder on this Mac',
-                  hintText: '~/code/my-app',
-                  prefixIcon: Icon(Icons.folder_outlined, size: 18),
-                ),
-              ),
+        LayoutBuilder(builder: (context, box) {
+          final field = TextField(
+            controller: widget.controller,
+            onChanged: (_) {
+              widget.onChanged?.call();
+              setState(() {});
+            },
+            style: monoStyle(size: 12.5),
+            decoration: const InputDecoration(
+              labelText: 'Project folder on this Mac',
+              hintText: '~/code/my-app',
+              prefixIcon: Icon(Icons.folder_outlined, size: 18),
             ),
+          );
+          final choose = OutlinedButton.icon(
+            onPressed: _choose,
+            icon: const Icon(Icons.folder_open_rounded, size: 18),
+            label: const Text('Choose…'),
+          );
+          // A narrow column (the Recipes tab): the button goes under the field.
+          if (box.maxWidth < 420) {
+            return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+              field,
+              const SizedBox(height: 8),
+              Align(alignment: Alignment.centerLeft, child: choose),
+            ]);
+          }
+          return Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Expanded(child: field),
             const SizedBox(width: 8),
-            Padding(
-              padding: const EdgeInsets.only(top: 4),
-              child: OutlinedButton.icon(
-                onPressed: _choose,
-                icon: const Icon(Icons.folder_open_rounded, size: 18),
-                label: const Text('Choose…'),
-              ),
-            ),
-          ],
-        ),
+            Padding(padding: const EdgeInsets.only(top: 4), child: choose),
+          ]);
+        }),
         if (recent.where((p) => p != chosen).isNotEmpty) ...[
           const SizedBox(height: 8),
           Wrap(
