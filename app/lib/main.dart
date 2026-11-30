@@ -291,13 +291,7 @@ class _Sidebar extends StatelessWidget {
           const SizedBox(height: titleBarHeight + 8),
           Padding(
             padding: const EdgeInsets.fromLTRB(18, 0, 18, 18),
-            child: Row(
-              children: [
-                const YonderLogo(),
-                const SizedBox(width: 10),
-                Text('Yonder', style: text.titleMedium?.copyWith(letterSpacing: -0.2)),
-              ],
-            ),
+            child: const Row(children: [YonderWordmark()]),
           ),
           Padding(
             padding: const EdgeInsets.fromLTRB(18, 0, 12, 6),
