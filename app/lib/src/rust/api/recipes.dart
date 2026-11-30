@@ -166,6 +166,9 @@ class RecipeSummary {
   /// The project saved choices for it.
   final bool saved;
 
+  /// Runs in a project's copy (false: on the machine itself, like a model server).
+  final bool usesProject;
+
   const RecipeSummary({
     required this.id,
     required this.name,
@@ -175,6 +178,7 @@ class RecipeSummary {
     required this.fits,
     required this.source,
     required this.saved,
+    required this.usesProject,
   });
 
   @override
@@ -186,7 +190,8 @@ class RecipeSummary {
       platforms.hashCode ^
       fits.hashCode ^
       source.hashCode ^
-      saved.hashCode;
+      saved.hashCode ^
+      usesProject.hashCode;
 
   @override
   bool operator ==(Object other) =>
@@ -200,7 +205,8 @@ class RecipeSummary {
           platforms == other.platforms &&
           fits == other.fits &&
           source == other.source &&
-          saved == other.saved;
+          saved == other.saved &&
+          usesProject == other.usesProject;
 }
 
 /// What a machine has of one tool.
