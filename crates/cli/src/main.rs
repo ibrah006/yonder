@@ -105,8 +105,8 @@ enum Cmd {
         #[arg(required = true)]
         patterns: Vec<String>,
     },
-    /// Install what the project you're in needs on a machine (its Flutter, Shorebird…),
-    /// for the build account. Lists anything still missing.
+    /// Install what the project you're in needs on a machine: the tools of its recipe
+    /// (the one it saved, or the one that fits it). Same as `yonder recipe setup`.
     Setup {
         machine: String,
         /// Recipe to use (default: the one that fits the project).
