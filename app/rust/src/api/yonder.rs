@@ -86,28 +86,6 @@ pub struct MachineStatus {
     pub pending_restart: Option<bool>,
 }
 
-/// A setup recipe the app can run.
-#[derive(Debug, Clone)]
-pub struct RecipeInfo {
-    pub name: String,
-    /// `win`, `mac` or `linux`.
-    pub os: String,
-    pub about: String,
-}
-
-/// The recipes this app carries.
-#[frb(sync)]
-pub fn recipes() -> Vec<RecipeInfo> {
-    yonder_core::recipes::RECIPES
-        .iter()
-        .map(|r| RecipeInfo {
-            name: r.name.into(),
-            os: r.os.short_name().into(),
-            about: r.about.into(),
-        })
-        .collect()
-}
-
 /// One job.
 #[derive(Debug, Clone)]
 pub struct Job {
