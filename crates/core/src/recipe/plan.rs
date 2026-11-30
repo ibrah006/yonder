@@ -386,6 +386,8 @@ impl Driver {
         let lines = if platform == Platform::Windows {
             vec![
                 "$ErrorActionPreference = 'Continue'".to_string(),
+                // The step markers (▸ ✗) and tools' own output arrive as UTF-8.
+                "[Console]::OutputEncoding = [Text.Encoding]::UTF8".to_string(),
                 // Runs the script in YONDER_SCRIPT_<n> from a temporary file; its exit code.
                 "function Invoke-YonderScript([int]$n, [string]$version) { \
                  $f = Join-Path $env:TEMP (\"yonder-$PID-$n.ps1\"); \
