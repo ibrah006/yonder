@@ -805,6 +805,43 @@ class _RunDialogState extends State<_RunDialog> {
                   ],
                 ),
               ],
+              const SizedBox(height: 16),
+              Text('WHERE', style: text.labelSmall?.copyWith(color: scheme.onSurfaceVariant)),
+              const SizedBox(height: 8),
+              SegmentedButton<_Where>(
+                segments: const [
+                  ButtonSegment(
+                    value: _Where.project,
+                    icon: Icon(Icons.laptop_mac_rounded, size: 18),
+                    label: Text('A project on this Mac'),
+                  ),
+                  ButtonSegment(
+                    value: _Where.machine,
+                    icon: Icon(Icons.dns_outlined, size: 18),
+                    label: Text('A folder on the machine'),
+                  ),
+                ],
+                selected: {where},
+                showSelectedIcon: false,
+                onSelectionChanged: (s) => setState(() => where = s.first),
+              ),
+              const SizedBox(height: 12),
+              AnimatedSize(
+                duration: const Duration(milliseconds: 200),
+                curve: Curves.easeOutCubic,
+                alignment: Alignment.topCenter,
+                child: where == _Where.project
+                    ? ProjectFolderField(controller: project, onChanged: () => setState(() {}))
+                    : TextField(
+                        controller: cwd,
+                        style: monoStyle(size: 12.5),
+                        decoration: InputDecoration(
+                          labelText: 'Folder on ${widget.machine.name}',
+                          hintText: win ? r"C:\src\my-app (empty: the build account's home)" : "Empty: the build account's home",
+                          prefixIcon: const Icon(Icons.folder_outlined, size: 18),
+                        ),
+                      ),
+              ),
               const SizedBox(height: 8),
               TextButton.icon(
                 onPressed: () => setState(() => more = !more),
@@ -813,7 +850,7 @@ class _RunDialogState extends State<_RunDialog> {
                   duration: const Duration(milliseconds: 180),
                   child: const Icon(Icons.chevron_right_rounded, size: 18),
                 ),
-                label: const Text('Folder and label'),
+                label: const Text('Label'),
               ),
               AnimatedSize(
                 duration: const Duration(milliseconds: 200),
@@ -821,28 +858,16 @@ class _RunDialogState extends State<_RunDialog> {
                 alignment: Alignment.topCenter,
                 child: !more
                     ? const SizedBox(width: double.infinity)
-                    : Column(
-                        children: [
-                          const SizedBox(height: 4),
-                          TextField(
-                            controller: cwd,
-                            style: monoStyle(size: 12.5),
-                            decoration: const InputDecoration(
-                              labelText: 'Folder on the machine',
-                              hintText: "Default: the build account's home",
-                              prefixIcon: Icon(Icons.folder_outlined, size: 18),
-                            ),
+                    : Padding(
+                        padding: const EdgeInsets.only(top: 4),
+                        child: TextField(
+                          controller: label,
+                          decoration: const InputDecoration(
+                            labelText: 'Label',
+                            hintText: 'Shown in the list instead of the command',
+                            prefixIcon: Icon(Icons.label_outline_rounded, size: 18),
                           ),
-                          const SizedBox(height: 10),
-                          TextField(
-                            controller: label,
-                            decoration: const InputDecoration(
-                              labelText: 'Label',
-                              hintText: 'Shown in the list instead of the command',
-                              prefixIcon: Icon(Icons.label_outline_rounded, size: 18),
-                            ),
-                          ),
-                        ],
+                        ),
                       ),
               ),
               if (error != null) ErrorText(error!),
@@ -854,11 +879,11 @@ class _RunDialogState extends State<_RunDialog> {
           const SizedBox(width: 8),
           TextButton(onPressed: () => Navigator.pop(context), child: const Text('Cancel')),
           FilledButton.icon(
-            onPressed: starting || command.text.trim().isEmpty ? null : _start,
-            icon: starting
+            onPressed: starting != null || !_ready ? null : _start,
+            icon: starting != null
                 ? const SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2))
                 : const Icon(Icons.play_arrow_rounded, size: 18),
-            label: const Text('Run'),
+            label: Text(starting ?? 'Run'),
           ),
         ],
       ),
