@@ -323,7 +323,7 @@ impl YonderApp {
             }
 
             let mut synced = None;
-            let cwd = match &root {
+            let cwd = match root.as_ref().filter(|_| r.file.project) {
                 Some(root) => {
                     let chosen = PathBuf::from(project.clone().unwrap_or_default()).canonicalize().unwrap_or(root.clone());
                     let local = {
