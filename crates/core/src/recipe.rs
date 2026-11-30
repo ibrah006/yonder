@@ -5,6 +5,7 @@
 //! back. Tools are shared building blocks with a check and an install each, so setup
 //! runs only when a machine is missing something.
 
+pub mod catalog;
 pub mod condition;
 pub mod format;
 pub mod tool;
