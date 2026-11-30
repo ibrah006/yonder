@@ -300,6 +300,19 @@ impl Catalog {
 
 fn missing_files<'a>(
     mut wanted: impl Iterator<Item = &'a str>,
+/// Whether a file directly in `root` matches the glob `pattern`.
+fn top_level_match(root: &Path, pattern: &str) -> bool {
+    let Ok(glob) = globset::Glob::new(pattern) else {
+        return false;
+    };
+    let matcher = glob.compile_matcher();
+    std::fs::read_dir(root).is_ok_and(|entries| {
+        entries
+            .flatten()
+            .any(|e| e.path().is_file() && matcher.is_match(e.file_name()))
+    })
+}
+
     files: &BTreeMap<String, String>,
 ) -> Option<String> {
     wanted.find(|f| !files.contains_key(*f)).map(str::to_string)
