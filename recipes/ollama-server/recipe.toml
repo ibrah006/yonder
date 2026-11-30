@@ -1,0 +1,43 @@
+id = "yonder/ollama-server"
+name = "Ollama model server"
+version = "1.0.0"
+summary = "Run an open AI model on another machine's GPU with Ollama, and use it from this computer through a forwarded port (yonder forward)."
+category = "AI on your own machine"
+tags = ["ollama", "llm", "ai", "gpu", "server"]
+yonder = ">=0.1"
+project = false
+
+[platforms]
+windows = {}
+
+[[options]]
+id = "models"
+label = "Models to have ready (one per line, e.g. llama3.2, qwen2.5-coder:7b)"
+type = "list"
+default = ["llama3.2"]
+pattern = '[a-z0-9._/-]+(:[A-Za-z0-9._-]+)?'
+
+[[options]]
+id = "port"
+label = "Port on the machine"
+type = "text"
+pattern = '\d{2,5}'
+default = "11434"
+
+[[options]]
+id = "keep_alive"
+label = "Keep models loaded for (e.g. 30m, 24h, -1 for always)"
+type = "text"
+default = "30m"
+advanced = true
+
+[[needs]]
+tool = "ollama"
+
+[[steps]]
+name = "Models"
+script = { windows = "pull.ps1" }
+
+[[steps]]
+name = "Serve"
+script = { windows = "serve.ps1" }
