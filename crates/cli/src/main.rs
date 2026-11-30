@@ -6,6 +6,7 @@
 mod footprint;
 mod forward;
 mod jobs;
+mod recipe;
 mod secrets;
 mod setup;
 mod shell;
