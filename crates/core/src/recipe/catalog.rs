@@ -14,6 +14,11 @@ use super::tool::ToolFile;
 static BUILT_IN_RECIPES: Dir<'_> = include_dir!("$CARGO_MANIFEST_DIR/../../recipes");
 static BUILT_IN_TOOLS: Dir<'_> = include_dir!("$CARGO_MANIFEST_DIR/../../tools");
 
+/// The person's own recipes and tools: `~/.yonder/recipes`, `~/.yonder/tools`.
+pub fn home() -> Option<PathBuf> {
+    directories::BaseDirs::new().map(|b| b.home_dir().join(".yonder"))
+}
+
 /// Largest file a recipe or tool folder may hold: scripts, not payloads.
 const MAX_FILE_BYTES: u64 = 256 * 1024;
 
