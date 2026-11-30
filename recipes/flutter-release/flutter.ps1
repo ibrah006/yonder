@@ -6,8 +6,10 @@ function Fail([string]$m) { Write-Host "X $m" -ForegroundColor Red; exit 1 }
 
 if ($env:YONDER_OPT_FLUTTER -eq 'machine') {
   $cmd = Get-Command flutter -ErrorAction SilentlyContinue | Select-Object -First 1
-  if (-not $cmd) { Fail "there's no Flutter on this machine's PATH; choose the project's version instead" }
-  $flutter = $cmd.Source
+  $default = Join-Path $HOME 'fvm\default\bin\flutter.bat'
+  if ($cmd) { $flutter = $cmd.Source }
+  elseif (Test-Path $default) { $flutter = $default }
+  else { Fail "there's no Flutter for $env:USERNAME on this machine: set it up (Recipes ▸ Set up), or choose the project's version" }
 } else {
   $version = $env:YONDER_OPT_FLUTTER_VERSION
   if (-not $version -and (Test-Path .fvmrc)) { $version = (Get-Content .fvmrc -Raw | ConvertFrom-Json).flutter }
