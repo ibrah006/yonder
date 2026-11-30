@@ -1,0 +1,78 @@
+id = "yonder/shorebird-patch"
+name = "Shorebird patch"
+version = "1.0.0"
+summary = "Send a Dart-only fix to people on a release, built on another machine: published to staging first, or straight to everyone."
+category = "Flutter & Dart"
+tags = ["flutter", "shorebird", "patch", "code push"]
+yonder = ">=0.1"
+
+[platforms]
+windows = { targets = ["windows"] }
+
+[fits]
+files = ["pubspec.yaml", "shorebird.yaml"]
+
+[[options]]
+id = "target"
+label = "Which release"
+type = "choice"
+choices = "platform.targets"
+default = { detect = "flutter-target" }
+
+[[options]]
+id = "release_version"
+label = "Release to patch (name+build)"
+help = "Empty: the version in pubspec.yaml, e.g. 1.8.55+1. Build from the release's commit plus the fix."
+type = "text"
+pattern = '\d+\.\d+\.\d+\+\d+'
+
+[[options]]
+id = "track"
+label = "Publish to"
+type = "choice"
+choices = [
+  { value = "staging", label = "Staging (try it first: shorebird preview --track=staging)" },
+  { value = "stable", label = "Stable (everyone on that release)" },
+]
+default = "staging"
+
+[[options]]
+id = "obfuscate"
+label = "Obfuscate, like the release (keep the symbols)"
+type = "bool"
+default = true
+
+[[options]]
+id = "allow_asset_diffs"
+label = "Allow asset changes (they won't reach people)"
+type = "bool"
+advanced = true
+
+[[options]]
+id = "allow_native_diffs"
+label = "Allow native changes (they won't reach people)"
+type = "bool"
+advanced = true
+
+[[needs]]
+tool = "git"
+
+[[needs]]
+tool = "shorebird"
+
+[[needs]]
+tool = "visual-studio-cpp"
+if = "target == 'windows'"
+
+[[needs]]
+tool = "windows-build-settings"
+
+[secrets]
+SHOREBIRD_TOKEN = { about = "Run `shorebird login:ci` on your computer and save what it prints." }
+
+[[steps]]
+name = "Patch"
+script = { windows = "patch.ps1" }
+
+[results]
+bring_back = ["symbols/{version}/**"]
