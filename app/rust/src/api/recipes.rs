@@ -120,6 +120,7 @@ pub fn recipe_list(project: Option<String>) -> Vec<RecipeSummary> {
             fits: root.as_deref().is_some_and(|root| r.fits(root)),
             source: r.source.label().to_string(),
             saved: saved.find(&r.file.id).is_some(),
+            uses_project: r.file.project,
         })
         .collect();
     list.sort_by(|a, b| (!a.fits, &a.category, &a.name).cmp(&(!b.fits, &b.category, &b.name)));
