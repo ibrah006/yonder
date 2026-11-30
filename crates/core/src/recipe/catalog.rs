@@ -86,6 +86,8 @@ impl Tool {
 pub struct Catalog {
     recipes: BTreeMap<String, Recipe>,
     tools: BTreeMap<String, Tool>,
+    /// Helpers every built-in tool script starts with (`tools/shared.ps1`, `shared.sh`).
+    shared: BTreeMap<String, String>,
     /// Folders that didn't load: (where, why).
     pub problems: Vec<(String, String)>,
 }
@@ -93,7 +95,10 @@ pub struct Catalog {
 impl Catalog {
     /// Only what's built into Yonder.
     pub fn built_in() -> Catalog {
-        let mut catalog = Catalog::default();
+        let mut catalog = Catalog {
+            shared: embedded_files(&BUILT_IN_TOOLS),
+            ..Catalog::default()
+        };
         for dir in BUILT_IN_TOOLS.dirs() {
             catalog.add_tool(
                 Source::BuiltIn,
@@ -270,6 +275,16 @@ impl Catalog {
 
     pub fn tool(&self, id: &str) -> Option<&Tool> {
         self.tools.get(id)
+    }
+
+    /// The helpers tool scripts start with on `platform` (PowerShell on Windows).
+    pub fn shared_helpers(&self, platform: super::format::Platform) -> &str {
+        let name = if platform == super::format::Platform::Windows {
+            "shared.ps1"
+        } else {
+            "shared.sh"
+        };
+        self.shared.get(name).map(String::as_str).unwrap_or("")
     }
 
     /// Recipes that fit the project at `root`.
