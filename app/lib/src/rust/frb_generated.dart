@@ -1961,8 +1961,8 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   RecipeSummary dco_decode_recipe_summary(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
-    if (arr.length != 8)
-      throw Exception('unexpected arr length: expect 8 but see ${arr.length}');
+    if (arr.length != 9)
+      throw Exception('unexpected arr length: expect 9 but see ${arr.length}');
     return RecipeSummary(
       id: dco_decode_String(arr[0]),
       name: dco_decode_String(arr[1]),
@@ -1972,6 +1972,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       fits: dco_decode_bool(arr[5]),
       source: dco_decode_String(arr[6]),
       saved: dco_decode_bool(arr[7]),
+      usesProject: dco_decode_bool(arr[8]),
     );
   }
 
@@ -2719,6 +2720,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     var var_fits = sse_decode_bool(deserializer);
     var var_source = sse_decode_String(deserializer);
     var var_saved = sse_decode_bool(deserializer);
+    var var_usesProject = sse_decode_bool(deserializer);
     return RecipeSummary(
       id: var_id,
       name: var_name,
@@ -2728,6 +2730,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       fits: var_fits,
       source: var_source,
       saved: var_saved,
+      usesProject: var_usesProject,
     );
   }
 
@@ -3415,6 +3418,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     sse_encode_bool(self.fits, serializer);
     sse_encode_String(self.source, serializer);
     sse_encode_bool(self.saved, serializer);
+    sse_encode_bool(self.usesProject, serializer);
   }
 
   @protected
