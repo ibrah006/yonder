@@ -40,6 +40,8 @@ dependencies:
   freezed_annotation: ^3.1.0
   xterm: ^4.0.0
   flutter_local_notifications: ^23.0.3
+  file_selector: ^1.1.0
+  shared_preferences: ^2.5.6
 
 dev_dependencies:
   flutter_test:
