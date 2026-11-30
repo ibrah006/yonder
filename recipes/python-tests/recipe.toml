@@ -1,0 +1,59 @@
+id = "yonder/python-tests"
+name = "Python tests"
+version = "1.0.0"
+summary = "Run a Python project's tests with pytest on another machine – its Python version, its dependencies (uv, Poetry or requirements.txt) – and bring the report back."
+category = "Python & data"
+tags = ["python", "pytest", "uv", "poetry"]
+yonder = ">=0.1"
+
+[platforms]
+windows = {}
+
+[fits]
+files = ["pyproject.toml"]
+
+[[options]]
+id = "deps"
+label = "Dependencies from"
+type = "choice"
+choices = [
+  { value = "uv", label = "uv (pyproject.toml / uv.lock)" },
+  { value = "poetry", label = "Poetry", needs_file = "poetry.lock" },
+  { value = "pip", label = "requirements.txt", needs_file = "requirements*.txt" },
+]
+default = { first_of = [{ detect = "python-tool" }, "uv"] }
+
+[[options]]
+id = "python"
+label = "Python version"
+help = "Empty: the project's .python-version, else 3.12."
+type = "text"
+pattern = '3\.\d+(\.\d+)?'
+
+[[options]]
+id = "args"
+label = "pytest arguments (one per line)"
+type = "list"
+advanced = true
+
+[[options]]
+id = "coverage"
+label = "Measure coverage (needs pytest-cov)"
+type = "bool"
+
+[[needs]]
+tool = "git"
+
+[[needs]]
+tool = "uv"
+
+[[steps]]
+name = "Python and packages"
+script = { windows = "env.ps1" }
+
+[[steps]]
+name = "Tests"
+script = { windows = "test.ps1" }
+
+[results]
+bring_back = ["test-results.xml", "htmlcov/**"]
