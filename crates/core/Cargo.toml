@@ -32,6 +32,7 @@ rmp-serde = "1"
 serde_bytes = "0.11"
 toml = "1.2.3"
 include_dir = "0.7.4"
+regex-lite = "0.1.9"
 
 [dev-dependencies]
 tempfile = "3.27.0"
