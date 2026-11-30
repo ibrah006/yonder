@@ -35,6 +35,8 @@ pub struct RecipeSummary {
     pub source: String,
     /// The project saved choices for it.
     pub saved: bool,
+    /// Runs in a project's copy (false: on the machine itself, like a model server).
+    pub uses_project: bool,
 }
 
 /// One option on the form.
