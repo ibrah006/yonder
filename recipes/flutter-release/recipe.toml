@@ -1,0 +1,165 @@
+id = "yonder/flutter-release"
+name = "Flutter release"
+version = "1.0.0"
+summary = "Build a release of your Flutter app on another machine – optionally with Shorebird, obfuscated, packaged as an installer – and bring it back."
+category = "Flutter & Dart"
+tags = ["flutter", "release", "shorebird", "fvm", "installer"]
+yonder = ">=0.1"
+
+# Android, macOS, iOS and Linux targets arrive with their tools and agents.
+[platforms]
+windows = { targets = ["windows", "web"] }
+
+[fits]
+files = ["pubspec.yaml"]
+contains = { "pubspec.yaml" = "flutter:" }
+
+[[options]]
+id = "target"
+label = "What to build"
+type = "choice"
+choices = "platform.targets"
+default = { detect = "flutter-target" }
+
+[[options]]
+id = "flutter"
+label = "Flutter version"
+type = "choice"
+choices = [
+  { value = "project", label = "The project's (.fvmrc or pubspec), through fvm" },
+  { value = "exact", label = "A version I choose, through fvm" },
+  { value = "machine", label = "Whatever Flutter the machine has" },
+]
+default = { first_of = [{ if_file = ".fvmrc", then = "project" }, { if_file = ".fvm/fvm_config.json", then = "project" }, "machine"] }
+
+[[options]]
+id = "flutter_version"
+label = "Flutter version to use"
+type = "text"
+pattern = '\d+\.\d+\.\d+'
+required = true
+show_if = "flutter == 'exact'"
+
+[[options]]
+id = "shorebird"
+label = "Release with Shorebird (later Dart-only fixes go out as patches)"
+help = "Needs shorebird.yaml in the project and the SHOREBIRD_TOKEN secret (shorebird login:ci)."
+type = "bool"
+default = { if_file = "shorebird.yaml" }
+show_if = "target != 'web'"
+
+[[options]]
+id = "obfuscate"
+label = "Obfuscate, and keep the debug symbols"
+help = "Symbols come back in symbols/<version>/; keep them to read crash reports."
+type = "bool"
+default = true
+show_if = "target != 'web'"
+
+[[options]]
+id = "package"
+label = "Package as"
+type = "choice"
+choices = [
+  { value = "zip", label = "A zip of the app folder" },
+  { value = "inno", label = "An installer (Inno Setup)", needs_file = "windows/**/*.iss" },
+  { value = "msix", label = "MSIX (needs the msix package in pubspec)" },
+]
+default = { first_of = [{ if_file = "windows/**/*.iss", then = "inno" }, "zip"] }
+show_if = "target == 'windows'"
+
+[[options]]
+id = "inno_script"
+label = "Inno Setup script"
+help = "Empty: the first .iss under windows/. It gets /DAppVersion, /DVersionName, /DSourceDir and /DOutputDir."
+type = "text"
+advanced = true
+show_if = "package == 'inno'"
+
+[[options]]
+id = "build_name"
+label = "Version name (instead of pubspec's)"
+type = "text"
+pattern = '\d+\.\d+\.\d+'
+advanced = true
+
+[[options]]
+id = "build_number"
+label = "Build number (instead of pubspec's)"
+type = "text"
+pattern = '\d+'
+advanced = true
+
+[[options]]
+id = "defines"
+label = "Dart defines (NAME=value, one per line)"
+type = "list"
+pattern = '[A-Za-z_][A-Za-z0-9_.]*=.*'
+advanced = true
+
+[[options]]
+id = "define_file"
+label = "Dart defines from a file (e.g. .env, sent with .yonderinclude)"
+type = "text"
+advanced = true
+
+[[options]]
+id = "flavor"
+label = "Flavor"
+type = "text"
+pattern = '[A-Za-z0-9_-]+'
+advanced = true
+
+[[needs]]
+tool = "git"
+
+[[needs]]
+tool = "flutter"
+version = "{project.flutter_version}"
+if = "flutter == 'project'"
+
+[[needs]]
+tool = "flutter"
+version = "{flutter_version}"
+if = "flutter == 'exact'"
+
+[[needs]]
+tool = "shorebird"
+if = "shorebird"
+
+[[needs]]
+tool = "visual-studio-cpp"
+if = "target == 'windows'"
+
+[[needs]]
+tool = "nuget"
+if = "target == 'windows'"
+
+[[needs]]
+tool = "windows-build-settings"
+
+[[needs]]
+tool = "inno-setup"
+if = "package == 'inno'"
+
+[secrets]
+SHOREBIRD_TOKEN = { if = "shorebird", about = "Run `shorebird login:ci` on your computer and save what it prints." }
+
+[[steps]]
+name = "Flutter"
+script = { windows = "flutter.ps1" }
+
+[[steps]]
+name = "Packages"
+script = { windows = "packages.ps1" }
+
+[[steps]]
+name = "Build"
+script = { windows = "build.ps1" }
+
+[[steps]]
+name = "Package"
+script = { windows = "package.ps1" }
+
+[results]
+bring_back = ["dist/{version}/**", "symbols/{version}/**"]
