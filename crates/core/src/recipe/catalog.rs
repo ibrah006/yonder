@@ -457,9 +457,20 @@ script = "greet.ps1"
     fn built_in_recipes_and_tools_all_load() {
         let catalog = Catalog::built_in();
         assert!(catalog.problems.is_empty(), "{:?}", catalog.problems);
-        for tool in ["git", "fvm", "flutter", "shorebird", "visual-studio-cpp", "inno-setup"] {
+        for tool in [
+            "git",
+            "fvm",
+            "flutter",
+            "shorebird",
+            "visual-studio-cpp",
+            "inno-setup",
+        ] {
             assert!(catalog.tool(tool).is_some(), "{tool}");
         }
-        assert!(catalog.shared_helpers(super::super::format::Platform::Windows).contains("function Found"));
+        assert!(
+            catalog
+                .shared_helpers(super::super::format::Platform::Windows)
+                .contains("function Found")
+        );
     }
 }
