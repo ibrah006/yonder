@@ -20,7 +20,7 @@ use yonder_core::secrets::SecretName;
 use yonder_core::store::{default_controller_dir, PairedMachine, StateDir};
 use yonder_core::terminal::SessionId;
 use yonder_core::ticket::PairingTicket;
-use yonder_core::workspace::WorkspaceId;
+use yonder_core::workspace::{LocalProject, WorkspaceId};
 
 use crate::frb_generated::StreamSink;
 
@@ -385,6 +385,59 @@ impl YonderApp {
             spec.cwd = cwd.filter(|c| !c.trim().is_empty());
             spec.label = label.filter(|l| !l.trim().is_empty());
             Ok(job(c.run(&m, spec).await?))
+        })
+        .await
+    }
+
+    /// Copies the git project around `folder` (on this device; `~` is the home folder)
+    /// to a machine, like `yonder run --sync`: tracked and untracked files minus ignored
+    /// ones, plus what `.yonderinclude` lists. Only changes are sent. Run the job in
+    /// `remote_cwd` afterwards.
+    pub async fn sync_project(&self, machine_id: String, folder: String) -> Result<SyncedProject> {
+        let (c, m) = (self.controller.clone(), self.find(&machine_id)?);
+        on_runtime(async move {
+            let folder = match folder.trim().strip_prefix('~') {
+                Some(rest) => format!(
+                    "{}{rest}",
+                    std::env::var("HOME").context("no home folder")?
+                ),
+                None => folder.trim().to_string(),
+            };
+            let chosen = std::path::PathBuf::from(&folder)
+                .canonicalize()
+                .map_err(|_| anyhow!("there's no folder at {folder}"))?;
+            if !chosen.is_dir() {
+                return Err(anyhow!("{folder} is a file; choose a folder"));
+            }
+            if !chosen.ancestors().any(|d| d.join(".git").exists()) {
+                return Err(anyhow!(
+                    "{folder} isn't in a git project. Yonder copies a project's files the way git sees them \
+                     (leaving out what .gitignore lists), so run `git init` there first."
+                ));
+            }
+            let project = {
+                let chosen = chosen.clone();
+                tokio::task::spawn_blocking(move || LocalProject::scan(&chosen))
+                    .await
+                    .context("reading the project stopped")??
+            };
+            let id = WorkspaceId::for_project(&project.root, &c.id());
+            let result = c.sync(&m, &id, &project, |_, _| {}).await?;
+            let root = project.root.canonicalize().unwrap_or(project.root.clone());
+            let separator = if m.os == yonder_core::Os::Windows { "\\" } else { "/" };
+            let mut remote_cwd = result.path.clone();
+            for part in chosen.strip_prefix(&root).unwrap_or(std::path::Path::new("")).components() {
+                remote_cwd.push_str(separator);
+                remote_cwd.push_str(&part.as_os_str().to_string_lossy());
+            }
+            Ok(SyncedProject {
+                remote_cwd,
+                root: project.root.display().to_string(),
+                files: project.files.len() as u32,
+                sent_files: result.sent_files as u32,
+                sent_bytes: result.sent_bytes,
+                missing: project.missing,
+            })
         })
         .await
     }
