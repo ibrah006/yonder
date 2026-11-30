@@ -1,0 +1,6 @@
+id = "visual-studio-cpp"
+name = "Visual Studio C++ build tools"
+about = "MSVC, CMake and the Windows SDK (Desktop development with C++). Several GB; the first install takes 20+ minutes."
+scope = "machine"
+check = { windows = "check.ps1" }
+install = { windows = "install.ps1" }
