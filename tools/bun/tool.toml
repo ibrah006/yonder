@@ -1,0 +1,7 @@
+id = "bun"
+name = "Bun"
+about = "The Bun JavaScript runtime and package manager, for the build account."
+scope = "user"
+check = { windows = "check.ps1" }
+install = { windows = "install.ps1" }
+paths = { windows = ['%USERPROFILE%\.bun\bin'] }
