@@ -1,0 +1,6 @@
+id = "windows-build-settings"
+name = "Windows build settings"
+about = "Long paths, local scripts allowed, no sleep on mains power, and Defender skipping Yonder's project copies and build caches."
+scope = "machine"
+check = { windows = "check.ps1" }
+install = { windows = "install.ps1" }
