@@ -6,7 +6,8 @@ if (-not $py) { $py = '3.12' }
 & uv venv --allow-existing --python $py .venv; if ($LASTEXITCODE) { exit $LASTEXITCODE }
 $index = "https://download.pytorch.org/whl/$env:YONDER_OPT_CUDA"
 & uv pip install --python .venv torch torchvision torchaudio --index-url $index; if ($LASTEXITCODE) { exit $LASTEXITCODE }
-if (Test-Path pyproject.toml) { & uv pip install --python .venv -e . --extra-index-url $index }
+# The project's dependencies (not the project as a package: training code often isn't one).
+if (Test-Path pyproject.toml) { & uv pip install --python .venv -r pyproject.toml --extra-index-url $index }
 elseif (Test-Path requirements.txt) { & uv pip install --python .venv -r requirements.txt --extra-index-url $index }
 if ($LASTEXITCODE) { exit $LASTEXITCODE }
 # Python runs through uv (see python-tests/env.ps1: antivirus tools).
