@@ -883,6 +883,7 @@ bring_back = ["dist/{version}/**"]
                             "version" => "1.2.3",
                             "package" => "Publisher.App",
                             "urls" => "https://example.com/app.exe",
+                            "url" => "https://example.com/app.zip",
                             "method" => "Builder.Build",
                             "exe" => "%LOCALAPPDATA%\\App\\app.exe",
                             _ => "sample",
