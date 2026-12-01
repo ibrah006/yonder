@@ -1,0 +1,6 @@
+id = "php"
+name = "PHP"
+about = "PHP for the command line, for every account."
+scope = "machine"
+check = { windows = "check.ps1" }
+install = { windows = "install.ps1" }
