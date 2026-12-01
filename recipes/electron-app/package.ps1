@@ -7,6 +7,6 @@ if ($env:YONDER_OPT_SIGN -eq 'true') {
 } else {
   $env:CSC_IDENTITY_AUTO_DISCOVERY = 'false'
 }
-$targets = ("$env:YONDER_OPT_TARGETS" -split "`n" | ForEach-Object { $_.Trim() } | Where-Object { $_ })
+$targets = @("$env:YONDER_OPT_TARGETS" -split "`n" | ForEach-Object { $_.Trim() } | Where-Object { $_ })
 & npx electron-builder --win @targets --publish never
 exit $LASTEXITCODE
