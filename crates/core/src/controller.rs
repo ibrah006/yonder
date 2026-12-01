@@ -624,9 +624,10 @@ impl Controller {
             from,
             follow,
         };
-        let signed = SignedRequest::new(&self.key, machine.id, command);
         let result: Result<JobInfo> = async {
             let (mut send, mut recv) = self.open_stream(machine).await?;
+            // Signed once connected, so a slow connection can't make it stale.
+            let signed = SignedRequest::new(&self.key, machine.id, command);
             write_message(&mut send, &signed).await?;
             loop {
                 match read_frame::<Response>(&mut recv).await? {
