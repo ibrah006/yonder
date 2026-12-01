@@ -249,6 +249,9 @@ class _RecipePanelState extends State<_RecipePanel> {
   bool advanced = false;
 
   List<ToolCheck>? tools;
+
+  /// When [tools] was checked (it may come from an earlier visit).
+  DateTime? checkedAt;
   bool checking = false;
   bool settingUp = false;
   String? checkError;
