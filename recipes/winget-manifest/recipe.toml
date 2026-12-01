@@ -1,0 +1,41 @@
+id = "yonder/winget-manifest"
+name = "winget manifest update"
+version = "1.0.0"
+summary = "Write the winget manifest for a new version of your package (its installer URLs and hashes) with WingetCreate, and bring the manifest files back to submit."
+category = "Windows packaging & distribution"
+tags = ["winget", "wingetcreate", "package", "distribution"]
+yonder = ">=0.1"
+
+[platforms]
+windows = {}
+
+[[options]]
+id = "package"
+label = "Package id (e.g. Publisher.App)"
+type = "text"
+required = true
+pattern = '[A-Za-z0-9.-]+'
+
+[[options]]
+id = "version"
+label = "New version"
+type = "text"
+required = true
+pattern = '[0-9][0-9A-Za-z.+-]*'
+
+[[options]]
+id = "urls"
+label = "Installer URLs (one per line)"
+type = "list"
+required = true
+pattern = 'https://\S+'
+
+[[needs]]
+tool = "wingetcreate"
+
+[[steps]]
+name = "Manifest"
+script = { windows = "manifest.ps1" }
+
+[results]
+bring_back = ["winget-manifests/**"]
