@@ -17,6 +17,7 @@ switch ($env:YONDER_OPT_DEPS) {
   default { & uv sync --python $py --all-extras }
 }
 if ($LASTEXITCODE) { exit $LASTEXITCODE }
+# Python runs through uv (`uv run`): some antivirus tools (Trend Micro) block an
+# environment's own python.exe when PowerShell starts it, but not when uv does.
 $env:VIRTUAL_ENV = (Resolve-Path .venv).Path
-$env:Path = (Join-Path $env:VIRTUAL_ENV 'Scripts') + ';' + $env:Path
-& python --version
+& uv run --no-project python --version
