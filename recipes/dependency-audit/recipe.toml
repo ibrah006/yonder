@@ -1,0 +1,26 @@
+id = "yonder/dependency-audit"
+name = "Dependency vulnerability scan"
+version = "1.0.0"
+summary = "Scan a project's lock files (npm, pub, Cargo, Go, pip, Maven, NuGet…) for known vulnerabilities with Google's OSV-Scanner, and bring the report back."
+category = "Machine & dev environment"
+tags = ["security", "vulnerabilities", "osv", "audit", "sbom"]
+yonder = ">=0.1"
+
+[platforms]
+windows = {}
+
+[[options]]
+id = "fail"
+label = "Fail the job when vulnerabilities are found"
+type = "bool"
+default = true
+
+[[needs]]
+tool = "osv-scanner"
+
+[[steps]]
+name = "Scan"
+script = { windows = "scan.ps1" }
+
+[results]
+bring_back = ["osv-report.json", "osv-report.txt"]
