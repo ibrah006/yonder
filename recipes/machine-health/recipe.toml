@@ -1,0 +1,15 @@
+id = "yonder/machine-health"
+name = "Machine health report"
+version = "1.0.0"
+summary = "A quick look at a Windows machine: disk space, pending restarts and updates, Defender, GPU, memory and uptime."
+category = "Machine & dev environment"
+tags = ["health", "disk", "updates", "windows"]
+yonder = ">=0.1"
+project = false
+
+[platforms]
+windows = {}
+
+[[steps]]
+name = "Report"
+script = { windows = "report.ps1" }
