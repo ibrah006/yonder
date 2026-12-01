@@ -1,0 +1,66 @@
+id = "yonder/storybook-build"
+name = "Storybook build"
+version = "1.0.0"
+summary = "Build your Storybook into a static site on another machine and bring it back."
+category = "Web & JavaScript"
+tags = ["storybook", "components", "static site"]
+yonder = ">=0.1"
+
+[platforms]
+windows = {}
+
+[fits]
+files = ["package.json", ".storybook/"]
+
+[[options]]
+id = "pm"
+label = "Package manager"
+type = "choice"
+choices = ["npm", "pnpm", "yarn", "bun"]
+default = { first_of = [{ detect = "node-package-manager" }, "npm"] }
+
+[[options]]
+id = "node"
+label = "Node.js version"
+type = "choice"
+choices = [
+  { value = "project", label = "The project's (.nvmrc or .node-version)" },
+  { value = "lts", label = "The latest LTS" },
+]
+default = { first_of = [{ if_file = ".nvmrc", then = "project" }, { if_file = ".node-version", then = "project" }, "lts"] }
+
+[[options]]
+id = "frozen"
+label = "Install exactly what the lock file says"
+type = "bool"
+default = true
+advanced = true
+
+[[needs]]
+tool = "node"
+version = "{project.node_version}"
+if = "node == 'project'"
+
+[[needs]]
+tool = "node"
+version = "lts"
+if = "node == 'lts'"
+
+[[needs]]
+tool = "bun"
+if = "pm == 'bun'"
+
+[[steps]]
+name = "Node.js"
+script = { windows = "node.ps1" }
+
+[[steps]]
+name = "Packages"
+script = { windows = "install.ps1" }
+
+[[steps]]
+name = "Build"
+run = "& npx storybook build --output-dir storybook-static; exit $LASTEXITCODE"
+
+[results]
+bring_back = ["storybook-static/**"]
