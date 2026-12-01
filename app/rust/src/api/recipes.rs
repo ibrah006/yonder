@@ -191,12 +191,19 @@ pub fn recipe_form(
             problem: resolved.problems.iter().find(|(id, _)| id == &o.id).map(|(_, p)| p.clone()),
         })
         .collect();
-    let problems = resolved
+    let mut problems: Vec<String> = resolved
         .problems
         .iter()
         .filter(|(id, _)| !r.file.options.iter().any(|o| &o.id == id))
         .map(|(_, p)| p.clone())
         .collect();
+    // A project this recipe isn't for (Node build & test on a Flutter app).
+    if let (Some(root), true) = (root.as_deref(), r.file.project) {
+        if let Some(why) = r.misfit(root) {
+            let name = root.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default();
+            problems.insert(0, format!("{} isn't for {name}: {why}.", r.file.name));
+        }
+    }
     Ok(RecipeForm {
         id: r.file.id.clone(),
         name: r.file.name.clone(),
