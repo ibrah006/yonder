@@ -47,6 +47,17 @@ type = "choice"
 choices = ["17", "21", "25"]
 default = "17"
 
+[[options]]
+id = "install_scripts"
+label = "Packages' install scripts (npm 11.20+ asks for approval)"
+type = "choice"
+choices = [
+  { value = "project", label = "The project's approvals" },
+  { value = "all", label = "All, as npm did before 11.20" },
+]
+default = { first_of = [{ if_contains = { file = "package.json", text = "allowScripts" }, then = "project" }, "all"] }
+advanced = true
+
 [[needs]]
 tool = "node"
 version = "lts"
