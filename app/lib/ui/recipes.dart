@@ -452,12 +452,20 @@ class _RecipePanelState extends State<_RecipePanel> {
         const SizedBox(height: 16),
         Section(
           title: 'On ${widget.machine.name}',
-          subtitle: 'The tools these choices need',
-          trailing: IconButton(
-            tooltip: 'Check again',
-            onPressed: checking || settingUp ? null : _check,
-            icon: const Icon(Icons.refresh_rounded, size: 18),
-          ),
+          subtitle: checking
+              ? 'Checking the tools these choices need…'
+              : checkedAt == null
+                  ? 'The tools these choices need · not checked yet'
+                  : 'The tools these choices need · checked ${ago(checkedAt!)}',
+          trailing: tools == null
+              ? null
+              : TextButton.icon(
+                  onPressed: checking || settingUp ? null : _check,
+                  icon: checking
+                      ? const SizedBox(width: 14, height: 14, child: CircularProgressIndicator(strokeWidth: 2))
+                      : const Icon(Icons.refresh_rounded, size: 18),
+                  label: const Text('Check again'),
+                ),
           children: [
             if (checking && tools == null)
               const Padding(
