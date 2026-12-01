@@ -1,0 +1,7 @@
+id = "deno"
+name = "Deno"
+about = "The Deno runtime, for the build account."
+scope = "user"
+check = { windows = "check.ps1" }
+install = { windows = "install.ps1" }
+paths = { windows = ['%USERPROFILE%\.deno\bin'] }
