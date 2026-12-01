@@ -332,7 +332,20 @@ impl YonderApp {
                         tokio::task::spawn_blocking(move || LocalProject::scan(&root)).await.context("reading the project stopped")??
                     };
                     let ws = WorkspaceId::for_project(&local.root, &c.id());
-                    let result = c.sync(&m, &ws, &local, |_, _| {}).await?;
+                    // A slow machine can outlast a request; what arrived is kept, so
+                    // trying again carries on.
+                    let mut attempt = 0u64;
+                    let result = loop {
+                        match c.sync(&m, &ws, &local, |_, _| {}).await {
+                            Ok(r) => break r,
+                            Err(e) if attempt < 4 => {
+                                attempt += 1;
+                                let _ = e;
+                                tokio::time::sleep(std::time::Duration::from_secs(3 * attempt)).await;
+                            }
+                            Err(e) => return Err(e.into()),
+                        }
+                    };
                     let sep = if platform == Platform::Windows { "\\" } else { "/" };
                     let mut cwd = result.path.clone();
                     for part in chosen.strip_prefix(root).unwrap_or(Path::new("")).components() {
