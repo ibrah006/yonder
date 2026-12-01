@@ -9,6 +9,6 @@ $index = "https://download.pytorch.org/whl/$env:YONDER_OPT_CUDA"
 if (Test-Path pyproject.toml) { & uv pip install --python .venv -e . --extra-index-url $index }
 elseif (Test-Path requirements.txt) { & uv pip install --python .venv -r requirements.txt --extra-index-url $index }
 if ($LASTEXITCODE) { exit $LASTEXITCODE }
+# Python runs through uv (see python-tests/env.ps1: antivirus tools).
 $env:VIRTUAL_ENV = (Resolve-Path .venv).Path
-$env:Path = (Join-Path $env:VIRTUAL_ENV 'Scripts') + ';' + $env:Path
-& python -c "import torch; print('PyTorch', torch.__version__, '| CUDA:', torch.cuda.is_available(), '|', torch.cuda.get_device_name(0) if torch.cuda.is_available() else 'CPU only')"
+& uv run --no-project python -c "import torch; print('PyTorch', torch.__version__, '| CUDA:', torch.cuda.is_available(), '|', torch.cuda.get_device_name(0) if torch.cuda.is_available() else 'CPU only')"
