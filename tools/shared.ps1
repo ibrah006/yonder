@@ -64,7 +64,7 @@ function Install-Package([string]$label, [string]$wingetId, [string]$chocoId, [s
     Step "installing $label (winget)"
     & $winget install --id $wingetId --exact --scope machine --silent --accept-package-agreements --accept-source-agreements --disable-interactivity
     # 0: installed; -1978335189: already installed and up to date.
-    if ($LASTEXITCODE -eq 0 -or $LASTEXITCODE -eq -1978335189) { Refresh-Path; return }
+    if ($LASTEXITCODE -eq 0 -or $LASTEXITCODE -eq -1978335189) { Refresh-Path; $global:LASTEXITCODE = 0; return }
     Step "winget couldn't (exit $LASTEXITCODE); trying Chocolatey"
   }
   if (-not $chocoId) { Fail "couldn't install $label" }
@@ -74,6 +74,7 @@ function Install-Package([string]$label, [string]$wingetId, [string]$chocoId, [s
   # 3010: installed; a restart finishes it.
   if ($LASTEXITCODE -ne 0 -and $LASTEXITCODE -ne 3010) { Fail "installing $label failed (choco exit $LASTEXITCODE)" }
   Refresh-Path
+  $global:LASTEXITCODE = 0
 }
 
 # Runs a tool to see that it starts; an antivirus that blocks unsigned programs makes
