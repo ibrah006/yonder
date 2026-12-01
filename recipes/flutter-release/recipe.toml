@@ -6,7 +6,7 @@ category = "Flutter & Dart"
 tags = ["flutter", "release", "shorebird", "fvm", "installer"]
 yonder = ">=0.1"
 
-# Android, macOS, iOS and Linux targets arrive with their tools and agents.
+# macOS, iOS and Linux targets arrive with those agents.
 [platforms]
 windows = { targets = ["windows", "web"] }
 
