@@ -1,0 +1,7 @@
+id = "docker"
+name = "Docker"
+about = "Docker Desktop with its engine running (WSL 2). Install and sign in to it on the machine; it needs a restart and, for larger companies, a paid plan."
+scope = "machine"
+check = { windows = "check.ps1" }
+install = { windows = "install.ps1" }
+paths = { windows = ['%ProgramFiles%\Docker\Docker\resources\bin'] }
