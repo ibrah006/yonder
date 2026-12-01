@@ -1,0 +1,8 @@
+id = "wix"
+name = "WiX Toolset"
+about = "WiX v5 (a .NET tool) to build MSI installers, for the build account (needs the .NET SDK)."
+scope = "user"
+needs = ["dotnet-sdk"]
+check = { windows = "check.ps1" }
+install = { windows = "install.ps1" }
+paths = { windows = ['%USERPROFILE%\.dotnet\tools'] }
