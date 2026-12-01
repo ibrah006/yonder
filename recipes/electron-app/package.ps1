@@ -1,5 +1,8 @@
+$scripts = (Get-Content package.json -Raw | ConvertFrom-Json).scripts
 if ($env:YONDER_OPT_BUILD_SCRIPT) {
-  & $env:YONDER_OPT_PM run $env:YONDER_OPT_BUILD_SCRIPT; if ($LASTEXITCODE) { exit $LASTEXITCODE }
+  if ($scripts.PSObject.Properties.Name -contains $env:YONDER_OPT_BUILD_SCRIPT) {
+    & $env:YONDER_OPT_PM run $env:YONDER_OPT_BUILD_SCRIPT; if ($LASTEXITCODE) { exit $LASTEXITCODE }
+  } else { Write-Host "- no \"$env:YONDER_OPT_BUILD_SCRIPT\" script; skipped" }
 }
 if ($env:YONDER_OPT_SIGN -eq 'true') {
   $env:CSC_LINK = (Resolve-Path .yonder-cert.pfx).Path
