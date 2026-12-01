@@ -1,0 +1,6 @@
+id = "zig"
+name = "Zig"
+about = "The Zig compiler and build system, for every account."
+scope = "machine"
+check = { windows = "check.ps1" }
+install = { windows = "install.ps1" }
