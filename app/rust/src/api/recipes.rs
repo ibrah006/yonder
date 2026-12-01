@@ -357,7 +357,14 @@ impl YonderApp {
                 tokio::spawn(async move {
                     if let Ok((job, _)) = wait(&c, &m, &job_id).await {
                         if job.status.exit_code == Some(0) {
-                            let _ = c.pull(&m, &ws, &results, &root).await;
+                            // Big results can outlast a connection: try again (files
+                            // already here are skipped).
+                            for attempt in 1..=5u64 {
+                                if c.pull(&m, &ws, &results, &root).await.is_ok() {
+                                    break;
+                                }
+                                tokio::time::sleep(std::time::Duration::from_secs(3 * attempt)).await;
+                            }
                         }
                     }
                 });
