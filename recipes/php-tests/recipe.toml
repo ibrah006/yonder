@@ -1,0 +1,31 @@
+id = "yonder/php-tests"
+name = "PHP tests"
+version = "1.0.0"
+summary = "Install a PHP project's packages with Composer and run its tests (PHPUnit or a composer script) on a Windows machine."
+category = "Systems languages"
+tags = ["php", "composer", "phpunit"]
+yonder = ">=0.1"
+
+[platforms]
+windows = {}
+
+[fits]
+files = ["composer.json"]
+
+[[options]]
+id = "command"
+label = "Tests with"
+type = "choice"
+choices = [{ value = "phpunit", label = "vendor/bin/phpunit" }, { value = "script", label = "composer test" }]
+default = "phpunit"
+
+[[needs]]
+tool = "composer"
+
+[[steps]]
+name = "Packages"
+run = "& composer install --no-interaction --no-progress; exit $LASTEXITCODE"
+
+[[steps]]
+name = "Tests"
+script = { windows = "test.ps1" }
