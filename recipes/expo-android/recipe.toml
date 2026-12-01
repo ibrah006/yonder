@@ -1,0 +1,99 @@
+id = "yonder/expo-android"
+name = "Expo Android build (local)"
+version = "1.0.0"
+summary = "Build an Expo app's Android release on another machine without EAS cloud: expo prebuild, then Gradle (AAB or APK), signed with your saved keystore."
+category = "Mobile"
+tags = ["expo", "react native", "android", "gradle"]
+yonder = ">=0.1"
+
+[platforms]
+windows = {}
+
+[fits]
+files = ["package.json", "app.json"]
+contains = { "package.json" = "\"expo\"" }
+
+[[options]]
+id = "pm"
+label = "Package manager"
+type = "choice"
+choices = ["npm", "pnpm", "yarn", "bun"]
+default = { first_of = [{ detect = "node-package-manager" }, "npm"] }
+
+[[options]]
+id = "kind"
+label = "Build"
+type = "choice"
+choices = [{ value = "bundle", label = "App Bundle (.aab)" }, { value = "assemble", label = "APK" }]
+default = "bundle"
+
+[[options]]
+id = "sign"
+label = "Sign with the keystore saved as ANDROID_KEYSTORE"
+type = "bool"
+default = true
+
+[[options]]
+id = "frozen"
+label = "Install exactly what the lock file says"
+type = "bool"
+default = true
+advanced = true
+
+[[options]]
+id = "java"
+label = "JDK"
+type = "choice"
+choices = ["17", "21", "25"]
+default = "17"
+
+[[options]]
+id = "install_scripts"
+label = "Packages' install scripts (npm 11.20+ asks for approval)"
+type = "choice"
+choices = [
+  { value = "project", label = "The project's approvals" },
+  { value = "all", label = "All, as npm did before 11.20" },
+]
+default = { first_of = [{ if_contains = { file = "package.json", text = "allowScripts" }, then = "project" }, "all"] }
+advanced = true
+
+[[needs]]
+tool = "node"
+version = "lts"
+
+[[needs]]
+tool = "bun"
+if = "pm == 'bun'"
+
+[[needs]]
+tool = "java"
+version = "{java}"
+
+[[needs]]
+tool = "android-sdk"
+
+[secrets]
+ANDROID_KEYSTORE = { if = "sign", file = ".yonder-release.keystore", about = "yonder secret set win ANDROID_KEYSTORE --file release.keystore" }
+ANDROID_KEYSTORE_PASSWORD = { if = "sign" }
+ANDROID_KEY_ALIAS = { if = "sign" }
+ANDROID_KEY_PASSWORD = { if = "sign" }
+
+[[steps]]
+name = "Node.js"
+script = { windows = "node.ps1" }
+
+[[steps]]
+name = "Packages"
+script = { windows = "install.ps1" }
+
+[[steps]]
+name = "Prebuild"
+run = "& npx expo prebuild --platform android --no-install; exit $LASTEXITCODE"
+
+[[steps]]
+name = "Build"
+script = { windows = "build.ps1" }
+
+[results]
+bring_back = ["android/app/build/outputs/**"]
