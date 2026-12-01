@@ -5,12 +5,12 @@ if (-not $py -and (Test-Path .python-version)) { $py = (Get-Content .python-vers
 if (-not $py) { $py = '3.12' }
 switch ($env:YONDER_OPT_DEPS) {
   'poetry' {
-    & uv venv --python $py .venv; if ($LASTEXITCODE) { exit $LASTEXITCODE }
+    & uv venv --allow-existing --python $py .venv; if ($LASTEXITCODE) { exit $LASTEXITCODE }
     & uv tool run poetry config virtualenvs.in-project true
     & uv tool run poetry install --no-interaction
   }
   'pip' {
-    & uv venv --python $py .venv; if ($LASTEXITCODE) { exit $LASTEXITCODE }
+    & uv venv --allow-existing --python $py .venv; if ($LASTEXITCODE) { exit $LASTEXITCODE }
     $reqs = Get-ChildItem -Filter 'requirements*.txt' | ForEach-Object { '-r'; $_.Name }
     & uv pip install --python .venv @reqs pytest pytest-cov
   }
