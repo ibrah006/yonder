@@ -1,0 +1,58 @@
+id = "yonder/ffmpeg-batch"
+name = "Convert videos (FFmpeg)"
+version = "1.0.0"
+summary = "Convert or compress a batch of videos on another machine with FFmpeg – H.264, H.265 or AV1, on the NVIDIA GPU when there is one – and bring the results back."
+category = "Games & 3D"
+tags = ["ffmpeg", "video", "nvenc", "transcode"]
+yonder = ">=0.1"
+
+[platforms]
+windows = {}
+
+[[options]]
+id = "files"
+label = "Videos (patterns in the project, one per line)"
+type = "list"
+required = true
+default = ["videos/*.mov"]
+
+[[options]]
+id = "codec"
+label = "Codec"
+type = "choice"
+choices = ["h264", "hevc", "av1"]
+default = "h264"
+
+[[options]]
+id = "gpu"
+label = "Encode on the NVIDIA GPU (NVENC)"
+type = "bool"
+default = true
+
+[[options]]
+id = "quality"
+label = "Quality (lower is better; 18–28 is usual)"
+type = "text"
+pattern = '\d{1,2}'
+default = "23"
+
+[[options]]
+id = "max_height"
+label = "Scale down to at most (pixels high; empty: keep)"
+type = "text"
+pattern = '\d{3,4}'
+advanced = true
+
+[[needs]]
+tool = "ffmpeg"
+
+[[needs]]
+tool = "nvidia-gpu"
+if = "gpu"
+
+[[steps]]
+name = "Convert"
+script = { windows = "convert.ps1" }
+
+[results]
+bring_back = ["converted/**"]
