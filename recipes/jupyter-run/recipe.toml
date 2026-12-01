@@ -1,0 +1,63 @@
+id = "yonder/jupyter-run"
+name = "Run a Jupyter notebook"
+version = "1.0.0"
+summary = "Execute a Jupyter notebook top to bottom on another machine (with parameters, through papermill), and bring back the run notebook with its outputs."
+category = "Python & data"
+tags = ["jupyter", "notebook", "papermill", "data"]
+yonder = ">=0.1"
+
+[platforms]
+windows = {}
+
+[fits]
+files = ["*.ipynb"]
+
+[[options]]
+id = "notebook"
+label = "Notebook"
+type = "text"
+required = true
+
+[[options]]
+id = "parameters"
+label = "Parameters (name=value, one per line; the notebook needs a 'parameters' cell)"
+type = "list"
+pattern = '[A-Za-z_][A-Za-z0-9_]*=.*'
+
+[[options]]
+id = "outputs"
+label = "Also bring back (patterns)"
+type = "list"
+advanced = true
+
+[[options]]
+id = "deps"
+label = "Dependencies from"
+type = "choice"
+choices = [
+  { value = "uv", label = "uv (pyproject.toml / uv.lock)" },
+  { value = "poetry", label = "Poetry", needs_file = "poetry.lock" },
+  { value = "pip", label = "requirements.txt", needs_file = "requirements*.txt" },
+]
+default = { first_of = [{ detect = "python-tool" }, "uv"] }
+
+[[options]]
+id = "python"
+label = "Python version (empty: .python-version, else 3.12)"
+type = "text"
+pattern = '3\.\d+(\.\d+)?'
+advanced = true
+
+[[needs]]
+tool = "uv"
+
+[[steps]]
+name = "Python and packages"
+script = { windows = "env.ps1" }
+
+[[steps]]
+name = "Run"
+script = { windows = "run.ps1" }
+
+[results]
+bring_back = ["notebook-runs/**", "{outputs}"]
