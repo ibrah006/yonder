@@ -1,0 +1,6 @@
+id = "ruby"
+name = "Ruby"
+about = "Ruby (RubyInstaller) with Bundler, for every account."
+scope = "machine"
+check = { windows = "check.ps1" }
+install = { windows = "install.ps1" }
