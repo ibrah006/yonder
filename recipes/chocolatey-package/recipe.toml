@@ -1,0 +1,34 @@
+id = "yonder/chocolatey-package"
+name = "Chocolatey package"
+version = "1.0.0"
+summary = "Pack a Chocolatey package (.nupkg) from your .nuspec, test-install and uninstall it on the machine, and bring it back – ready to push."
+category = "Windows packaging & distribution"
+tags = ["chocolatey", "nuspec", "package"]
+yonder = ">=0.1"
+
+[platforms]
+windows = {}
+
+[fits]
+files = ["*.nuspec"]
+
+[[options]]
+id = "nuspec"
+label = "The .nuspec"
+type = "text"
+required = true
+
+[[options]]
+id = "test_install"
+label = "Test-install and uninstall it (as administrator)"
+type = "bool"
+
+[[needs]]
+tool = "chocolatey"
+
+[[steps]]
+name = "Pack"
+script = { windows = "pack.ps1" }
+
+[results]
+bring_back = ["dist/*.nupkg"]
