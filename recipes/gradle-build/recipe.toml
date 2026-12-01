@@ -1,0 +1,43 @@
+id = "yonder/gradle-build"
+name = "Gradle build"
+version = "1.0.0"
+summary = "Run Gradle tasks (build, test, jar, installDist…) of a JVM project on another machine with the JDK you pick, and bring the outputs back."
+category = "Systems languages"
+tags = ["gradle", "java", "kotlin", "jvm"]
+yonder = ">=0.1"
+
+[platforms]
+windows = {}
+
+[fits]
+files = ["gradlew.bat"]
+
+[[options]]
+id = "tasks"
+label = "Tasks (one per line)"
+type = "list"
+default = ["build"]
+
+[[options]]
+id = "outputs"
+label = "Bring back (patterns)"
+type = "list"
+default = ["build/libs/**", "build/distributions/**"]
+
+[[options]]
+id = "java"
+label = "JDK"
+type = "choice"
+choices = ["17", "21", "25"]
+default = "17"
+
+[[needs]]
+tool = "java"
+version = "{java}"
+
+[[steps]]
+name = "Gradle"
+script = { windows = "gradle.ps1" }
+
+[results]
+bring_back = ["{outputs}"]
