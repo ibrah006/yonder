@@ -261,8 +261,28 @@ async fn run_recipe(controller: &Controller, args: &RunArgs, name: &str) -> Resu
         && !results.is_empty()
     {
         if code == ExitCode::SUCCESS {
-            crate::workspace::pull_into(controller, &machine, &synced.id, &synced.root, &results)
-                .await?;
+            // Big results can outlast a connection; files already here are skipped,
+            // so trying again carries on.
+            let mut tries = 0;
+            loop {
+                match crate::workspace::pull_into(
+                    controller,
+                    &machine,
+                    &synced.id,
+                    &synced.root,
+                    &results,
+                )
+                .await
+                {
+                    Ok(()) => break,
+                    Err(e) if tries < 4 => {
+                        tries += 1;
+                        eprintln!("[yonder] bringing results back stopped ({e}); trying again…");
+                        tokio::time::sleep(std::time::Duration::from_secs(3 * tries)).await;
+                    }
+                    Err(e) => return Err(e),
+                }
+            }
         } else {
             eprintln!("[yonder] the recipe failed; its results weren't brought back");
         }
