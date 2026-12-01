@@ -1,0 +1,60 @@
+id = "yonder/installer-smoke-test"
+name = "Installer smoke test"
+version = "1.0.0"
+summary = "Install your Windows installer silently on a real machine, check the app is there and starts, then uninstall it – a quick check before release."
+category = "Windows packaging & distribution"
+tags = ["installer", "inno setup", "nsis", "msi", "testing"]
+yonder = ">=0.1"
+
+[platforms]
+windows = {}
+
+[[options]]
+id = "installer"
+label = "The installer (in the project, e.g. dist/1.2.3/app-setup.exe)"
+type = "text"
+required = true
+
+[[options]]
+id = "kind"
+label = "Installer type"
+type = "choice"
+choices = [
+  { value = "inno", label = "Inno Setup (/VERYSILENT)" },
+  { value = "nsis", label = "NSIS (/S)" },
+  { value = "msi", label = "MSI (msiexec /qn)" },
+]
+default = "inno"
+
+[[options]]
+id = "exe"
+label = "The installed app (e.g. %LOCALAPPDATA%\\Programs\\App\\app.exe)"
+help = "Per-user installers only: jobs run without administrator rights."
+type = "text"
+required = true
+
+[[options]]
+id = "launch_seconds"
+label = "Start it and check it's still running after (seconds; 0 to skip)"
+type = "text"
+pattern = '\d+'
+default = "5"
+
+[[options]]
+id = "uninstall"
+label = "Uninstall afterwards"
+type = "bool"
+default = true
+
+[[steps]]
+name = "Install"
+script = { windows = "install.ps1" }
+
+[[steps]]
+name = "Start"
+script = { windows = "launch.ps1" }
+
+[[steps]]
+name = "Uninstall"
+script = { windows = "uninstall.ps1" }
+if = "uninstall"
