@@ -1,0 +1,38 @@
+id = "yonder/k6-load-test"
+name = "Load test (k6)"
+version = "1.0.0"
+summary = "Run a k6 load test script from another machine (on a different network than yours), and bring back the summary."
+category = "Web & JavaScript"
+tags = ["k6", "load test", "performance"]
+yonder = ">=0.1"
+
+[platforms]
+windows = {}
+
+[[options]]
+id = "script"
+label = "k6 script (in the project)"
+type = "text"
+required = true
+
+[[options]]
+id = "vus"
+label = "Virtual users (empty: the script's)"
+type = "text"
+pattern = '\d+'
+
+[[options]]
+id = "duration"
+label = "Duration (e.g. 30s, 2m; empty: the script's)"
+type = "text"
+pattern = '\d+[smh]'
+
+[[needs]]
+tool = "k6"
+
+[[steps]]
+name = "Load test"
+script = { windows = "run.ps1" }
+
+[results]
+bring_back = ["k6-summary.json"]
