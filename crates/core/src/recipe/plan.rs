@@ -829,4 +829,98 @@ bring_back = ["dist/{version}/**"]
             ["shorebird", "visual-studio-cpp", "inno-setup"].contains(&t.tool.file.id.as_str())
         }));
     }
+
+    /// Every built-in recipe, on every platform it lists, in a project made to fit it:
+    /// options resolve (required ones given), tools are found, and the run job builds.
+    #[test]
+    fn every_built_in_recipe_plans() {
+        let catalog = Catalog::built_in();
+        let mut planned = 0;
+        for recipe in catalog.recipes() {
+            for platform in recipe.file.platforms.keys() {
+                let p = tempfile::tempdir().unwrap();
+                for f in &recipe.file.fits.files {
+                    let name = f
+                        .replace("*.{csproj,sln,slnx}", "app.csproj")
+                        .replace('*', "x");
+                    let path = p.path().join(name.trim_end_matches('/'));
+                    if f.ends_with('/') {
+                        std::fs::create_dir_all(&path).unwrap();
+                    } else {
+                        std::fs::create_dir_all(path.parent().unwrap()).unwrap();
+                        std::fs::write(&path, "").unwrap();
+                    }
+                }
+                for (file, text) in &recipe.file.fits.contains {
+                    let path = p.path().join(file);
+                    let mut content = std::fs::read_to_string(&path).unwrap_or_default();
+                    content.push_str(&format!("\n{text}\n"));
+                    std::fs::write(&path, content).unwrap();
+                }
+                // Versions the project would pin.
+                std::fs::write(p.path().join(".fvmrc"), r#"{"flutter": "3.47.5"}"#).unwrap();
+                std::fs::write(p.path().join(".nvmrc"), "22").unwrap();
+                std::fs::create_dir_all(p.path().join("ProjectSettings")).unwrap();
+                std::fs::write(
+                    p.path().join("ProjectSettings/ProjectVersion.txt"),
+                    "m_EditorVersion: 6000.0.1f1\n",
+                )
+                .unwrap();
+                assert!(
+                    recipe.misfit(p.path()).is_none(),
+                    "{}: made project doesn't fit",
+                    recipe.file.id
+                );
+
+                // Required options that are empty by default get a sample value.
+                let first = resolve(&recipe.file, *platform, Some(p.path()), &BTreeMap::new());
+                let mut given = BTreeMap::new();
+                for o in &first.options {
+                    if o.required && !o.hidden && !o.value.truthy() {
+                        let sample = match o.id.as_str() {
+                            "flutter_version" => "3.47.5",
+                            "node_version" => "22",
+                            "version" => "1.2.3",
+                            "package" => "Publisher.App",
+                            "urls" => "https://example.com/app.exe",
+                            "method" => "Builder.Build",
+                            "exe" => "%LOCALAPPDATA%\\App\\app.exe",
+                            _ => "sample",
+                        };
+                        given.insert(o.id.clone(), sample.to_string());
+                    }
+                }
+                let resolved = resolve(&recipe.file, *platform, Some(p.path()), &given);
+                assert!(
+                    resolved.is_ok(),
+                    "{}: {:?}",
+                    recipe.file.id,
+                    resolved.problems
+                );
+                let facts = project_facts(p.path());
+                let tools = needed_tools(&catalog, recipe, &resolved, *platform, &facts)
+                    .unwrap_or_else(|e| panic!("{}: {e}", recipe.file.id));
+                let job = run_job(recipe, &resolved, &tools, *platform, Some("C:\\w".into()))
+                    .unwrap_or_else(|e| panic!("{}: {e}", recipe.file.id));
+                assert!(
+                    !decode_scripts(&job).is_empty(),
+                    "{}: no steps",
+                    recipe.file.id
+                );
+                let _ = check_job(&catalog, &tools, *platform);
+                let _ = setup_jobs(&catalog, &tools, *platform);
+                // Every script fits in an environment variable (32,767 characters).
+                for (k, v) in &job.env {
+                    assert!(
+                        v.len() < 32_000,
+                        "{}: {k} is {} characters",
+                        recipe.file.id,
+                        v.len()
+                    );
+                }
+                planned += 1;
+            }
+        }
+        assert!(planned >= 37, "only {planned} recipes planned");
+    }
 }
