@@ -398,8 +398,8 @@ class _RecipePanelState extends State<_RecipePanel> {
     if (widget.project == null && widget.summary.usesProject) return 'Choose the project folder first.';
     if (problems.isNotEmpty) return 'Fix the options above first.';
     if (checking || settingUp) return 'Checking ${widget.machine.name}…';
-    if (tools == null) return 'Check ${widget.machine.name} first.';
-    if (!ready) return 'Set up the missing tools first.';
+    // Not checked yet (or long ago): Run checks first.
+    if (tools != null && !ready) return 'Set up the missing tools first.';
     return null;
   }
 
