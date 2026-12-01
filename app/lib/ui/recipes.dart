@@ -264,7 +264,20 @@ class _RecipePanelState extends State<_RecipePanel> {
   void initState() {
     super.initState();
     _form();
-    _check();
+    _restore();
+  }
+
+  String get _cacheKey => CheckCache.key(widget.machine.id, widget.summary.id, widget.project, given);
+
+  /// The last check for these choices, if there was one; no job runs.
+  Future<void> _restore() async {
+    final key = _cacheKey;
+    final saved = await CheckCache.get(key);
+    if (!mounted || key != _cacheKey) return;
+    setState(() {
+      tools = saved?.$2;
+      checkedAt = saved?.$1;
+    });
   }
 
   void _form() {
