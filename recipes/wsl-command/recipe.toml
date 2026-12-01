@@ -1,0 +1,33 @@
+id = "yonder/wsl-command"
+name = "Linux command (WSL)"
+version = "1.0.0"
+summary = "Run a Linux command on a Windows PC through WSL, in the project's copy – Linux builds and scripts without a Linux machine."
+category = "Machine & dev environment"
+tags = ["wsl", "linux", "bash"]
+yonder = ">=0.1"
+
+[platforms]
+windows = {}
+
+[[options]]
+id = "command"
+label = "Command (bash)"
+type = "text"
+required = true
+default = "make"
+
+[[options]]
+id = "outputs"
+label = "Bring back (patterns)"
+type = "list"
+advanced = true
+
+[[needs]]
+tool = "wsl"
+
+[[steps]]
+name = "Run in WSL"
+script = { windows = "run.ps1" }
+
+[results]
+bring_back = ["{outputs}"]
