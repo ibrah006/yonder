@@ -75,3 +75,20 @@ function Install-Package([string]$label, [string]$wingetId, [string]$chocoId, [s
   if ($LASTEXITCODE -ne 0 -and $LASTEXITCODE -ne 3010) { Fail "installing $label failed (choco exit $LASTEXITCODE)" }
   Refresh-Path
 }
+
+# Runs a tool to see that it starts; an antivirus that blocks unsigned programs makes
+# Windows say "Access is denied", which gets its own message.
+function Starts([string]$command, [string[]]$arguments = @()) {
+  try {
+    $out = & $command @arguments 2>&1 | Select-Object -First 1
+    return "$out"
+  } catch {
+    if ("$($_.Exception.Message)" -match 'Access is denied') {
+      $av = (Get-CimInstance -Namespace root/SecurityCenter2 -ClassName AntiVirusProduct -ErrorAction SilentlyContinue |
+        Where-Object displayName -ne 'Windows Defender' | Select-Object -First 1).displayName
+      $who = if ($av) { $av } else { 'an antivirus or app control policy' }
+      Missing "$command is installed, but $who blocks it from starting (Access is denied): allow it there"
+    }
+    Missing "$command is installed, but doesn't start: $($_.Exception.Message)"
+  }
+}
