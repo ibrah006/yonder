@@ -1,0 +1,6 @@
+id = "hugo"
+name = "Hugo (extended)"
+about = "The Hugo static site generator (extended edition, with Sass), for every account."
+scope = "machine"
+check = { windows = "check.ps1" }
+install = { windows = "install.ps1" }
