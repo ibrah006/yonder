@@ -1,0 +1,7 @@
+id = "goreleaser"
+name = "GoReleaser"
+about = "GoReleaser, for every account: Go release archives, checksums and packages."
+scope = "machine"
+needs = ["go"]
+check = { windows = "check.ps1" }
+install = { windows = "install.ps1" }
