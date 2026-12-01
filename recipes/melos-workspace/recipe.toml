@@ -1,0 +1,63 @@
+id = "yonder/melos-workspace"
+name = "Melos workspace"
+version = "1.0.0"
+summary = "Bootstrap a Dart/Flutter monorepo with Melos on another machine and run its scripts (analyze, test, build…)."
+category = "Flutter & Dart"
+tags = ["melos", "monorepo", "flutter", "dart"]
+yonder = ">=0.1"
+
+[platforms]
+windows = {}
+
+[fits]
+files = ["melos.yaml"]
+
+[[options]]
+id = "flutter"
+label = "Flutter version"
+type = "choice"
+choices = [
+  { value = "project", label = "The project's (.fvmrc or pubspec), through fvm" },
+  { value = "exact", label = "A version I choose, through fvm" },
+  { value = "machine", label = "Whatever Flutter the machine has" },
+]
+default = { first_of = [{ if_file = ".fvmrc", then = "project" }, "machine"] }
+
+[[options]]
+id = "flutter_version"
+label = "Flutter version to use"
+type = "text"
+pattern = '\d+\.\d+\.\d+'
+required = true
+show_if = "flutter == 'exact'"
+
+[[options]]
+id = "scripts"
+label = "Melos scripts to run, in order"
+type = "list"
+default = ["analyze", "test"]
+
+[[needs]]
+tool = "git"
+
+[[needs]]
+tool = "flutter"
+version = "{project.flutter_version}"
+if = "flutter == 'project'"
+
+[[needs]]
+tool = "flutter"
+version = "{flutter_version}"
+if = "flutter == 'exact'"
+
+[[needs]]
+tool = "flutter-machine"
+if = "flutter == 'machine'"
+
+[[steps]]
+name = "Flutter"
+script = { windows = "flutter.ps1" }
+
+[[steps]]
+name = "Melos"
+script = { windows = "melos.ps1" }
