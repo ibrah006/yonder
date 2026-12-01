@@ -4,7 +4,7 @@ $py = $env:YONDER_OPT_PYTHON
 if (-not $py -and (Test-Path .python-version)) { $py = (Get-Content .python-version -Raw).Trim() }
 if (-not $py) { $py = '3.12' }
 if (-not (Test-Path -LiteralPath $env:YONDER_OPT_ENTRY)) { Write-Host "X there's no $env:YONDER_OPT_ENTRY in the project"; exit 1 }
-& uv venv --python $py .yonder-build-venv; if ($LASTEXITCODE) { exit $LASTEXITCODE }
+& uv venv --allow-existing --python $py .yonder-build-venv; if ($LASTEXITCODE) { exit $LASTEXITCODE }
 $deps = @('pyinstaller')
 if (Test-Path pyproject.toml) { $deps += '.' }
 if (Test-Path requirements.txt) { $deps += '-r', 'requirements.txt' }
