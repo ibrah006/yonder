@@ -15,6 +15,7 @@ if ($env:YONDER_OPT_WINDOWED -eq 'true') { $args2 += '--windowed' }
 if ($env:YONDER_OPT_NAME) { $args2 += '--name', $env:YONDER_OPT_NAME }
 if ($env:YONDER_OPT_ICON) { $args2 += '--icon', $env:YONDER_OPT_ICON }
 Remove-Item -Recurse -Force dist -ErrorAction SilentlyContinue
-& .yonder-build-venv\Scripts\pyinstaller.exe @args2 $env:YONDER_OPT_ENTRY
+# Through uv: some antivirus tools block an environment's own programs.
+& uv run --no-project --python .yonder-build-venv python -m PyInstaller @args2 $env:YONDER_OPT_ENTRY
 if ($LASTEXITCODE) { exit $LASTEXITCODE }
 Get-ChildItem dist | ForEach-Object { Write-Host "  dist\$($_.Name)" }
