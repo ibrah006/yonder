@@ -4,4 +4,4 @@ about = "Microsoft's tool for winget package manifests: its standalone wingetcre
 scope = "machine"
 check = { windows = "check.ps1" }
 install = { windows = "install.ps1" }
-paths = { windows = ['%ProgramData%\Yonder\tools\wingetcreate'] }
+paths = { windows = ['%ProgramFiles%\WingetCreate'] }
