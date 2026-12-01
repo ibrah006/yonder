@@ -360,6 +360,16 @@ class _RecipePanelState extends State<_RecipePanel> {
   }
 
   Future<void> _run() async {
+    // Check first only when there's no recent check for these choices.
+    final at = checkedAt;
+    if (tools == null || at == null || DateTime.now().difference(at) > CheckCache.fresh) {
+      await _check();
+      if (!mounted || tools == null) return;
+    }
+    if (tools!.any((t) => !t.present)) {
+      setState(() => runError = "${widget.machine.name} is missing tools for these choices: set them up first.");
+      return;
+    }
     setState(() {
       starting = true;
       runError = null;
