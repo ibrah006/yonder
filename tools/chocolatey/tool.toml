@@ -1,0 +1,6 @@
+id = "chocolatey"
+name = "Chocolatey"
+about = "The Chocolatey package manager, to build and test .nupkg packages."
+scope = "machine"
+check = { windows = "check.ps1" }
+install = { windows = "install.ps1" }
