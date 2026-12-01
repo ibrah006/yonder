@@ -528,9 +528,10 @@ impl Controller {
 
     /// A picture of the machine's screen, as PNG.
     pub async fn screenshot(&self, machine: &PairedMachine) -> Result<Vec<u8>> {
-        let signed = SignedRequest::new(&self.key, machine.id, Command::Screenshot);
         let result = tokio::time::timeout(Duration::from_secs(60), async {
             let (mut send, mut recv) = self.open_stream(machine).await?;
+            // Signed once connected, so a slow connection can't make it stale.
+            let signed = SignedRequest::new(&self.key, machine.id, Command::Screenshot);
             write_message(&mut send, &signed).await?;
             let mut png = Vec::new();
             loop {
