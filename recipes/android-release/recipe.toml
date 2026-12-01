@@ -1,0 +1,68 @@
+id = "yonder/android-release"
+name = "Android release (Gradle)"
+version = "1.0.0"
+summary = "Build a signed Android release (APK or App Bundle) with Gradle on another machine – keystore kept as a saved secret – and bring it back."
+category = "Mobile"
+tags = ["android", "gradle", "apk", "aab", "kotlin", "java"]
+yonder = ">=0.1"
+
+[platforms]
+windows = {}
+
+[fits]
+files = ["gradlew.bat", "app/"]
+
+[[options]]
+id = "kind"
+label = "Build"
+type = "choice"
+choices = [{ value = "bundle", label = "App Bundle (.aab, for Play)" }, { value = "assemble", label = "APK" }]
+default = "bundle"
+
+[[options]]
+id = "variant"
+label = "Variant (flavor + build type, e.g. Release or ProdRelease)"
+type = "text"
+default = "Release"
+pattern = '[A-Za-z0-9]+'
+
+[[options]]
+id = "module"
+label = "App module"
+type = "text"
+default = "app"
+advanced = true
+
+[[options]]
+id = "sign"
+label = "Sign with the keystore saved as ANDROID_KEYSTORE"
+help = "Passed to Gradle as -Pandroid.injected.signing.* (no build file changes)."
+type = "bool"
+default = true
+
+[[options]]
+id = "java"
+label = "JDK"
+type = "choice"
+choices = ["17", "21", "25"]
+default = "17"
+
+[[needs]]
+tool = "java"
+version = "{java}"
+
+[[needs]]
+tool = "android-sdk"
+
+[secrets]
+ANDROID_KEYSTORE = { if = "sign", file = ".yonder-release.keystore", about = "yonder secret set win ANDROID_KEYSTORE --file release.keystore" }
+ANDROID_KEYSTORE_PASSWORD = { if = "sign" }
+ANDROID_KEY_ALIAS = { if = "sign" }
+ANDROID_KEY_PASSWORD = { if = "sign" }
+
+[[steps]]
+name = "Build"
+script = { windows = "build.ps1" }
+
+[results]
+bring_back = ["{module}/build/outputs/**"]
