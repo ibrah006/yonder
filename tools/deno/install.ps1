@@ -1,6 +1,10 @@
+# Deno's release zip from GitHub, unpacked with Windows' own unzip (its installer's tar
+# can choke on what it downloads).
 Step "installing Deno for $env:USERNAME"
-$installer = Join-Path $env:TEMP 'deno-install.ps1'
-Invoke-WebRequest -UseBasicParsing 'https://deno.land/install.ps1' -OutFile $installer
-& powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -File $installer -y
-Remove-Item -LiteralPath $installer -ErrorAction SilentlyContinue
-if (-not (Test-Path (Join-Path $HOME '.deno\bin\deno.exe'))) { Fail "Deno didn't install (output above)" }
+$bin = Join-Path $HOME '.deno\bin'
+New-Item -ItemType Directory -Force $bin | Out-Null
+$zip = Join-Path $env:TEMP 'deno.zip'
+Invoke-WebRequest -UseBasicParsing 'https://github.com/denoland/deno/releases/latest/download/deno-x86_64-pc-windows-msvc.zip' -OutFile $zip
+Expand-Archive -LiteralPath $zip -DestinationPath $bin -Force
+Remove-Item -LiteralPath $zip -ErrorAction SilentlyContinue
+if (-not (Test-Path (Join-Path $bin 'deno.exe'))) { Fail "Deno didn't unpack into $bin" }
