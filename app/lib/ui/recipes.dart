@@ -294,21 +294,11 @@ class _RecipePanelState extends State<_RecipePanel> {
     setState(() {
       given = {...given, id: value};
       _form();
-      tools = null; // the needed tools may have changed
+      // The needed tools may have changed: show what was found for these choices.
+      tools = null;
+      checkedAt = null;
     });
-    // Check again once the choices settle.
-    recheck?.cancel();
-    recheck = Timer(const Duration(milliseconds: 600), () {
-      if (mounted && !settingUp) _check();
-    });
-  }
-
-  Timer? recheck;
-
-  @override
-  void dispose() {
-    recheck?.cancel();
-    super.dispose();
+    _restore();
   }
 
   Future<void> _check() async {
