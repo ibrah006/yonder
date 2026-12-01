@@ -38,17 +38,27 @@ All run on Windows machines today; macOS and Linux arrive with those agents.
 | | `melos-workspace` | Bootstrap a monorepo and run its Melos scripts |
 | Mobile | `android-release` | Gradle AAB or APK, signed with your saved keystore |
 | | `react-native-android` | React Native Android release, signed |
+| | `expo-android` | Expo prebuild + Gradle, without EAS cloud |
 | Web & JavaScript | `node-build-test` | npm/pnpm/yarn/bun install and scripts, with the project's Node |
 | | `playwright-tests` | End-to-end tests in Windows browsers; the HTML report comes back |
 | | `cypress-tests` | Cypress in Windows browsers; screenshots and videos come back |
 | | `web-dev-server` | The dev or preview server on the big machine, used through `yonder forward` |
 | | `storybook-build` | A static Storybook |
+| | `deno-tasks` | deno test and deno.json tasks |
+| | `hugo-site` | A Hugo site (extended, with Sass) |
+| | `lighthouse-audit` | Performance, accessibility, best practices and SEO scores, HTML report |
+| | `k6-load-test` | A k6 load test from another network |
 | Desktop apps | `electron-app` | electron-builder: NSIS, MSI, portable or zip; optional signing |
 | | `tauri-app` | NSIS and MSI bundles |
 | | `dotnet-publish` | Self-contained, single-file, trimmed or ready-to-run .NET apps |
+| | `maui-windows` | .NET MAUI for Windows, unpackaged or MSIX |
 | Windows packaging | `sign-windows-files` | Authenticode signing with your .pfx (a saved secret), timestamped |
 | | `installer-smoke-test` | Install silently, check it starts, uninstall cleanly |
 | | `winget-manifest` | A new version's winget manifest with WingetCreate |
+| | `wix-installer` | An MSI from WiX v5 source |
+| | `msix-package` | An MSIX from an app folder with MakeAppx, optionally signed |
+| | `chocolatey-package` | A .nupkg, optionally test-installed |
+| | `scoop-manifest` | A Scoop manifest with the download's SHA-256 |
 | Python & data | `python-tests` | pytest with uv, Poetry or requirements.txt |
 | | `python-script` | Any script with the project's packages; outputs come back |
 | | `jupyter-run` | A notebook run top to bottom with parameters (papermill) |
@@ -59,19 +69,34 @@ All run on Windows machines today; macOS and Linux arrive with those agents.
 | | `goreleaser-snapshot` | Release archives and checksums, nothing published |
 | | `cmake-vcpkg` | CMake + Ninja + MSVC, vcpkg dependencies, ctest |
 | | `gradle-build` | Gradle tasks with the JDK you pick |
+| | `maven-build` | Maven goals with the JDK you pick |
+| | `zig-build` | Zig build and test, native or cross-compiled |
+| | `ruby-tests` | Bundler, then RSpec, Minitest or rake |
+| | `php-tests` | Composer, then PHPUnit or `composer test` |
 | Games, 3D & media | `unity-build` | The project's Editor version; Windows player or your build method |
 | | `blender-render` | A frame or an animation on the GPU |
 | | `ffmpeg-batch` | H.264/H.265/AV1 conversion, NVENC on the GPU |
+| | `godot-export` | A Godot export preset, with the version it needs |
 | AI | `ollama-server` | Open models served on the machine; `yonder forward` to use them |
 | | `whisper-transcribe` | Text and subtitles from recordings, on the GPU |
+| | `comfyui-server` | ComfyUI's web UI on the GPU, through `yonder forward` |
 | Machine | `windows-dev-machine` | Build settings plus the toolchains you pick |
 | | `machine-health` | Disk, memory, restarts, Defender, GPU |
 | | `wsl-command` | A Linux command in the project's copy, through WSL |
+| | `terraform-plan` | init, validate and plan with credentials from secrets; nothing applied |
+| | `dependency-audit` | Known vulnerabilities in lock files (OSV-Scanner) |
+| | `docker-build` | An image from the Dockerfile, optionally pushed or saved |
 
 The tools they set up (`tools/`): git, fvm, Flutter, the machine's Flutter, Shorebird,
 Visual Studio C++ tools, NuGet, Inno Setup, Windows build settings, Node.js, Bun, uv,
 Rust, Go, .NET SDK, SignTool, Blender, Ollama, NVIDIA GPU (check only), Unity Editor,
-Java (Temurin), Android SDK, vcpkg, FFmpeg, GoReleaser, WingetCreate, WSL.
+Java (Temurin), Android SDK, vcpkg, FFmpeg, GoReleaser, WingetCreate, WSL, Maven, Zig,
+Ruby, PHP, Composer, Deno, WiX, Chocolatey, Hugo, Chrome, k6, Terraform, OSV-Scanner,
+Godot, Docker (check only).
+
+Some antivirus tools block unsigned programs that scripts start (Windows says "Access is
+denied"). Tool checks say so by name; allow the program in the antivirus. Recipes run
+Python and WiX through signed launchers (`uv run`, `dotnet`) to avoid it.
 
 ## Writing a recipe
 
