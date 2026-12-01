@@ -1,0 +1,7 @@
+id = "maven"
+name = "Apache Maven"
+about = "Apache Maven, for every account (needs Java)."
+scope = "machine"
+needs = ["java"]
+check = { windows = "check.ps1" }
+install = { windows = "install.ps1" }
