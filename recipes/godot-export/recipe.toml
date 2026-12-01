@@ -1,0 +1,51 @@
+id = "yonder/godot-export"
+name = "Godot export"
+version = "1.0.0"
+summary = "Export a Godot game with one of its export presets (Windows, Linux, web…) on another machine, with the Godot version it needs, and bring the build back."
+category = "Games, 3D & media"
+tags = ["godot", "game", "export"]
+yonder = ">=0.1"
+
+[platforms]
+windows = {}
+
+[fits]
+files = ["project.godot", "export_presets.cfg"]
+
+[[options]]
+id = "godot"
+label = "Godot version"
+type = "text"
+required = true
+default = "4.4.1"
+pattern = '\d+\.\d+(\.\d+)?'
+
+[[options]]
+id = "preset"
+label = "Export preset (its name in export_presets.cfg)"
+type = "text"
+required = true
+default = "Windows Desktop"
+
+[[options]]
+id = "output"
+label = "File to write (in the project)"
+type = "text"
+default = "build/game.exe"
+
+[[options]]
+id = "debug"
+label = "Debug export"
+type = "bool"
+advanced = true
+
+[[needs]]
+tool = "godot"
+version = "{godot}"
+
+[[steps]]
+name = "Export"
+script = { windows = "export.ps1" }
+
+[results]
+bring_back = ["build/**"]
