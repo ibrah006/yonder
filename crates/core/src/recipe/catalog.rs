@@ -64,6 +64,30 @@ impl Recipe {
         self.files.get(name).map(String::as_str)
     }
 
+    /// Why it doesn't fit the project at `root` ("it has no package.json"), or None
+    /// when it does or says nothing about projects.
+    pub fn misfit(&self, root: &Path) -> Option<String> {
+        let fits = &self.file.fits;
+        for f in &fits.files {
+            let present = match f.strip_suffix('/') {
+                Some(dir) => root.join(dir).is_dir(),
+                None if f.contains(['*', '?', '[', '{']) => top_level_match(root, f),
+                None => root.join(f).is_file(),
+            };
+            if !present {
+                return Some(format!("it has no {f}"));
+            }
+        }
+        for (file, text) in &fits.contains {
+            let has =
+                std::fs::read_to_string(root.join(file)).is_ok_and(|c| c.contains(text.as_str()));
+            if !has {
+                return Some(format!("its {file} doesn't mention {text}"));
+            }
+        }
+        None
+    }
+
     /// Whether it fits the project at `root` (so it's worth suggesting).
     pub fn fits(&self, root: &Path) -> bool {
         let fits = &self.file.fits;
