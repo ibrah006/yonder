@@ -1,0 +1,6 @@
+id = "terraform"
+name = "Terraform"
+about = "HashiCorp Terraform, for every account."
+scope = "machine"
+check = { windows = "check.ps1" }
+install = { windows = "install.ps1" }
