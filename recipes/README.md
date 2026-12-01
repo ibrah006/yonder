@@ -30,28 +30,48 @@ All run on Windows machines today; macOS and Linux arrive with those agents.
 
 | Category | Recipe | What it does |
 |---|---|---|
-| Flutter & Dart | `flutter-release` | Windows app or web; the project's Flutter (fvm), an exact one or the machine's; Shorebird; obfuscation with symbols; zip, Inno Setup or MSIX; dart-defines, flavor, version override |
+| Flutter & Dart | `flutter-release` | Windows app, web, Android APK or App Bundle; the project's Flutter (fvm), an exact one or the machine's; Shorebird; obfuscation with symbols; zip, Inno Setup or MSIX; dart-defines, flavor, version override |
 | | `shorebird-patch` | A Dart-only fix for a release, to staging or stable |
 | | `flutter-tests` | Unit/widget tests (coverage, goldens) or integration tests on the desktop |
+| | `flutter-analyze` | dart analyze (fatal warnings or infos) and dart format |
+| | `dart-compile` | A Dart CLI as a native .exe |
+| | `melos-workspace` | Bootstrap a monorepo and run its Melos scripts |
+| Mobile | `android-release` | Gradle AAB or APK, signed with your saved keystore |
+| | `react-native-android` | React Native Android release, signed |
 | Web & JavaScript | `node-build-test` | npm/pnpm/yarn/bun install and scripts, with the project's Node |
 | | `playwright-tests` | End-to-end tests in Windows browsers; the HTML report comes back |
+| | `cypress-tests` | Cypress in Windows browsers; screenshots and videos come back |
+| | `web-dev-server` | The dev or preview server on the big machine, used through `yonder forward` |
+| | `storybook-build` | A static Storybook |
 | Desktop apps | `electron-app` | electron-builder: NSIS, MSI, portable or zip; optional signing |
 | | `tauri-app` | NSIS and MSI bundles |
 | | `dotnet-publish` | Self-contained, single-file, trimmed or ready-to-run .NET apps |
 | Windows packaging | `sign-windows-files` | Authenticode signing with your .pfx (a saved secret), timestamped |
+| | `installer-smoke-test` | Install silently, check it starts, uninstall cleanly |
+| | `winget-manifest` | A new version's winget manifest with WingetCreate |
 | Python & data | `python-tests` | pytest with uv, Poetry or requirements.txt |
+| | `python-script` | Any script with the project's packages; outputs come back |
+| | `jupyter-run` | A notebook run top to bottom with parameters (papermill) |
 | | `pyinstaller-exe` | A Python app as a Windows .exe |
 | | `pytorch-train` | Training on the NVIDIA GPU; checkpoints come back |
 | Systems languages | `rust-build-test` | cargo build/test/clippy (MSVC) |
 | | `go-build-test` | Tests and cross-compiled binaries |
-| Games & 3D | `unity-build` | The project's Editor version; Windows player or your build method |
+| | `goreleaser-snapshot` | Release archives and checksums, nothing published |
+| | `cmake-vcpkg` | CMake + Ninja + MSVC, vcpkg dependencies, ctest |
+| | `gradle-build` | Gradle tasks with the JDK you pick |
+| Games, 3D & media | `unity-build` | The project's Editor version; Windows player or your build method |
 | | `blender-render` | A frame or an animation on the GPU |
+| | `ffmpeg-batch` | H.264/H.265/AV1 conversion, NVENC on the GPU |
 | AI | `ollama-server` | Open models served on the machine; `yonder forward` to use them |
+| | `whisper-transcribe` | Text and subtitles from recordings, on the GPU |
 | Machine | `windows-dev-machine` | Build settings plus the toolchains you pick |
+| | `machine-health` | Disk, memory, restarts, Defender, GPU |
+| | `wsl-command` | A Linux command in the project's copy, through WSL |
 
 The tools they set up (`tools/`): git, fvm, Flutter, the machine's Flutter, Shorebird,
 Visual Studio C++ tools, NuGet, Inno Setup, Windows build settings, Node.js, Bun, uv,
-Rust, Go, .NET SDK, SignTool, Blender, Ollama, NVIDIA GPU (check only), Unity Editor.
+Rust, Go, .NET SDK, SignTool, Blender, Ollama, NVIDIA GPU (check only), Unity Editor,
+Java (Temurin), Android SDK, vcpkg, FFmpeg, GoReleaser, WingetCreate, WSL.
 
 ## Writing a recipe
 
