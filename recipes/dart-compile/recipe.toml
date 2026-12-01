@@ -1,0 +1,78 @@
+id = "yonder/dart-compile"
+name = "Dart command-line app for Windows"
+version = "1.0.0"
+summary = "Compile a Dart command-line program to a native Windows executable on another machine, and bring it back."
+category = "Flutter & Dart"
+tags = ["dart", "compile", "exe", "cli"]
+yonder = ">=0.1"
+
+[platforms]
+windows = {}
+
+[fits]
+files = ["pubspec.yaml", "bin/"]
+
+[[options]]
+id = "entry"
+label = "Entry point"
+type = "text"
+required = true
+default = { first_of = [{ if_file = "bin/main.dart", then = "bin/main.dart" }, ""] }
+
+[[options]]
+id = "kind"
+label = "Compile to"
+type = "choice"
+choices = [{ value = "exe", label = "A self-contained .exe" }, { value = "aot-snapshot", label = "An AOT snapshot" }]
+default = "exe"
+
+[[options]]
+id = "flutter"
+label = "Flutter version"
+type = "choice"
+choices = [
+  { value = "project", label = "The project's (.fvmrc or pubspec), through fvm" },
+  { value = "exact", label = "A version I choose, through fvm" },
+  { value = "machine", label = "Whatever Flutter the machine has" },
+]
+default = { first_of = [{ if_file = ".fvmrc", then = "project" }, "machine"] }
+
+[[options]]
+id = "flutter_version"
+label = "Flutter version to use"
+type = "text"
+pattern = '\d+\.\d+\.\d+'
+required = true
+show_if = "flutter == 'exact'"
+
+[[needs]]
+tool = "git"
+
+[[needs]]
+tool = "flutter"
+version = "{project.flutter_version}"
+if = "flutter == 'project'"
+
+[[needs]]
+tool = "flutter"
+version = "{flutter_version}"
+if = "flutter == 'exact'"
+
+[[needs]]
+tool = "flutter-machine"
+if = "flutter == 'machine'"
+
+[[steps]]
+name = "Flutter"
+script = { windows = "flutter.ps1" }
+
+[[steps]]
+name = "Packages"
+script = { windows = "packages.ps1" }
+
+[[steps]]
+name = "Compile"
+script = { windows = "compile.ps1" }
+
+[results]
+bring_back = ["build/bin/**"]
