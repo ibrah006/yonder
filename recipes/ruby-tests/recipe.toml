@@ -1,0 +1,31 @@
+id = "yonder/ruby-tests"
+name = "Ruby tests"
+version = "1.0.0"
+summary = "Install a Ruby project's gems with Bundler and run its tests (RSpec, Minitest, rake) on a Windows machine."
+category = "Systems languages"
+tags = ["ruby", "bundler", "rspec", "rake"]
+yonder = ">=0.1"
+
+[platforms]
+windows = {}
+
+[fits]
+files = ["Gemfile"]
+
+[[options]]
+id = "command"
+label = "Test command"
+type = "choice"
+choices = ["bundle exec rake", "bundle exec rspec", "bundle exec rails test"]
+default = { first_of = [{ if_file = ".rspec", then = "bundle exec rspec" }, "bundle exec rake"] }
+
+[[needs]]
+tool = "ruby"
+
+[[steps]]
+name = "Gems"
+run = "& bundle install; exit $LASTEXITCODE"
+
+[[steps]]
+name = "Tests"
+script = { windows = "test.ps1" }
