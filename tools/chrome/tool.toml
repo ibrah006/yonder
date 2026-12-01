@@ -1,0 +1,6 @@
+id = "chrome"
+name = "Google Chrome"
+about = "Google Chrome, for every account (Lighthouse, browser tests)."
+scope = "machine"
+check = { windows = "check.ps1" }
+install = { windows = "install.ps1" }
