@@ -28,6 +28,13 @@ label = "Description shown in Windows' prompts (optional)"
 type = "text"
 advanced = true
 
+[[options]]
+id = "verify"
+label = "Check each signature chains to a trusted certificate (off for self-signed test certificates)"
+type = "bool"
+default = true
+advanced = true
+
 [[needs]]
 tool = "signtool"
 
