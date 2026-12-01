@@ -1,0 +1,8 @@
+id = "android-sdk"
+name = "Android SDK"
+about = "The Android SDK command-line tools, platform-tools, a platform and build-tools for the build account, licenses accepted. Needs Java."
+scope = "user"
+needs = ["java"]
+check = { windows = "check.ps1" }
+install = { windows = "install.ps1" }
+paths = { windows = ['%LOCALAPPDATA%\Android\Sdk\platform-tools', '%LOCALAPPDATA%\Android\Sdk\cmdline-tools\latest\bin'] }
