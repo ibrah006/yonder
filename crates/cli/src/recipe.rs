@@ -10,7 +10,6 @@ use std::process::ExitCode;
 use anyhow::{Context, Result, anyhow, bail};
 use clap::Subcommand;
 use yonder_core::controller::Controller;
-use yonder_core::permissions::Permission;
 use yonder_core::recipe::catalog::{self, Catalog, Recipe};
 use yonder_core::recipe::condition::Value;
 use yonder_core::recipe::format::{OptionKind, Platform};
@@ -425,21 +424,8 @@ impl Prepared {
             .filter(|t| missing.contains(&t.tool.file.id))
             .collect();
         let (admin, user) = plan::setup_jobs(&self.catalog, &todo, self.platform);
-        if admin.is_some() && !machine.permissions.contains(Permission::Admin) {
-            let names: Vec<&str> = todo
-                .iter()
-                .filter(|t| t.tool.file.scope == Scope::Machine)
-                .map(|t| t.tool.file.name.as_str())
-                .collect();
-            bail!(
-                "installing {} needs administrator rights, and this device doesn't have the Admin permission on {}.\n\
-                 On the machine, as administrator: yonder-agent allow \"{}\" admin\n\
-                 Or install them there yourself, then run this again.",
-                names.join(", "),
-                machine.name,
-                controller.name()
-            );
-        }
+        // Whether this device may run administrator jobs is the machine's call (the
+        // permissions saved here date from pairing); it says how to allow it if not.
         for job in [admin, user].into_iter().flatten() {
             let label = job.label.clone().unwrap_or_default();
             eprintln!("\n[yonder] {label} on {}…", machine.name);
