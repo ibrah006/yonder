@@ -1,0 +1,6 @@
+id = "osv-scanner"
+name = "OSV-Scanner"
+about = "Google's OSV-Scanner: known vulnerabilities in a project's dependencies, for every account."
+scope = "machine"
+check = { windows = "check.ps1" }
+install = { windows = "install.ps1" }
