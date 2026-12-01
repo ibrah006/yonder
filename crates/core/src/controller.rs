@@ -668,9 +668,10 @@ impl Controller {
             rows,
             from,
         };
-        let signed = SignedRequest::new(&self.key, machine.id, command);
         let opened = tokio::time::timeout(REQUEST_TIMEOUT, async {
             let (mut send, mut recv) = self.open_stream(machine).await?;
+            // Signed once connected, so a slow connection can't make it stale.
+            let signed = SignedRequest::new(&self.key, machine.id, command);
             // Not finished: keystrokes follow on the same stream.
             write_frame(&mut send, &signed).await?;
             match read_frame::<Response>(&mut recv).await? {
