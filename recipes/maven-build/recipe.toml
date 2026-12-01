@@ -1,0 +1,46 @@
+id = "yonder/maven-build"
+name = "Maven build"
+version = "1.0.0"
+summary = "Run Maven goals (verify, package, test…) of a Java project on another machine with the JDK you pick, and bring the jars back."
+category = "Systems languages"
+tags = ["maven", "java", "jvm"]
+yonder = ">=0.1"
+
+[platforms]
+windows = {}
+
+[fits]
+files = ["pom.xml"]
+
+[[options]]
+id = "goals"
+label = "Goals (one per line)"
+type = "list"
+default = ["verify"]
+
+[[options]]
+id = "skip_tests"
+label = "Skip tests"
+type = "bool"
+advanced = true
+
+[[options]]
+id = "java"
+label = "JDK"
+type = "choice"
+choices = ["17", "21", "25"]
+default = "21"
+
+[[needs]]
+tool = "java"
+version = "{java}"
+
+[[needs]]
+tool = "maven"
+
+[[steps]]
+name = "Maven"
+script = { windows = "maven.ps1" }
+
+[results]
+bring_back = ["target/*.jar", "target/surefire-reports/**"]
