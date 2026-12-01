@@ -1,0 +1,42 @@
+id = "yonder/zig-build"
+name = "Zig build"
+version = "1.0.0"
+summary = "Build and test a Zig project on another machine, for Windows or cross-compiled, and bring zig-out back."
+category = "Systems languages"
+tags = ["zig", "cross-compile"]
+yonder = ">=0.1"
+
+[platforms]
+windows = {}
+
+[fits]
+files = ["build.zig"]
+
+[[options]]
+id = "optimize"
+label = "Optimize"
+type = "choice"
+choices = ["ReleaseSafe", "ReleaseFast", "ReleaseSmall", "Debug"]
+default = "ReleaseSafe"
+
+[[options]]
+id = "target"
+label = "Target (empty: this machine; e.g. x86_64-linux)"
+type = "text"
+pattern = '[a-z0-9_]+-[a-z0-9_]+(-[a-z0-9_]+)?'
+
+[[options]]
+id = "test"
+label = "zig build test"
+type = "bool"
+default = true
+
+[[needs]]
+tool = "zig"
+
+[[steps]]
+name = "Build"
+script = { windows = "build.ps1" }
+
+[results]
+bring_back = ["zig-out/**"]
