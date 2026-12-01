@@ -1,0 +1,57 @@
+id = "yonder/maui-windows"
+name = ".NET MAUI app for Windows"
+version = "1.0.0"
+summary = "Publish a .NET MAUI app for Windows (unpackaged folder or MSIX) on a Windows machine, with the MAUI workload set up, and bring it back."
+category = "Desktop apps"
+tags = ["maui", "dotnet", "windows", "msix"]
+yonder = ">=0.1"
+
+[platforms]
+windows = {}
+
+[fits]
+files = ["*.csproj"]
+
+[[options]]
+id = "project"
+label = "Project (.csproj)"
+type = "text"
+required = true
+
+[[options]]
+id = "sdk"
+label = ".NET SDK channel"
+type = "choice"
+choices = ["8.0", "9.0", "10.0"]
+default = "9.0"
+
+[[options]]
+id = "framework"
+label = "Target framework (e.g. net9.0-windows10.0.19041.0)"
+type = "text"
+default = "net9.0-windows10.0.19041.0"
+
+[[options]]
+id = "packaging"
+label = "Package as"
+type = "choice"
+choices = [{ value = "unpackaged", label = "A folder (unpackaged)" }, { value = "msix", label = "MSIX" }]
+default = "unpackaged"
+
+[[needs]]
+tool = "dotnet-sdk"
+version = "{sdk}"
+
+[[needs]]
+tool = "visual-studio-cpp"
+
+[[steps]]
+name = "MAUI workload"
+run = "& \"$env:ProgramFiles\\dotnet\\dotnet.exe\" workload install maui-windows; exit $LASTEXITCODE"
+
+[[steps]]
+name = "Publish"
+script = { windows = "publish.ps1" }
+
+[results]
+bring_back = ["publish/**"]
