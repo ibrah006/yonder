@@ -1,0 +1,42 @@
+id = "yonder/terraform-plan"
+name = "Terraform plan"
+version = "1.0.0"
+summary = "Run terraform init, validate and plan on another machine with credentials kept as saved secrets, and bring the plan back to review. Nothing is applied."
+category = "Machine & dev environment"
+tags = ["terraform", "infrastructure", "iac"]
+yonder = ">=0.1"
+
+[platforms]
+windows = {}
+
+[fits]
+files = ["*.tf"]
+
+[[options]]
+id = "dir"
+label = "Folder with the configuration (in the project)"
+type = "text"
+default = "."
+
+[[options]]
+id = "var_file"
+label = "Variables file (.tfvars; empty: none)"
+type = "text"
+advanced = true
+
+[[options]]
+id = "secrets"
+label = "Saved secrets to pass as environment variables (names, one per line; e.g. ARM_CLIENT_SECRET)"
+help = "Give them with the run (yonder run --secret NAME) or save them first; Terraform reads its credentials from these."
+type = "list"
+advanced = true
+
+[[needs]]
+tool = "terraform"
+
+[[steps]]
+name = "Plan"
+script = { windows = "plan.ps1" }
+
+[results]
+bring_back = ["terraform-plan.txt"]
