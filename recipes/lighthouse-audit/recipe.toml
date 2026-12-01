@@ -1,0 +1,49 @@
+id = "yonder/lighthouse-audit"
+name = "Lighthouse audit"
+version = "1.0.0"
+summary = "Audit a web page's performance, accessibility, best practices and SEO with Lighthouse in Chrome on another machine, and bring the HTML report back."
+category = "Web & JavaScript"
+tags = ["lighthouse", "performance", "accessibility", "seo"]
+yonder = ">=0.1"
+
+[platforms]
+windows = {}
+
+[[options]]
+id = "url"
+label = "Page to audit"
+type = "text"
+required = true
+pattern = 'https?://\S+'
+
+[[options]]
+id = "device"
+label = "As"
+type = "choice"
+choices = ["mobile", "desktop"]
+default = "mobile"
+
+[[options]]
+id = "min_score"
+label = "Fail below this performance score (0–100; empty: never)"
+type = "text"
+pattern = '\d{1,3}'
+advanced = true
+
+[[needs]]
+tool = "node"
+version = "lts"
+
+[[needs]]
+tool = "chrome"
+
+[[steps]]
+name = "Node.js"
+script = { windows = "node.ps1" }
+
+[[steps]]
+name = "Audit"
+script = { windows = "audit.ps1" }
+
+[results]
+bring_back = ["lighthouse/**"]
