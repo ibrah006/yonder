@@ -1,0 +1,6 @@
+id = "wingetcreate"
+name = "WingetCreate"
+about = "Microsoft's tool for winget package manifests."
+scope = "machine"
+check = { windows = "check.ps1" }
+install = { windows = "install.ps1" }
