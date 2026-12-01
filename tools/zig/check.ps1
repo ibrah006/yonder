@@ -1,3 +1,3 @@
 Refresh-Path
-if (Has zig) { Found ((& zig version 2>&1) | Select-Object -First 1) }
-Missing 'Zig is not installed'
+if (-not (Has zig)) { Missing 'Zig is not installed' }
+Found (Starts zig @('version'))
