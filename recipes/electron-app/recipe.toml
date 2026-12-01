@@ -48,9 +48,9 @@ advanced = true
 
 [[options]]
 id = "build_script"
-label = "Script that builds the app first (empty: none)"
+label = "Script that builds the app first (skipped if the project has none)"
 type = "text"
-default = { first_of = [{ if_contains = { file = "package.json", text = "\"build\":" }, then = "build" }, ""] }
+default = "build"
 
 [[options]]
 id = "targets"
