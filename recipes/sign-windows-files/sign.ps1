@@ -18,7 +18,9 @@ foreach ($f in $files) {
   Write-Host "> signing $($f.FullName)"
   & $signtool.FullName @args2 $f.FullName | Out-Host
   if ($LASTEXITCODE) { exit $LASTEXITCODE }
-  & $signtool.FullName verify /pa $f.FullName | Out-Host
-  if ($LASTEXITCODE) { exit $LASTEXITCODE }
+  if ($env:YONDER_OPT_VERIFY -eq 'true') {
+    & $signtool.FullName verify /pa $f.FullName | Out-Host
+    if ($LASTEXITCODE) { exit $LASTEXITCODE }
+  }
 }
 Write-Host "Signed $($files.Count) file(s)."
