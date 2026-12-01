@@ -1,0 +1,43 @@
+id = "yonder/comfyui-server"
+name = "ComfyUI server"
+version = "1.0.0"
+summary = "Run ComfyUI (Stable Diffusion and other image models) on another machine's NVIDIA GPU and use its web UI from this computer through a forwarded port."
+category = "AI on your own machine"
+tags = ["comfyui", "stable diffusion", "image generation", "gpu", "server"]
+yonder = ">=0.1"
+project = false
+
+[platforms]
+windows = {}
+
+[[options]]
+id = "port"
+label = "Port on the machine"
+type = "text"
+pattern = '\d{2,5}'
+default = "8188"
+
+[[options]]
+id = "cuda"
+label = "PyTorch build"
+type = "choice"
+choices = ["cu128", "cu126", "cpu"]
+default = "cu128"
+
+[[needs]]
+tool = "git"
+
+[[needs]]
+tool = "uv"
+
+[[needs]]
+tool = "nvidia-gpu"
+if = "cuda != 'cpu'"
+
+[[steps]]
+name = "ComfyUI"
+script = { windows = "setup.ps1" }
+
+[[steps]]
+name = "Serve"
+script = { windows = "serve.ps1" }
