@@ -1,0 +1,55 @@
+id = "yonder/scoop-manifest"
+name = "Scoop manifest"
+version = "1.0.0"
+summary = "Write a Scoop app manifest (download URL and SHA-256 worked out on the machine) for your bucket, and bring it back."
+category = "Windows packaging & distribution"
+tags = ["scoop", "manifest", "bucket"]
+yonder = ">=0.1"
+
+[platforms]
+windows = {}
+
+[[options]]
+id = "name"
+label = "App name (the manifest's file name)"
+type = "text"
+required = true
+pattern = '[a-z0-9._-]+'
+
+[[options]]
+id = "version"
+type = "text"
+required = true
+pattern = '[0-9][0-9A-Za-z.+-]*'
+
+[[options]]
+id = "url"
+label = "Download URL (zip or exe)"
+type = "text"
+required = true
+pattern = 'https://\S+'
+
+[[options]]
+id = "bin"
+label = "Executables to put on PATH (in the download, one per line)"
+type = "list"
+
+[[options]]
+id = "description"
+type = "text"
+
+[[options]]
+id = "homepage"
+type = "text"
+
+[[options]]
+id = "license"
+type = "text"
+default = "Proprietary"
+
+[[steps]]
+name = "Manifest"
+script = { windows = "manifest.ps1" }
+
+[results]
+bring_back = ["bucket/*.json"]
