@@ -1,0 +1,7 @@
+id = "composer"
+name = "Composer"
+about = "Composer, PHP's package manager, for every account (needs PHP)."
+scope = "machine"
+needs = ["php"]
+check = { windows = "check.ps1" }
+install = { windows = "install.ps1" }
