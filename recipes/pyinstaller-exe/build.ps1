@@ -6,7 +6,8 @@ if (-not $py) { $py = '3.12' }
 if (-not (Test-Path -LiteralPath $env:YONDER_OPT_ENTRY)) { Write-Host "X there's no $env:YONDER_OPT_ENTRY in the project"; exit 1 }
 & uv venv --allow-existing --python $py .yonder-build-venv; if ($LASTEXITCODE) { exit $LASTEXITCODE }
 $deps = @('pyinstaller')
-if (Test-Path pyproject.toml) { $deps += '.' }
+# The project's dependencies (not the project as a package: apps often aren't one).
+if (Test-Path pyproject.toml) { $deps += '-r', 'pyproject.toml' }
 if (Test-Path requirements.txt) { $deps += '-r', 'requirements.txt' }
 & uv pip install --python .yonder-build-venv @deps; if ($LASTEXITCODE) { exit $LASTEXITCODE }
 $args2 = @('--noconfirm', '--clean')
