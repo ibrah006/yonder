@@ -1,8 +1,8 @@
 id = "dotnet-sdk"
 name = ".NET SDK"
-about = "A .NET SDK channel (8.0, 9.0…) for the build account, through Microsoft's dotnet-install script. No admin needed."
-scope = "user"
+about = "A .NET SDK channel (8.0, 9.0, 10.0) for every account, from Microsoft's signed installer (winget or Chocolatey)."
+scope = "machine"
 versions = true
 check = { windows = "check.ps1" }
 install = { windows = "install.ps1" }
-paths = { windows = ['%LOCALAPPDATA%\Microsoft\dotnet'] }
+paths = { windows = ['%ProgramFiles%\dotnet'] }
