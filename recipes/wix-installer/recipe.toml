@@ -1,0 +1,47 @@
+id = "yonder/wix-installer"
+name = "MSI installer (WiX)"
+version = "1.0.0"
+summary = "Build a Windows MSI installer from your WiX source (.wxs) with WiX v5 on a Windows machine, and bring it back."
+category = "Windows packaging & distribution"
+tags = ["wix", "msi", "installer", "windows"]
+yonder = ">=0.1"
+
+[platforms]
+windows = {}
+
+[fits]
+files = ["*.wxs"]
+
+[[options]]
+id = "source"
+label = "WiX source (.wxs)"
+type = "text"
+required = true
+
+[[options]]
+id = "output"
+label = "MSI file to write (in the project)"
+type = "text"
+default = "dist/setup.msi"
+
+[[options]]
+id = "defines"
+label = "Preprocessor variables (NAME=value, one per line)"
+type = "list"
+pattern = '[A-Za-z_][A-Za-z0-9_]*=.*'
+
+[[options]]
+id = "extensions"
+label = "WiX extensions (e.g. WixToolset.UI.wixext)"
+type = "list"
+advanced = true
+
+[[needs]]
+tool = "wix"
+
+[[steps]]
+name = "Build"
+script = { windows = "build.ps1" }
+
+[results]
+bring_back = ["{output}"]
