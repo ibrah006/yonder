@@ -73,6 +73,10 @@ name = "Packages"
 script = { windows = "install.ps1" }
 
 [[steps]]
+name = "Cypress"
+run = "& npx cypress install; exit $LASTEXITCODE"
+
+[[steps]]
 name = "Tests"
 script = { windows = "test.ps1" }
 
