@@ -8,7 +8,7 @@ yonder = ">=0.1"
 
 # macOS, iOS and Linux targets arrive with those agents.
 [platforms]
-windows = { targets = ["windows", "web"] }
+windows = { targets = ["windows", "web", "apk", "appbundle"] }
 
 [fits]
 files = ["pubspec.yaml"]
