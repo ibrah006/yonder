@@ -1,0 +1,43 @@
+id = "yonder/docker-build"
+name = "Docker image build"
+version = "1.0.0"
+summary = "Build a Docker image from the project's Dockerfile on another machine's Docker Desktop, optionally push it to a registry, and bring back the image as a .tar if you like."
+category = "Machine & dev environment"
+tags = ["docker", "container", "image"]
+yonder = ">=0.1"
+
+[platforms]
+windows = {}
+
+[fits]
+files = ["Dockerfile"]
+
+[[options]]
+id = "tag"
+label = "Image tag (e.g. myapp:1.2.3 or ghcr.io/me/myapp:1.2.3)"
+type = "text"
+required = true
+
+[[options]]
+id = "push"
+label = "Push it (log in with the DOCKER_USERNAME and DOCKER_PASSWORD secrets)"
+type = "bool"
+
+[[options]]
+id = "save"
+label = "Bring the image back as image.tar"
+type = "bool"
+
+[[needs]]
+tool = "docker"
+
+[secrets]
+DOCKER_USERNAME = { if = "push" }
+DOCKER_PASSWORD = { if = "push", about = "A registry token is best." }
+
+[[steps]]
+name = "Build"
+script = { windows = "build.ps1" }
+
+[results]
+bring_back = ["image.tar"]
