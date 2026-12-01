@@ -1,0 +1,40 @@
+id = "yonder/hugo-site"
+name = "Hugo site build"
+version = "1.0.0"
+summary = "Build a Hugo static site (extended edition, with Sass) on another machine and bring public/ back."
+category = "Web & JavaScript"
+tags = ["hugo", "static site", "docs"]
+yonder = ">=0.1"
+
+[platforms]
+windows = {}
+
+[fits]
+files = ["hugo.toml"]
+
+[[options]]
+id = "minify"
+label = "Minify"
+type = "bool"
+default = true
+
+[[options]]
+id = "base_url"
+label = "Base URL (empty: the config's)"
+type = "text"
+
+[[options]]
+id = "drafts"
+label = "Include drafts"
+type = "bool"
+advanced = true
+
+[[needs]]
+tool = "hugo"
+
+[[steps]]
+name = "Build"
+script = { windows = "build.ps1" }
+
+[results]
+bring_back = ["public/**"]
