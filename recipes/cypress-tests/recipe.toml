@@ -1,0 +1,80 @@
+id = "yonder/cypress-tests"
+name = "Cypress tests on Windows"
+version = "1.0.0"
+summary = "Run your Cypress end-to-end tests in Windows browsers on another machine, and bring back the screenshots and videos."
+category = "Web & JavaScript"
+tags = ["cypress", "e2e", "testing", "browsers"]
+yonder = ">=0.1"
+
+[platforms]
+windows = {}
+
+[fits]
+files = ["package.json"]
+contains = { "package.json" = "cypress" }
+
+[[options]]
+id = "pm"
+label = "Package manager"
+type = "choice"
+choices = ["npm", "pnpm", "yarn", "bun"]
+default = { first_of = [{ detect = "node-package-manager" }, "npm"] }
+
+[[options]]
+id = "node"
+label = "Node.js version"
+type = "choice"
+choices = [
+  { value = "project", label = "The project's (.nvmrc or .node-version)" },
+  { value = "lts", label = "The latest LTS" },
+]
+default = { first_of = [{ if_file = ".nvmrc", then = "project" }, { if_file = ".node-version", then = "project" }, "lts"] }
+
+[[options]]
+id = "frozen"
+label = "Install exactly what the lock file says"
+type = "bool"
+default = true
+advanced = true
+
+[[options]]
+id = "browser"
+label = "Browser"
+type = "choice"
+choices = ["electron", "chrome", "edge", "firefox"]
+default = "electron"
+
+[[options]]
+id = "spec"
+label = "Only these specs (glob; empty: all)"
+type = "text"
+advanced = true
+
+[[needs]]
+tool = "node"
+version = "{project.node_version}"
+if = "node == 'project'"
+
+[[needs]]
+tool = "node"
+version = "lts"
+if = "node == 'lts'"
+
+[[needs]]
+tool = "bun"
+if = "pm == 'bun'"
+
+[[steps]]
+name = "Node.js"
+script = { windows = "node.ps1" }
+
+[[steps]]
+name = "Packages"
+script = { windows = "install.ps1" }
+
+[[steps]]
+name = "Tests"
+script = { windows = "test.ps1" }
+
+[results]
+bring_back = ["cypress/screenshots/**", "cypress/videos/**"]
