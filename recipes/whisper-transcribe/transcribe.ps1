@@ -23,5 +23,6 @@ for f in files:
     print(f"  {info.language}, {info.duration:.0f} s -> {base}.txt, .srt", flush=True)
 '@
 Set-Content -Path .yonder-whisper\transcribe.py -Value $py -Encoding UTF8
-& .yonder-whisper\Scripts\python.exe .yonder-whisper\transcribe.py
+# Through uv: some antivirus tools block an environment's own python.exe.
+& uv run --no-project --python .yonder-whisper python .yonder-whisper\transcribe.py
 exit $LASTEXITCODE
