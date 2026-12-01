@@ -1,0 +1,7 @@
+id = "java"
+name = "Java (Temurin JDK)"
+about = "An Eclipse Temurin JDK (17, 21 or 25) for every account: Gradle, Android builds, jpackage."
+scope = "machine"
+versions = true
+check = { windows = "check.ps1" }
+install = { windows = "install.ps1" }
