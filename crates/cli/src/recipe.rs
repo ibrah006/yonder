@@ -319,6 +319,15 @@ impl Prepared {
                 }
             }
         };
+        if let Some(root) = root.as_deref().filter(|_| recipe.file.project)
+            && let Some(why) = recipe.misfit(root)
+        {
+            bail!(
+                "{} isn't for the project here ({}): {why}",
+                recipe.file.name,
+                root.display()
+            );
+        }
         let platform = Platform::from_os(machine.os).context("unknown machine OS")?;
         if !recipe.file.platforms.contains_key(&platform) {
             let names: Vec<&str> = recipe.file.platforms.keys().map(|p| p.name()).collect();
