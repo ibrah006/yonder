@@ -479,11 +479,15 @@ class _RecipePanelState extends State<_RecipePanel> {
             else if (tools == null)
               Align(
                 alignment: Alignment.centerLeft,
-                child: OutlinedButton.icon(
-                  onPressed: checking ? null : _check,
-                  icon: const Icon(Icons.fact_check_outlined, size: 18),
-                  label: const Text('Check the machine'),
-                ),
+                child: Wrap(spacing: 12, crossAxisAlignment: WrapCrossAlignment.center, children: [
+                  OutlinedButton.icon(
+                    onPressed: checking ? null : _check,
+                    icon: const Icon(Icons.fact_check_outlined, size: 18),
+                    label: Text('Check ${widget.machine.name}'),
+                  ),
+                  Text('Or just run: it checks first.',
+                      style: Theme.of(context).textTheme.bodySmall?.copyWith(color: Theme.of(context).colorScheme.outline)),
+                ]),
               )
             else ...[
               for (final t in tools!) _ToolRow(tool: t),
