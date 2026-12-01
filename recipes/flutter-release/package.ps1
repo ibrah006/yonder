@@ -10,7 +10,10 @@ Remove-Item -Recurse -Force $dist -ErrorAction SilentlyContinue
 New-Item -ItemType Directory -Force $dist | Out-Null
 $distFull = (Resolve-Path $dist).Path
 
-if ($env:YONDER_OPT_TARGET -eq 'web') {
+if ($env:YONDER_OPT_TARGET -in 'apk', 'appbundle') {
+  $from = if ($env:YONDER_OPT_TARGET -eq 'apk') { 'build\app\outputs\flutter-apk\*.apk' } else { 'build\app\outputs\bundle\*\*.aab' }
+  Get-ChildItem $from | Copy-Item -Destination $dist
+} elseif ($env:YONDER_OPT_TARGET -eq 'web') {
   Compress-Archive -Path build\web\* -DestinationPath "$dist\$name-$version-web.zip" -Force
 } else {
   $release = 'build\windows\x64\runner\Release'
