@@ -1,0 +1,61 @@
+id = "yonder/cmake-vcpkg"
+name = "C/C++ with CMake (and vcpkg)"
+version = "1.0.0"
+summary = "Configure, build and test a CMake project with MSVC on another machine – vcpkg dependencies if it has a vcpkg.json – and bring the build back."
+category = "Systems languages"
+tags = ["c++", "cmake", "vcpkg", "msvc", "ctest"]
+yonder = ">=0.1"
+
+[platforms]
+windows = {}
+
+[fits]
+files = ["CMakeLists.txt"]
+
+[[options]]
+id = "config"
+label = "Configuration"
+type = "choice"
+choices = ["Release", "RelWithDebInfo", "Debug"]
+default = "Release"
+
+[[options]]
+id = "vcpkg"
+label = "Dependencies from vcpkg.json"
+type = "bool"
+default = { if_file = "vcpkg.json" }
+
+[[options]]
+id = "test"
+label = "Run ctest"
+type = "bool"
+default = true
+
+[[options]]
+id = "defines"
+label = "CMake definitions (NAME=value, one per line)"
+type = "list"
+advanced = true
+
+[[options]]
+id = "outputs"
+label = "Bring back (patterns)"
+type = "list"
+default = ["build/**/*.exe", "build/**/*.dll"]
+
+[[needs]]
+tool = "visual-studio-cpp"
+
+[[needs]]
+tool = "vcpkg"
+if = "vcpkg"
+
+[[needs]]
+tool = "windows-build-settings"
+
+[[steps]]
+name = "Build"
+script = { windows = "build.ps1" }
+
+[results]
+bring_back = ["{outputs}"]
