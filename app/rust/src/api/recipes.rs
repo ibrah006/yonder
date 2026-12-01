@@ -6,7 +6,6 @@ use std::collections::{BTreeMap, HashMap};
 use std::path::{Path, PathBuf};
 
 use anyhow::{anyhow, bail, Context, Result};
-use yonder_core::permissions::Permission;
 use yonder_core::recipe::catalog::{self, Catalog};
 use yonder_core::recipe::condition::Value;
 use yonder_core::recipe::format::{OptionKind, Platform};
@@ -275,13 +274,8 @@ impl YonderApp {
             let tools = plan::needed_tools(&catalog, r, &resolved, platform, &facts).map_err(|e| anyhow!(e))?;
             let todo: Vec<_> = tools.into_iter().filter(|t| missing.contains(&t.tool.file.id)).collect();
             let (admin, user) = plan::setup_jobs(&catalog, &todo, platform);
-            if admin.is_some() && !m.permissions.contains(Permission::Admin) {
-                bail!(
-                    "Installing machine-wide tools needs the Admin permission on {}. On the machine, as administrator: yonder-agent allow \"{}\" admin",
-                    m.name,
-                    c.name()
-                );
-            }
+            // The machine decides whether this device may run administrator jobs (the
+            // permissions saved here date from pairing) and says how to allow it.
             let mut log = String::new();
             for spec in [admin, user].into_iter().flatten() {
                 let label = spec.label.clone().unwrap_or_default();
