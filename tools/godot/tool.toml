@@ -1,0 +1,7 @@
+id = "godot"
+name = "Godot"
+about = "A Godot Engine version with its export templates, for the build account (downloaded from GitHub)."
+scope = "user"
+versions = true
+check = { windows = "check.ps1" }
+install = { windows = "install.ps1" }
