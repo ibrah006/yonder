@@ -1,0 +1,84 @@
+id = "yonder/react-native-android"
+name = "React Native Android release"
+version = "1.0.0"
+summary = "Build a React Native app's Android release (AAB or APK) on another machine, signed with your saved keystore, and bring it back."
+category = "Mobile"
+tags = ["react native", "android", "gradle"]
+yonder = ">=0.1"
+
+[platforms]
+windows = {}
+
+[fits]
+files = ["package.json", "android/gradlew.bat"]
+contains = { "package.json" = "react-native" }
+
+[[options]]
+id = "pm"
+label = "Package manager"
+type = "choice"
+choices = ["npm", "pnpm", "yarn", "bun"]
+default = { first_of = [{ detect = "node-package-manager" }, "npm"] }
+
+[[options]]
+id = "kind"
+label = "Build"
+type = "choice"
+choices = [{ value = "bundle", label = "App Bundle (.aab)" }, { value = "assemble", label = "APK" }]
+default = "bundle"
+
+[[options]]
+id = "sign"
+label = "Sign with the keystore saved as ANDROID_KEYSTORE"
+type = "bool"
+default = true
+
+[[options]]
+id = "frozen"
+label = "Install exactly what the lock file says"
+type = "bool"
+default = true
+advanced = true
+
+[[options]]
+id = "java"
+label = "JDK"
+type = "choice"
+choices = ["17", "21", "25"]
+default = "17"
+
+[[needs]]
+tool = "node"
+version = "lts"
+
+[[needs]]
+tool = "bun"
+if = "pm == 'bun'"
+
+[[needs]]
+tool = "java"
+version = "{java}"
+
+[[needs]]
+tool = "android-sdk"
+
+[secrets]
+ANDROID_KEYSTORE = { if = "sign", file = ".yonder-release.keystore", about = "yonder secret set win ANDROID_KEYSTORE --file release.keystore" }
+ANDROID_KEYSTORE_PASSWORD = { if = "sign" }
+ANDROID_KEY_ALIAS = { if = "sign" }
+ANDROID_KEY_PASSWORD = { if = "sign" }
+
+[[steps]]
+name = "Node.js"
+script = { windows = "node.ps1" }
+
+[[steps]]
+name = "Packages"
+script = { windows = "install.ps1" }
+
+[[steps]]
+name = "Build"
+script = { windows = "build.ps1" }
+
+[results]
+bring_back = ["android/app/build/outputs/**"]
