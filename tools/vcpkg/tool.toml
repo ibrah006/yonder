@@ -1,0 +1,8 @@
+id = "vcpkg"
+name = "vcpkg"
+about = "Microsoft's C/C++ package manager, for the build account (needs Git and Visual Studio's C++ tools)."
+scope = "user"
+needs = ["git", "visual-studio-cpp"]
+check = { windows = "check.ps1" }
+install = { windows = "install.ps1" }
+paths = { windows = ['%LOCALAPPDATA%\vcpkg'] }
