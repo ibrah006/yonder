@@ -1,0 +1,40 @@
+id = "yonder/deno-tasks"
+name = "Deno tasks"
+version = "1.0.0"
+summary = "Run a Deno project's checks, tests and tasks on another machine, and bring outputs back."
+category = "Web & JavaScript"
+tags = ["deno", "typescript"]
+yonder = ">=0.1"
+
+[platforms]
+windows = {}
+
+[fits]
+files = ["deno.json"]
+
+[[options]]
+id = "test"
+label = "deno test"
+type = "bool"
+default = true
+
+[[options]]
+id = "tasks"
+label = "Tasks to run (deno.json, one per line)"
+type = "list"
+
+[[options]]
+id = "outputs"
+label = "Bring back (patterns)"
+type = "list"
+advanced = true
+
+[[needs]]
+tool = "deno"
+
+[[steps]]
+name = "Deno"
+script = { windows = "deno.ps1" }
+
+[results]
+bring_back = ["{outputs}"]
