@@ -146,6 +146,15 @@ tool = "windows-build-settings"
 tool = "inno-setup"
 if = "package == 'inno'"
 
+[[needs]]
+tool = "java"
+version = "17"
+if = "target in ['apk', 'appbundle']"
+
+[[needs]]
+tool = "android-sdk"
+if = "target in ['apk', 'appbundle']"
+
 [secrets]
 SHOREBIRD_TOKEN = { if = "shorebird", about = "Run `shorebird login:ci` on your computer and save what it prints." }
 
