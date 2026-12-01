@@ -1,0 +1,62 @@
+id = "yonder/python-script"
+name = "Python script"
+version = "1.0.0"
+summary = "Run a Python script of your project on a bigger machine – a data job, a batch, a simulation – with its packages, and bring the outputs back."
+category = "Python & data"
+tags = ["python", "data", "batch", "pandas", "polars"]
+yonder = ">=0.1"
+
+[platforms]
+windows = {}
+
+[fits]
+files = ["pyproject.toml"]
+
+[[options]]
+id = "script"
+label = "Script"
+type = "text"
+required = true
+
+[[options]]
+id = "args"
+label = "Arguments (one per line)"
+type = "list"
+
+[[options]]
+id = "outputs"
+label = "Bring back (patterns)"
+type = "list"
+default = ["outputs/**"]
+
+[[options]]
+id = "deps"
+label = "Dependencies from"
+type = "choice"
+choices = [
+  { value = "uv", label = "uv (pyproject.toml / uv.lock)" },
+  { value = "poetry", label = "Poetry", needs_file = "poetry.lock" },
+  { value = "pip", label = "requirements.txt", needs_file = "requirements*.txt" },
+]
+default = { first_of = [{ detect = "python-tool" }, "uv"] }
+
+[[options]]
+id = "python"
+label = "Python version (empty: .python-version, else 3.12)"
+type = "text"
+pattern = '3\.\d+(\.\d+)?'
+advanced = true
+
+[[needs]]
+tool = "uv"
+
+[[steps]]
+name = "Python and packages"
+script = { windows = "env.ps1" }
+
+[[steps]]
+name = "Run"
+script = { windows = "run.ps1" }
+
+[results]
+bring_back = ["{outputs}"]
