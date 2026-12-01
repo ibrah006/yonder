@@ -307,9 +307,17 @@ class _RecipePanelState extends State<_RecipePanel> {
       checkError = null;
     });
     try {
+      final key = _cacheKey;
       final result = await widget.app.recipeCheck(
           machineId: widget.machine.id, recipe: widget.summary.id, project: widget.project, given: given);
-      if (mounted) setState(() => tools = result);
+      final at = DateTime.now();
+      await CheckCache.put(key, at, result);
+      if (mounted && key == _cacheKey) {
+        setState(() {
+          tools = result;
+          checkedAt = at;
+        });
+      }
     } catch (e) {
       if (mounted) setState(() => checkError = errorText(e));
     } finally {
