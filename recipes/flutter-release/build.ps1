@@ -37,6 +37,13 @@ if ($env:YONDER_OPT_OBFUSCATE -eq 'true') {
   $args2 += '--obfuscate', "--split-debug-info=$symbols"
 }
 
+# Android builds: the JDK and SDK the recipe set up.
+if ($target -in 'apk', 'appbundle') {
+  $jdk = Get-ChildItem (Join-Path $env:ProgramFiles 'Eclipse Adoptium') -Directory -Filter 'jdk-17*' | Select-Object -First 1
+  if ($jdk) { $env:JAVA_HOME = $jdk.FullName }
+  $env:ANDROID_HOME = Join-Path $env:LOCALAPPDATA 'Android\Sdk'
+}
+
 # Releases build from scratch: CMake refuses a cache from another Visual Studio or
 # Flutter, Flutter skips the Dart compile (and writes no symbols) when its cache says
 # it's up to date, and nothing stale should reach users.
