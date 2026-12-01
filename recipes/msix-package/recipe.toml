@@ -1,0 +1,41 @@
+id = "yonder/msix-package"
+name = "MSIX package"
+version = "1.0.0"
+summary = "Pack an app folder with its AppxManifest.xml into an MSIX with MakeAppx (Windows SDK), optionally signed with your saved certificate, and bring it back."
+category = "Windows packaging & distribution"
+tags = ["msix", "makeappx", "store", "windows"]
+yonder = ">=0.1"
+
+[platforms]
+windows = {}
+
+[[options]]
+id = "folder"
+label = "App folder (with AppxManifest.xml)"
+type = "text"
+required = true
+
+[[options]]
+id = "output"
+label = "MSIX file to write"
+type = "text"
+default = "dist/app.msix"
+
+[[options]]
+id = "sign"
+label = "Sign with the WINDOWS_CERT secret (its subject must match the manifest's Publisher)"
+type = "bool"
+
+[[needs]]
+tool = "signtool"
+
+[secrets]
+WINDOWS_CERT = { if = "sign", file = ".yonder-cert.pfx" }
+WINDOWS_CERT_PASSWORD = { if = "sign" }
+
+[[steps]]
+name = "Pack"
+script = { windows = "pack.ps1" }
+
+[results]
+bring_back = ["{output}"]
