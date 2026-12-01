@@ -230,7 +230,20 @@ async fn run_recipe(controller: &Controller, args: &RunArgs, name: &str) -> Resu
     }
     prepared.check_secrets(controller, &machine).await?;
     let synced = if prepared.root.is_some() {
-        Some(crate::workspace::sync_here(controller, &machine).await?)
+        // A slow machine (an antivirus scanning big files) can outlast a request;
+        // what arrived is kept, so trying again carries on.
+        let mut tries = 0;
+        loop {
+            match crate::workspace::sync_here(controller, &machine).await {
+                Ok(synced) => break Some(synced),
+                Err(e) if tries < 4 => {
+                    tries += 1;
+                    eprintln!("[yonder] sending the project stopped ({e}); trying again…");
+                    tokio::time::sleep(std::time::Duration::from_secs(3 * tries)).await;
+                }
+                Err(e) => return Err(e),
+            }
+        }
     } else {
         None
     };
