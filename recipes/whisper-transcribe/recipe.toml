@@ -1,0 +1,50 @@
+id = "yonder/whisper-transcribe"
+name = "Transcribe audio with Whisper"
+version = "1.0.0"
+summary = "Transcribe recordings (meetings, interviews, voice notes) on another machine's GPU with Whisper (faster-whisper), and bring back text and subtitles."
+category = "AI on your own machine"
+tags = ["whisper", "transcription", "speech", "subtitles", "gpu"]
+yonder = ">=0.1"
+
+[platforms]
+windows = {}
+
+[[options]]
+id = "files"
+label = "Audio or video files (patterns in the project, one per line)"
+type = "list"
+required = true
+default = ["audio/*"]
+
+[[options]]
+id = "model"
+label = "Model"
+type = "choice"
+choices = ["large-v3", "medium", "small", "base"]
+default = "large-v3"
+
+[[options]]
+id = "language"
+label = "Language (empty: detect)"
+type = "text"
+pattern = '[a-z]{2}'
+
+[[options]]
+id = "gpu"
+label = "On the NVIDIA GPU"
+type = "bool"
+default = true
+
+[[needs]]
+tool = "uv"
+
+[[needs]]
+tool = "nvidia-gpu"
+if = "gpu"
+
+[[steps]]
+name = "Transcribe"
+script = { windows = "transcribe.ps1" }
+
+[results]
+bring_back = ["transcripts/**"]
