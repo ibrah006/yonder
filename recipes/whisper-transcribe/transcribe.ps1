@@ -1,8 +1,8 @@
 & uv venv --allow-existing .yonder-whisper --python 3.12; if ($LASTEXITCODE) { exit $LASTEXITCODE }
 # faster-whisper passes an argument newer PyAV releases dropped.
-$pkgs = @('faster-whisper', 'av<15')
+$pkgs = @('faster-whisper', 'av>=14,<15')
 if ($env:YONDER_OPT_GPU -eq 'true') { $pkgs += 'nvidia-cublas-cu12', 'nvidia-cudnn-cu12' }
-& uv pip install --python .yonder-whisper @pkgs; if ($LASTEXITCODE) { exit $LASTEXITCODE }
+& uv pip install --python .yonder-whisper --only-binary av @pkgs; if ($LASTEXITCODE) { exit $LASTEXITCODE }
 $py = @'
 import glob, os, sys
 from faster_whisper import WhisperModel
