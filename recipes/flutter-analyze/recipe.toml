@@ -1,0 +1,74 @@
+id = "yonder/flutter-analyze"
+name = "Flutter analyze & format"
+version = "1.0.0"
+summary = "Check a Flutter or Dart project on another machine: dart analyze (infos or warnings can fail it) and the formatting dart format expects."
+category = "Flutter & Dart"
+tags = ["flutter", "dart", "analyze", "lint", "format"]
+yonder = ">=0.1"
+
+[platforms]
+windows = {}
+
+[fits]
+files = ["pubspec.yaml"]
+
+[[options]]
+id = "flutter"
+label = "Flutter version"
+type = "choice"
+choices = [
+  { value = "project", label = "The project's (.fvmrc or pubspec), through fvm" },
+  { value = "exact", label = "A version I choose, through fvm" },
+  { value = "machine", label = "Whatever Flutter the machine has" },
+]
+default = { first_of = [{ if_file = ".fvmrc", then = "project" }, "machine"] }
+
+[[options]]
+id = "flutter_version"
+label = "Flutter version to use"
+type = "text"
+pattern = '\d+\.\d+\.\d+'
+required = true
+show_if = "flutter == 'exact'"
+
+[[options]]
+id = "fatal"
+label = "Fail on"
+type = "choice"
+choices = [{ value = "warnings", label = "Warnings" }, { value = "infos", label = "Infos too" }, { value = "errors", label = "Only errors" }]
+default = "warnings"
+
+[[options]]
+id = "format"
+label = "Check formatting too"
+type = "bool"
+default = true
+
+[[needs]]
+tool = "git"
+
+[[needs]]
+tool = "flutter"
+version = "{project.flutter_version}"
+if = "flutter == 'project'"
+
+[[needs]]
+tool = "flutter"
+version = "{flutter_version}"
+if = "flutter == 'exact'"
+
+[[needs]]
+tool = "flutter-machine"
+if = "flutter == 'machine'"
+
+[[steps]]
+name = "Flutter"
+script = { windows = "flutter.ps1" }
+
+[[steps]]
+name = "Packages"
+script = { windows = "packages.ps1" }
+
+[[steps]]
+name = "Analyze"
+script = { windows = "analyze.ps1" }
