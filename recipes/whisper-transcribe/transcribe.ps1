@@ -1,4 +1,4 @@
-& uv venv .yonder-whisper --python 3.12; if ($LASTEXITCODE) { exit $LASTEXITCODE }
+& uv venv --allow-existing .yonder-whisper --python 3.12; if ($LASTEXITCODE) { exit $LASTEXITCODE }
 $pkgs = @('faster-whisper')
 if ($env:YONDER_OPT_GPU -eq 'true') { $pkgs += 'nvidia-cublas-cu12', 'nvidia-cudnn-cu12' }
 & uv pip install --python .yonder-whisper @pkgs; if ($LASTEXITCODE) { exit $LASTEXITCODE }
