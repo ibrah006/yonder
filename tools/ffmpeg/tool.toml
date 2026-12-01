@@ -1,0 +1,6 @@
+id = "ffmpeg"
+name = "FFmpeg"
+about = "FFmpeg for every account: video and audio conversion, with NVIDIA NVENC when there's a GPU."
+scope = "machine"
+check = { windows = "check.ps1" }
+install = { windows = "install.ps1" }
