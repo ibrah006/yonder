@@ -1,0 +1,26 @@
+id = "yonder/goreleaser-snapshot"
+name = "GoReleaser snapshot"
+version = "1.0.0"
+summary = "Build a Go project's release archives, checksums and packages with GoReleaser (a snapshot: nothing is published), and bring dist/ back."
+category = "Systems languages"
+tags = ["go", "goreleaser", "release"]
+yonder = ">=0.1"
+
+[platforms]
+windows = {}
+
+[fits]
+files = ["go.mod", ".goreleaser.yaml"]
+
+[[needs]]
+tool = "git"
+
+[[needs]]
+tool = "goreleaser"
+
+[[steps]]
+name = "Release (snapshot)"
+run = "& goreleaser release --snapshot --clean; exit $LASTEXITCODE"
+
+[results]
+bring_back = ["dist/**"]
