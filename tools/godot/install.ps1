@@ -9,7 +9,7 @@ Invoke-WebRequest -UseBasicParsing "$base/Godot_v$v-stable_win64.exe.zip" -OutFi
 Expand-Archive -LiteralPath $zip -DestinationPath $dir -Force
 Get-ChildItem $dir -Filter 'Godot_v*_win64_console.exe' | Copy-Item -Destination (Join-Path $dir 'godot.exe') -Force
 Step "downloading the export templates (large)"
-$tpz = Join-Path $env:TEMP "godot-$v-templates.tpz"
+$tpz = Join-Path $env:TEMP "godot-$v-templates.zip"  # a .tpz is a zip; Expand-Archive wants the name
 Invoke-WebRequest -UseBasicParsing "$base/Godot_v$v-stable_export_templates.tpz" -OutFile $tpz
 $tmp = Join-Path $env:TEMP "godot-templates-$v"
 Remove-Item -Recurse -Force $tmp -ErrorAction SilentlyContinue
