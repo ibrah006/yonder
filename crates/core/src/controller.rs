@@ -439,7 +439,10 @@ impl Controller {
         };
         // File work: the last part makes the machine hash the whole file (and an
         // antivirus may scan it), which can take well over a quick request's time.
-        match self.request_within(machine, command, FILE_WORK_TIMEOUT).await? {
+        match self
+            .request_within(machine, command, FILE_WORK_TIMEOUT)
+            .await?
+        {
             Response::Done => Ok(()),
             other => Err(unexpected("done", &other)),
         }
@@ -478,8 +481,24 @@ impl Controller {
                     offset: data.len() as u64,
                 };
                 // File work, not a quick question: the machine may have to wait for the
-                // file (an antivirus scanning a just-built package holds it).
-                match self.request_within(machine, read, FILE_WORK_TIMEOUT).await? {
+                // file (an antivirus scanning a just-built package holds it). A dropped
+                // connection costs only this piece: it's asked for again, and what
+                // already arrived is kept.
+                let mut tries = 0;
+                let response = loop {
+                    match self
+                        .request_within(machine, read.clone(), FILE_WORK_TIMEOUT)
+                        .await
+                    {
+                        Err(Error::Remote(e)) => return Err(Error::Remote(e)),
+                        Err(_) if tries < 8 => {
+                            tries += 1;
+                            tokio::time::sleep(Duration::from_secs(2 * tries)).await;
+                        }
+                        other => break other?,
+                    }
+                };
+                match response {
                     Response::FileData(chunk) if !chunk.is_empty() => data.extend(chunk),
                     Response::FileData(_) => break,
                     other => return Err(unexpected("file data", &other)),
