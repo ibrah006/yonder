@@ -6,10 +6,10 @@ if (-not $ini -or $ini -eq '(none)') {
   $ini = Join-Path $dir 'php.ini'
   Copy-Item (Join-Path $dir 'php.ini-production') $ini
 }
-$text = Get-Content $ini -Raw
+$text = [IO.File]::ReadAllText($ini)
 foreach ($ext in 'zip', 'openssl', 'mbstring', 'curl', 'fileinfo', 'intl', 'pdo_sqlite', 'sqlite3') {
   $text = $text -replace "(?m)^;extension=$ext\s*$", "extension=$ext"
 }
 $text = $text -replace '(?m)^;\s*extension_dir = "ext"', 'extension_dir = "ext"'
-Set-Content -Path $ini -Value $text -Encoding ASCII
+[IO.File]::WriteAllText($ini, $text)
 Step "PHP extensions on in $ini"
