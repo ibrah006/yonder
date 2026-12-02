@@ -437,7 +437,9 @@ impl Controller {
             workspace: workspace.clone(),
             parts,
         };
-        match self.request(machine, command).await? {
+        // File work: the last part makes the machine hash the whole file (and an
+        // antivirus may scan it), which can take well over a quick request's time.
+        match self.request_within(machine, command, FILE_WORK_TIMEOUT).await? {
             Response::Done => Ok(()),
             other => Err(unexpected("done", &other)),
         }
