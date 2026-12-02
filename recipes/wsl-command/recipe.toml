@@ -23,7 +23,7 @@ type = "list"
 advanced = true
 
 [[needs]]
-tool = "wsl"
+tool = "wsl-ubuntu"
 
 [[steps]]
 name = "Run in WSL"
