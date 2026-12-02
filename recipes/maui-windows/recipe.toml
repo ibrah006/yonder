@@ -45,9 +45,8 @@ version = "{sdk}"
 [[needs]]
 tool = "visual-studio-cpp"
 
-[[steps]]
-name = "MAUI workload"
-run = "& \"$env:ProgramFiles\\dotnet\\dotnet.exe\" workload install maui-windows; exit $LASTEXITCODE"
+[[needs]]
+tool = "maui-workload"
 
 [[steps]]
 name = "Publish"
