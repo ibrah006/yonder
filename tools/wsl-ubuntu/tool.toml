@@ -1,0 +1,7 @@
+id = "wsl-ubuntu"
+name = "Ubuntu (WSL)"
+about = "An Ubuntu distribution in WSL for the build account (distributions belong to one Windows account)."
+scope = "user"
+needs = ["wsl"]
+check = { windows = "check.ps1" }
+install = { windows = "install.ps1" }
