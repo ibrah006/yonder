@@ -439,10 +439,23 @@ impl Controller {
         };
         // File work: the last part makes the machine hash the whole file (and an
         // antivirus may scan it), which can take well over a quick request's time.
-        match self
-            .request_within(machine, command, FILE_WORK_TIMEOUT)
-            .await?
-        {
+        // A dropped connection costs only these parts: they're sent again (the
+        // machine writes each at its offset), so a big file needn't start over.
+        let mut tries = 0;
+        let response = loop {
+            match self
+                .request_within(machine, command.clone(), FILE_WORK_TIMEOUT)
+                .await
+            {
+                Err(Error::Remote(e)) => return Err(Error::Remote(e)),
+                Err(_) if tries < 8 => {
+                    tries += 1;
+                    tokio::time::sleep(Duration::from_secs(2 * tries)).await;
+                }
+                other => break other?,
+            }
+        };
+        match response {
             Response::Done => Ok(()),
             other => Err(unexpected("done", &other)),
         }
