@@ -1,8 +1,9 @@
 Install-Package 'PHP' $null 'php'
 # Chocolatey's PHP leaves the extensions Composer and most projects need switched off.
-$ini = ((& php --ini) | Select-String 'Loaded Configuration File:\s*(.+)$').Matches[0].Groups[1].Value.Trim()
-if (-not $ini -or $ini -eq '(none)') {
-  $dir = Split-Path (Get-Command php).Source
+# Ask PHP itself (Chocolatey's php.exe is a launcher in another folder).
+$ini = "$(& php -r 'echo php_ini_loaded_file();')".Trim()
+if (-not $ini) {
+  $dir = "$(& php -r 'echo dirname(PHP_BINARY);')".Trim()
   $ini = Join-Path $dir 'php.ini'
   Copy-Item (Join-Path $dir 'php.ini-production') $ini
 }
