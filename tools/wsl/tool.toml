@@ -1,6 +1,6 @@
 id = "wsl"
 name = "WSL"
-about = "Windows Subsystem for Linux with a distribution, for Linux builds on a Windows PC. Turning WSL on may need a restart."
+about = "Windows Subsystem for Linux, turned on for the machine. Turning it on may need a restart."
 scope = "machine"
 check = { windows = "check.ps1" }
 install = { windows = "install.ps1" }
