@@ -1,0 +1,7 @@
+id = "maui-workload"
+name = ".NET MAUI workload"
+about = "The .NET MAUI workload for Windows, in the machine-wide .NET SDK (needs administrator rights)."
+scope = "machine"
+needs = ["dotnet-sdk"]
+check = { windows = "check.ps1" }
+install = { windows = "install.ps1" }
