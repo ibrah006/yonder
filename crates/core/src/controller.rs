@@ -475,7 +475,9 @@ impl Controller {
                     path: entry.path.clone(),
                     offset: data.len() as u64,
                 };
-                match self.request(machine, read).await? {
+                // File work, not a quick question: the machine may have to wait for the
+                // file (an antivirus scanning a just-built package holds it).
+                match self.request_within(machine, read, FILE_WORK_TIMEOUT).await? {
                     Response::FileData(chunk) if !chunk.is_empty() => data.extend(chunk),
                     Response::FileData(_) => break,
                     other => return Err(unexpected("file data", &other)),
